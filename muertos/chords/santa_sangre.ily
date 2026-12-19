@@ -1,9 +1,8 @@
-% santa_sangre-chords: the chord symbols of "Santa Sangre-C_Instruments.pdf", read and placed on the
+% santa_sangre-chords: the chord symbols of "Santa Sangre-C_Instruments_2.pdf", read and placed on the
 % card by muertos/tools/pdfchords.py (muertos/chords.sh --write); do not
 % hand-edit. Concert pitch: Songs.ily's \transpose f c' writes them for
 % the F mellophone with the notes. 7 placed, 0 left out.
-% The source part sits 3 semitones above the card's concert pitch.
-santa_sangre-chords = \transpose c a \chordmode {
+santa_sangre-chords = \chordmode {
 	s2.
 	bes\breve  % m1 B♭
 	f1*4:7  % m3 F7

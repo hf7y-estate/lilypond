@@ -1,4 +1,4 @@
-\version "2.19"
+\version "2.19.0"
 #(set! paper-alist ( cons '( "xps" . ( cons ( * 8 in ) ( * 8.8 in ))) paper-alist ))
 
 \paper {

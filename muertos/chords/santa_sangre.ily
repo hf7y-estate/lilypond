@@ -2,7 +2,8 @@
 % card by muertos/tools/pdfchords.py (muertos/chords.sh --write); do not
 % hand-edit. Concert pitch: Songs.ily's \transpose f c' writes them for
 % the F mellophone with the notes. 7 placed, 0 left out.
-santa_sangre-chords = \chordmode {
+% The source part sits 3 semitones above the card's concert pitch.
+santa_sangre-chords = \transpose c a \chordmode {
 	s2.
 	bes\breve  % m1 B♭
 	f1*4:7  % m3 F7

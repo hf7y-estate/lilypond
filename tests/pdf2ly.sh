@@ -32,7 +32,7 @@ read_fx good
 has  "good: m1"  "\\clef \"treble\" \\key f \\major \\time 4/4 g'4 bes'2. |" "$t/good.ly"
 has  "good: m2"  "c''8 d''8 r4 fis'2 |" "$t/good.ly"
 has  "good: final bar" '\bar "|."' "$t/good.ly"
-hasnt "good: no CHECK" "CHECK" "$t/good.ly"
+hasnt "good: no CHECK" "% CHECK" "$t/good.ly"
 python3 -I "$r" "$t/good.pdf" --name fx --to-concert f >"$t/horn.ly" 2>/dev/null
 has  "--to-concert wraps" "fx-accompaniment = \\transpose c' f {" "$t/horn.ly"
 

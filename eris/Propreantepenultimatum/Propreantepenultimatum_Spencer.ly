@@ -310,31 +310,31 @@ spencer-form = {
 spencerScore = <<
   \new StaffGroup <<
     % A3-A5: the winds, both lines on one staff, in 6/8
-    \new Staff \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
+    \new Staff = "Winds" \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
       << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
            \repeat unfold 2 { \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six }
            \tptSix \partCombine \spencer-winds-one-six-tied \spencer-winds-two-six-tied
            \cut \tacetB } >>
     % trumpet 2 above trumpet 1, next to the winds
-    \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
+    \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
       << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A-five \tacetB } } >>
-    \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
+    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A }
            % B: both trumpets on this staff
            \set Staff.shortInstrumentName = "Tpt 1, 2"
            \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
-    \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
+    \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
       << { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A-five \spencer-tbn-B } } >>
-    \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
+    \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
       << { \clef bass \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tuba-A \spencer-tuba-B } } >>
   >>
   \new StaffGroup <<
-    \new DrumStaff \with { instrumentName = "Cymbal" shortInstrumentName = "Cym" }
+    \new DrumStaff = "Cymbal" \with { instrumentName = "Cymbal" shortInstrumentName = "Cym" }
       << { \cut \spencerDrums { \tacetA \tacetA \tacetA \tacetA \spencer-cym-A \spencer-cym-B } } >>
-    \new DrumStaff \with { instrumentName = "Snare" shortInstrumentName = "S.D." }
+    \new DrumStaff = "Snare" \with { instrumentName = "Snare" shortInstrumentName = "S.D." }
       << \spencer-form \cut \spencerDrums { \spencer-snare-A \spencer-snare-A \spencer-snare-A \tacetA \spencer-snare-A \spencer-snare-B } >>
     \new Lyrics { \shiftDurations #-1 #0 \spencer-words }
-    \new DrumStaff \with { instrumentName = "Kick / Tom" shortInstrumentName = "B.D." }
+    \new DrumStaff = "Kick" \with { instrumentName = "Kick / Tom" shortInstrumentName = "B.D." }
       << { \cut \spencerDrums { \tacetA \tacetA \tacetA \tacetA \spencer-kick-A \spencer-kick-B } } >>
   >>
 >>

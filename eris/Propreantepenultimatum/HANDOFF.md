@@ -1,0 +1,54 @@
+# Propreantepenultimatum: handoff
+
+Status: Spencer's version is cleaned up and in cut time. **It hasn't been sent to Spencer.** The email is drafted in `EMAIL-spencer.md`.
+
+## Files (this folder)
+
+| File | What | In git |
+|---|---|---|
+| `Propreantepenultimatum_Spencer.ly` | Spencer's score: his MusicXML from Logic, cleaned up | yes |
+| `propreantepenultimatum.xml` | Spencer's original MusicXML export | yes |
+| `Propreantepenultimatum.ly`, `_Parts.ly`, `_All.ly` | The earlier arrangement (A1–A5 countdown) with its parts and score | yes |
+| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 9 pages; MIDI; audio, 2:18 | no (ignored) |
+
+## Rebuild
+
+```sh
+cd eris/Propreantepenultimatum
+lilypond -I .. Propreantepenultimatum_Spencer.ly          # writes the .pdf and .midi
+fluidsynth -ni -g 0.8 -r 44100 -F /tmp/spencer.wav /usr/share/sounds/sf2/FluidR3_GM.sf2 Propreantepenultimatum_Spencer.midi
+lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
+```
+
+`eris/build.sh` builds only `*_Parts.ly`. The Spencer score isn't part of it.
+
+## Form (score bars, 2/2)
+
+| Section | Bars | Who plays |
+|---|---|---|
+| A1 | 1–16 | Snare only, with the countdown words in bars 15–17 |
+| A2 | 17–32 | + trombone |
+| A3 | 33–48 | + winds: Spencer's trumpet melody in 6/8, on one staff, with the half-way bar lines hidden |
+| A4 | 49–64 | Trombone, winds, trumpet 2 (the snare drops out) |
+| A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
+| B | 81–112 | Spencer's bars 9–24. Both trumpets on one staff; bar 84 is a half bar (1/2) |
+
+Durations are written in Spencer's note values and doubled by `\cut`. The staves are hidden in a system where they rest throughout (French score).
+
+## Logic
+
+Import with File > Import > MIDI File. Each staff is a named track (Winds, Trumpet 2, Trumpet 1, Trombone, Tuba, Cymbal, Snare, Kick), and there's a tempo track. Logic shows 2/2 at 200 bpm per quarter note. Because of the cut-time doubling, that plays at Spencer's original speed.
+
+The drums are General MIDI notes:
+- snare: E2 (acoustic snare D2)
+- kick: F2 (high floor tom G2)
+- crash: C♯3
+- open hi-hat: B♭2
+
+There's no MusicXML export. LilyPond 2.24 can't write it, and a converter (music21 or python-ly) would be a new dependency.
+
+## Open questions
+
+- Should the staves that enter partway through (Trumpet 1, Tuba and Bass Drum at bar 65; Trumpet 2 at bar 49) show the cut-time sign when they appear?
+- Bass drum in B, bars 97–112: keep the figure over the tuba's whole notes, or hit only with them?
+- Spencer's drum kit mapping (F2/G2 kick/tom) is a guess.

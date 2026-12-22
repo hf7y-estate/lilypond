@@ -65,11 +65,11 @@ spencer-tbn-B = {
   R1 |  % 9 (high block)
   r2 \time 1/2 r4 \time 2/2 |  % 10 (high block; score 84: a half bar)
   d8. d16 r8 d8 ees4 ees8 ees8 |  % 11
-  f8. g16 ~ g8 gis8 \time 1/2 b4 \time 2/2 |  % 12 (score 88: a half bar)
+  f8. g16 r8 gis8 \time 1/2 b4 \time 2/2 |  % 12 (score 87: f4. g8 r4 gis4; 88: a half bar)
   R1 |  % 13 (high block)
   R1 |  % 14 (high block)
-  \tuplet 3/2 { c'4 c'4 c'4 } \tuplet 3/2 { bes4 a4 g4 } |  % 15
-  f8. ees16 ~ ees8 f8 d2 |  % 16
+  c'8. c'16 r8 c'8 bes4 a8 g8 |  % 15 (93-95 in the rhythm of 85-87)
+  f8. ees16 r8 f8 d2 |  % 16
 }
 
 % tuba A (A5 only; score): es8( d4.) r2 | es8( d4.) r4. d8~ | d2 r4 c4 |

@@ -87,6 +87,17 @@ propre-mid-A = {
   bf1 |  % 8
 }
 
+% A2 (preantepenultimatum): the held notes start on the score downbeat, as whole notes.
+propre-mid-A-four = {
+  d8 r8 r4 ef16 ef r8 r8. ef16 |  % 1
+  f16 f r8 r4 gf2-> |  % 2
+  d8 r8 r4 ef16 ef r8 r8. ef16 |  % 3
+  f16 f r8 r4 af2-> |  % 4
+  d8 r8 r4 ef16 ef r8 r8. ef16 |  % 5
+  f16 f r8 r4 gf2-> |  % 6
+  d2 g2 |  % 7
+  bf1 |  % 8
+}
 propre-mid-B = {
   \repeat volta 2 {
   \grace s16 a2 af2 |  % 9
@@ -128,11 +139,11 @@ propre-bass-A-tail = {
   e,4 r4 f,2 |  % 8
 }
 endFive  = { d,16 d, r8 r8 d,8~ d,2 | }
-endFour  = { d,16 d, r8 r4 d,2 | }
+endFour  = { d,16 d, r8 r4 d,2-> | }
 endThree = { d,16 d, r8 r4 r8 d,4.~ | }
 endTwo   = { d,16 d, r8 r4 r4 d,4 | }
 endOne   = { d,16 d, r8 r4 r4. d,8 | }
-% First pass only, two lyric lines below the tuba (count over words), one per
+% First pass only, two lyric lines below the bass drum (the tuba rests) (count over words), one per
 % beat in the score (durations doubled):
 %   bars 3-5:  5   | 4   3    2   1    |
 %              pro | pre ante pen ulti | matum   (bar 5 downbeat)
@@ -140,7 +151,6 @@ endOne   = { d,16 d, r8 r4 r4. d,8 | }
 %                    pre ante pen ulti
 % Timed from the start of the piece in original values (score bar 3 = original
 % bar 2, second half); the score doubles them with the music.
-endFiveMarked = \endFive
 propre-count = \lyricmode { \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1 \skip 2 "4"8 "3" "2" "1" }
 propre-words = \lyricmode { \skip 1 \skip 4. pro8 pre ante pen ulti matum \skip 1 \skip 4. pre8 ante pen ulti }
 propreBassA = #(define-music-function (ending last) (ly:music? ly:music?)
@@ -193,7 +203,7 @@ toBassDrum = #(define-music-function (m) (ly:music?) (to-bass-drum m))
 propre-bd-pattern      = \drummode { bd8 r8 r4 bd16 bd r8 r8. bd16 | }
 propre-bd-pattern-tied = \drummode { r4 r4 bd16 bd r8 r8. bd16 | }  % after the tie of pass 3
 propre-bd-five  = \drummode { bd16 bd r8 r8 bd8 r2 | }
-propre-bd-four  = \drummode { bd16 bd r8 r4 bd2 | }
+propre-bd-four  = \drummode { bd16 bd r8 r4 bd2-> | }
 propre-bd-three = \drummode { bd16 bd r8 r4 r8 bd4. | }
 propre-bd-two   = \drummode { bd16 bd r8 r4 r4 bd4 | }
 propre-bd-one   = \drummode { bd16 bd r8 r4 r4. bd8 | }
@@ -205,6 +215,10 @@ propreBdA = #(define-music-function (ending) (ly:music?)
   #{ \time 4/4 \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-tail #})
 
 propre-sn-pattern = \drummode { r4 sn8 r8 r4 sn16 sn r8 | r8 r16 sn16 sn8 sn8:32~ sn2:32 | }
+% A2: the roll gives way to one accented hit on the score's downbeat, with the
+% tuba and trombone whole note.
+propre-sn-pattern-hit = \drummode { r4 sn8 r8 r4 sn16 sn r8 | r8 r16 sn16 sn8 r8 sn4-> r4 | }
+propre-sn-A-hit = { \time 4/4 \propre-sn-pattern-hit \propre-sn-pattern-hit \propre-sn-pattern-hit \drummode { R1*2 } }
 propre-sn-A = { \time 4/4 \propre-sn-pattern \propre-sn-pattern \propre-sn-pattern \drummode { R1*2 } }
 propre-sn-B = \drummode {
   \repeat volta 2 { \grace s16 R1 | \time 3/4 R2. | \time 4/4 R1 | \time 3/4 R2. | }
@@ -214,7 +228,8 @@ propre-sn-C = \drummode { \time 4/4 R1*8 }
 
 propre-drum-start = { \time 4/4 \tempo 4 = 100 }
 propre-sn = { \propre-drum-start
-  \repeat unfold 4 { \propre-sn-A \propre-sn-B } \propre-sn-A \propre-sn-C \bar "|." }
+  \propre-sn-A \propre-sn-B \propre-sn-A-hit \propre-sn-B
+  \repeat unfold 2 { \propre-sn-A \propre-sn-B } \propre-sn-A \propre-sn-C \bar "|." }
 propre-bd = { \propre-drum-start
   \propreBdA \propre-bd-five \propre-bd-B
   \propreBdA \propre-bd-four \propre-bd-B
@@ -228,12 +243,19 @@ propre-marks = {
   \repeat unfold 4 { \mark #1 s1*8 \grace s16 \mark #2 s1 s2. s1 s2. s1 s2. s1*2 }
   \mark #1 s1*8 \mark #3 s1*8
 }
+% ORCHESTRATION of the A passes
+%   A1  snare and bass drum alone (the bass drum carries the tuba's rhythm)
+%   A2  tuba and trombone join, the "pre-" pass: whole notes, accented hit on 1
+%   A3  trumpet joins with the triplets; A4, A5 all
+propre-tacet-A = { R1*8 }
 propre-high = { \clef treble \propre-start
-  \repeat unfold 4 { \propre-high-A \propre-high-B } \propre-high-A \propre-high-C \bar "|." }
+  \propre-tacet-A \propre-high-B \propre-tacet-A \propre-high-B
+  \repeat unfold 2 { \propre-high-A \propre-high-B } \propre-high-A \propre-high-C \bar "|." }
 propre-mid = { \clef bass \propre-start
-  \repeat unfold 4 { \propre-mid-A \propre-mid-B } \propre-mid-A \propre-mid-C \bar "|." }
+  \propre-tacet-A \propre-mid-B \propre-mid-A-four \propre-mid-B
+  \repeat unfold 2 { \propre-mid-A \propre-mid-B } \propre-mid-A \propre-mid-C \bar "|." }
 propre-bass = { \clef bass \propre-start
-  \propreBassA \endFive \endFiveMarked \propre-bass-B
+  \propre-tacet-A \propre-bass-B
   \propreBassA \endFour \endFour \propre-bass-B
   \propreBassA \endThree \endThree \propre-bass-B
   \propreBassA \endTwo \endTwo \propre-bass-B

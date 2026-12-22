@@ -61,7 +61,7 @@ form = {
               (and (ly:music? e) (eq? (ly:music-property e 'symbol) 'tempoWholesPerMinute))))))
 #(define (no-tempo m) (music-filter (lambda (x) (not (tempo-bit? x))) m))
 noTempo = #(define-music-function (m) (ly:music?) (no-tempo m))
-% Drums: the parts' whole-bar rests (R) become plain rests here, split at the
+% Tacets and drums: the parts' whole-bar rests (R) become plain rests here, split at the
 % bar lines; R running into B's grace-note downbeat trips per-staff timing.
 #(define (mm-to-rests m)
    (music-map (lambda (x)
@@ -90,15 +90,14 @@ tptA = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \p
 propreScore = <<
   \new StaffGroup <<
     \new Staff \with { instrumentName = "B♭ Tpt / Cl" shortInstrumentName = "B♭" midiInstrument = "trumpet" }
-      << \form \msRange g f'' fis a'' { \transpose bes c' { \clef treble \key d \minor
-           \repeat unfold 4 { \tptA \time 4/4 \doubled \propre-high-B }
+      << \form \msRange g f'' fis a'' \plainRests { \transpose bes c' { \clef treble \key d \minor
+           \repeat unfold 2 { \time 4/4 \doubled \propre-tacet-A \doubled \propre-high-B }
+           \repeat unfold 2 { \tptA \time 4/4 \doubled \propre-high-B }
            \tptA \time 4/4 \doubled \propre-high-C \bar "|." } } >>
     \new Staff \with { instrumentName = "Tbn / Bar" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
-      \msRange g, es' f, f' { \doubled \propre-mid }
+      \msRange g, es' f, f' \plainRests { \doubled \propre-mid }
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
-      \msRange g,, es g,, f { \doubled \propre-bass }
-    \new Lyrics \with { \override LyricText.font-series = #'bold \override LyricText.extra-spacing-width = #'(-0.5 . 0.5) } { \shiftDurations #-1 #0 \propre-count }
-    \new Lyrics \with { \override LyricText.extra-spacing-width = #'(-0.5 . 0.5) } { \shiftDurations #-1 #0 \propre-words }
+      \msRange g,, es g,, f \plainRests { \doubled \propre-bass }
   >>
   \new StaffGroup <<
     \new DrumStaff \with { instrumentName = "Snare" shortInstrumentName = "S.D."
@@ -107,6 +106,8 @@ propreScore = <<
     \new DrumStaff \with { instrumentName = "Bass Drum" shortInstrumentName = "B.D."
       drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
       { \plainRests \doubled \propre-bd }
+    \new Lyrics \with { \override LyricText.font-series = #'bold \override LyricText.extra-spacing-width = #'(-0.5 . 0.5) } { \shiftDurations #-1 #0 \propre-count }
+    \new Lyrics \with { \override LyricText.extra-spacing-width = #'(-0.5 . 0.5) } { \shiftDurations #-1 #0 \propre-words }
   >>
 >>
 
@@ -118,7 +119,7 @@ propreScore = <<
       \remove Rest_engraver \consists Completion_rest_engraver }
     \context { \DrumStaff \consists Timing_translator }
     \context { \DrumVoice \remove Rest_engraver \consists Completion_rest_engraver }
-    \context { \Staff \consists Timing_translator
+    \context { \Staff \RemoveAllEmptyStaves \consists Timing_translator
       \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 12) (minimum-distance . 11) (padding . 2)) } }
 }
 

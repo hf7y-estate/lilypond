@@ -125,6 +125,30 @@ propre-mid-A-trip-six = {
   \repeat unfold 3 { r8[ d d] r[ d d] | r[ d ef] r4. | }
   r8[ f g] r[ g bf] | r[ g bf] b4. |
 }
+% A3-A5: the held notes follow the tuba's countdown endings.
+% A3 ante- (r8 x4.~, tied over the bar like the tuba), A4 pen- (r4 x4), A5 ulti- (r4. x8).
+propre-mid-A-ante = {
+  d8 r8 r4 ef16 ef r8 r8. ef16 |  % 1
+  f16 f r8 r4 r8 gf4.~ |  % 2
+  gf8 r8 r4 ef16 ef r8 r8. ef16 |  % 3
+  f16 f r8 r4 r8 af4.~ |  % 4
+  af8 r8 r4 ef16 ef r8 r8. ef16 |  % 5
+  f16 f r8 r4 r8 gf4. |  % 6
+  d2 g2 |  % 7
+  bf1 |  % 8
+}
+propre-mid-A-pen = {
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4 gf4 |
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4 af4 |
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4 gf4 |
+  d2 g2 | bf1 |
+}
+propre-mid-A-ulti = {
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4. gf8 |
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4. af8 |
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4. gf8 |
+  d2 g2 | bf1 |
+}
 propre-mid-B = {
   \repeat volta 2 {
   \grace s16 a2 af2 |  % 9
@@ -294,10 +318,10 @@ propre-high-two = { \clef treble \propre-start
   \propre-tacet-A \propre-tacet-A \propre-high-A-two-drop \propre-high-A-two-drop \propre-high-A-two
   \propre-high-B \bar "|." }
 propre-mid-one = { \clef bass \propre-start
-  \propre-tacet-A \propre-tacet-A \propre-mid-A-trip \propre-mid-A-trip \propre-mid-A
+  \propre-tacet-A \propre-tacet-A \propre-mid-A-trip \propre-mid-A-trip \propre-mid-A-ulti
   \propre-mid-B \bar "|." }
 propre-mid-two = { \clef bass \propre-start
-  \propre-tacet-A \propre-mid-A-four \propre-mid-A \propre-mid-A \propre-mid-A
+  \propre-tacet-A \propre-mid-A-four \propre-mid-A-ante \propre-mid-A-pen \propre-mid-A-ulti
   \propre-mid-B \bar "|." }
 propre-bass = { \clef bass \propre-start
   \propre-tacet-A

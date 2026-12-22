@@ -106,7 +106,7 @@ propreScore = <<
     \new Staff \with { instrumentName = "Tbn 1" shortInstrumentName = "Tbn 1" midiInstrument = "trombone" }
       \msRange g, es' f, f' \plainRests {
         \doubled { \clef bass \propre-start \propre-tacet-A \propre-tacet-A }
-        \tbnA \tbnA \time 4/4 \doubled { \propre-mid-A \propre-mid-B } \bar "|." }
+        \tbnA \tbnA \time 4/4 \doubled { \propre-mid-A-ulti \propre-mid-B } \bar "|." }
     \new Staff \with { instrumentName = "Tbn 2" shortInstrumentName = "Tbn 2" midiInstrument = "trombone" }
       \msRange g, es' f, f' \plainRests { \doubled \propre-mid-two }
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }

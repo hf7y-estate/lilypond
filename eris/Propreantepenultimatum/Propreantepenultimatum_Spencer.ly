@@ -40,11 +40,11 @@ spencer-tpt-one = \relative f' {
 spencer-tpt-two = \relative d' {
   % quarter-note triplets rewritten in the rhythm of bar 2 (score: 4. 8~ 4 4)
   d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 1
-  c8. d16 ~ d8 es16 d16 r2 |  % 2
+  c8. d16~ d8 \grace es16 d8 r2 |  % 2
   d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 3
-  c8. d16 ~ d8 es16 d16 r2 |  % 4
+  c8. d16~ d8 \grace es16 d8 r2 |  % 4
   d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 5
-  c8. d16 ~ d8 es16 d16 r2 |  % 6
+  c8. d16~ d8 \grace es16 d8 r2 |  % 6
   d8. f16~ f8 g8 es8. g16~ g8 bes8 |  % 7
   a8. g16~ g8 bes8 b2 |  % 8
   f'16 es16 ~ es8 f16 es16 ~ es8 d8 cis8 d8 cis8 |  % 9
@@ -67,11 +67,11 @@ spencer-tpt-two = \relative d' {
 
 spencer-tbn = \relative d {
   d4 r4 es4 r4 |  % 1
-  f4 r8. fis16 r2 |  % 2
+  f4 r8 fis8 r2 |  % 2
   d4 r4 es4 r4 |  % 3
-  f4 r8. gis16 r2 |  % 4
+  f4 r8 gis8 r2 |  % 4
   d4 r4 es4 r4 |  % 5
-  f4 r8. fis16 r2 |  % 6
+  f4 r8 fis8 r2 |  % 6
   d2 g2 |  % 7
   bes1 |  % 8
   a2 gis2 |  % 9
@@ -93,14 +93,14 @@ spencer-tbn = \relative d {
 }  % 24 bars
 
 spencer-tuba = \relative d, {
-  % bars 1-6 (score: d8 d r4 r2 | d8 d r4 r4. d8 | d4 r4 r4 r8 c8 | R1):
-  % Spencer's figure, his pickup (c, e-flat, c) on the and of 4 of the third bar
+  % bars 1-6 (score: d8 d r4 r2 | d8 d r4 r4. d8 | d4 r4 r4 c4 | R1):
+  % Spencer's figure, his pickup (c, e-flat, c) on beat 4 of the third bar
   d16 d r8 r4 d16 d r8 r8. d16 |  % 1
-  d8 r8 r8 r16 c16 r2 |  % 2
+  d8 r8 r8 c8 r2 |  % 2
   d16 d r8 r4 d16 d r8 r8. d16 |  % 3
-  d8 r8 r8 r16 es16 r2 |  % 4
+  d8 r8 r8 es8 r2 |  % 4
   d16 d r8 r4 d16 d r8 r8. d16 |  % 5
-  d8 r8 r8 r16 c16 r2 |  % 6
+  d8 r8 r8 c8 r2 |  % 6
   d16 d16 r8 r8. es16 es4 r8. e16 |  % 7
   e4 r4 f2 |  % 8
   d4 r8 es8 d4 cis4 |  % 9
@@ -140,7 +140,7 @@ spencer-cym = \relative cis {
 
 spencer-snare = \relative e, {
   r4 e4 r4 e4 |  % 1
-  r8. e16 r8. e16 r8. e16 e16 e16 r8 |  % 2
+  r8. e16 r8 e8 r8. e16 e16 e16 r8 |  % 2  (score bar 3: last note on beat 4)
   r4 e4 r4 e4 |  % 3
   r8. e16 r4 r8. e16 e16 e16 r8 |  % 4
   r4 e4 r4 e4 |  % 5
@@ -167,13 +167,13 @@ spencer-snare = \relative e, {
 
 spencer-kick = \relative f, {
   f16 f r8 r4 f16 f r8 r8. f16 |  % 1  (score bars 1-2: the tuba's rhythm)
-  f8. f16 r8 f16 f16 r2 |  % 2  (score bar 3: trumpet 2's rhythm, the tie as a rest)
-  f4 r4 f4 r8. f16 |  % 3
-  f8. f16 r16 f8 f16 r2 |  % 4
-  f4 r4 f4 r8. f16 |  % 5
-  f8. f16 r16 f8 f16 r2 |  % 6
-  f4 r4 f4 r8. f16 |  % 7
-  f4 r8 f8 f4 r4 |  % 8
+  f8. f16 r8 \grace f16 f8 r2 |  % 2  (score bar 3: trumpet 2's rhythm and grace; the tie a rest)
+  f16 f r8 r4 f16 f r8 r8. f16 |  % 3
+  f8. f16 r8 \grace f16 f8 r2 |  % 4
+  f16 f r8 r4 f16 f r8 r8. f16 |  % 5
+  f8. f16 r8 \grace f16 f8 r2 |  % 6
+  f16 f r8 r8. f16 f4 r8. f16 |  % 7  (tuba's rhythm)
+  f8. f16 r8 f8 f4 r4 |  % 8  (trumpet 2's rhythm)
   g8 g8 <f g>8 g8 g16 f16 g8 <f g>8 g8 |  % 9
   g8 g16 <f g>16 r8 g8 <f g>4 <f g>8 g8 |  % 10
   g8 g8 <f g>8 g8 g16 f16 g8 <f g>8 g8 |  % 11

@@ -37,14 +37,15 @@ spencer-tpt-one = \relative f' {
 }  % 24 bars
 
 spencer-tpt-two = \relative d' {
-  \tuplet 3/2 { d4 d4 d4 } \tuplet 3/2 { es4 d4 d4 } |  % 1
+  % quarter-note triplets rewritten in the rhythm of bar 2 (score: 4. 8~ 4 4)
+  d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 1
   c8. d16 ~ d8 es16 d16 r2 |  % 2
-  \tuplet 3/2 { d4 d4 d4 } \tuplet 3/2 { es4 d4 d4 } |  % 3
+  d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 3
   c8. d16 ~ d8 es16 d16 r2 |  % 4
-  \tuplet 3/2 { d4 d4 d4 } \tuplet 3/2 { es4 d4 d4 } |  % 5
+  d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 5
   c8. d16 ~ d8 es16 d16 r2 |  % 6
-  \tuplet 3/2 { d4 f4 g4 } \tuplet 3/2 { es4 g4 bes4 } |  % 7
-  \tuplet 3/2 { a4 g4 bes4 } b2 |  % 8
+  d8. f16~ f8 g8 es8. g16~ g8 bes8 |  % 7
+  a8. g16~ g8 bes8 b2 |  % 8
   f'16 es16 ~ es8 f16 es16 ~ es8 d8 cis8 d8 cis8 |  % 9
   c8 bes8 a8 gis8 \tuplet 3/2 { g8 f8 es8 } d4 |  % 10
   d1 ~ |  % 11
@@ -91,13 +92,14 @@ spencer-tbn = \relative d {
 }  % 24 bars
 
 spencer-tuba = \relative d, {
-  % bars 1-6: the cut-time figure (score: d8 d r4 r2 | d8 d d4 r4 r8 d | d4 r4 r4 d4~ | d1)
+  % bars 1-6: the cut-time figure (score: d8 d r4 r2 | d8 d d4 r4 r8 d |
+  % d4 r4 r4 d4~ | d4 r4 r4 r8 c8), Spencer's pickups (c, e-flat, c) a bar later
   d16 d r8 r4 d16 d d8 r8 r16 d16 |  % 1
-  d8 r8 r8 d8~ d2 |  % 2
+  d8 r8 r8 d8~ d8 r8 r8 r16 c16 |  % 2
   d16 d r8 r4 d16 d d8 r8 r16 d16 |  % 3
-  d8 r8 r8 d8~ d2 |  % 4
+  d8 r8 r8 d8~ d8 r8 r8 r16 es16 |  % 4
   d16 d r8 r4 d16 d d8 r8 r16 d16 |  % 5
-  d8 r8 r8 d8~ d2 |  % 6
+  d8 r8 r8 d8~ d8 r8 r8 r16 c16 |  % 6
   d16 d16 r8 r8. es16 es4 r8. e16 |  % 7
   e4 r4 f2 |  % 8
   d4 r8 es8 d4 cis4 |  % 9

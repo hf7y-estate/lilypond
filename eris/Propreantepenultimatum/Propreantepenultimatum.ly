@@ -16,30 +16,33 @@ propre-start = { \key d \minor \time 4/4 \tempo 4 = 100 }
 % ---- B-flat trumpet / clarinet ----------------------------------------------
 % Section A trumpet, all triplets (written: \tuplet 3/2 { e4 e e } \tuplet 3/2 { f e e } |
 % \tuplet 3/2 { d e f } r2 |); phrases 2 and 3 carry the old voicings.
-% Two spellings of the same music: propre-high-A (4/4, quarter-note triplets,
-% for the parts) and propre-high-A-six (6/8 eighths, for the score, where one
-% 6/8 bar lasts one original 4/4 bar). Change both together.
-propre-high-A = {
-  \tuplet 3/2 { d'4 d' d' } \tuplet 3/2 { ef' d' d' } |  % 1
-  \tuplet 3/2 { c'4 d' ef' } r2 |  % 2
-  \tuplet 3/2 { <d' f'>4 q q } \tuplet 3/2 { <ef' bf'> <d' a'> <d' bf'> } |  % 3
-  \tuplet 3/2 { <c' c''>4 <d' bf'> <ef' g'> } r2 |  % 4
-  \tuplet 3/2 { <d' d''>4 q q } \tuplet 3/2 { <ef' ef''> <d' d''> q } |  % 5
-  \tuplet 3/2 { <c' c''>4 <d' d''> <ef' ef''> } r2 |  % 6
-  \tuplet 3/2 { <d' ef''>4 <f' d''>4 <g' c''>4 } \tuplet 3/2 { <ef' d''>4 <g' c''>4 bf'4 } |  % 7
-  \tuplet 3/2 { <a' c''>4 <g' ef''>4 <bf' e''>4 } <b' f''>2 |  % 8
+% Each voice in two spellings: 4/4 quarter-note triplets for the parts and
+% 6/8 eighths (-six) for the score, where one 6/8 bar lasts one original 4/4
+% bar. Change both together.
+% Trumpet 1 / 2: the A chords split into top and bottom voices.
+propre-high-A-two = {
+  \repeat unfold 3 { \tuplet 3/2 { d'4 d' d' } \tuplet 3/2 { ef' d' d' } | \tuplet 3/2 { c'4 d' ef' } r2 | }
+  \tuplet 3/2 { d'4 f' g' } \tuplet 3/2 { ef' g' bf' } | \tuplet 3/2 { a'4 g' bf' } b'2 |
 }
-
-propre-high-A-six = {
-  d'8[ d' d'] ef'[ d' d'] |  % 1
-  c'[ d' ef'] r4. |  % 2
-  <d' f'>8[ q q] <ef' bf'>[ <d' a'> <d' bf'>] |  % 3
-  <c' c''>[ <d' bf'> <ef' g'>] r4. |  % 4
-  <d' d''>8[ q q] <ef' ef''>[ <d' d''> q] |  % 5
-  <c' c''>[ <d' d''> <ef' ef''>] r4. |  % 6
-  <d' ef''>8[ <f' d''> <g' c''>] <ef' d''>[ <g' c''> bf'] |  % 7
-  <a' c''>8[ <g' ef''> <bf' e''>] <b' f''>4. |  % 8
+propre-high-A-two-six = {
+  \repeat unfold 3 { d'8[ d' d'] ef'[ d' d'] | c'[ d' ef'] r4. | }
+  d'8[ f' g'] ef'[ g' bf'] | a'[ g' bf'] b'4. |
 }
+propre-high-A-one = {
+  \tuplet 3/2 { d'4 d' d' } \tuplet 3/2 { ef' d' d' } | \tuplet 3/2 { c'4 d' ef' } r2 |
+  \tuplet 3/2 { f'4 f' f' } \tuplet 3/2 { bf' a' bf' } | \tuplet 3/2 { c''4 bf' g' } r2 |
+  \tuplet 3/2 { d''4 d'' d'' } \tuplet 3/2 { ef'' d'' d'' } | \tuplet 3/2 { c''4 d'' ef'' } r2 |
+  \tuplet 3/2 { ef''4 d'' c'' } \tuplet 3/2 { d'' c'' bf' } | \tuplet 3/2 { c''4 ef'' e'' } f''2 |
+}
+propre-high-A-one-six = {
+  d'8[ d' d'] ef'[ d' d'] | c'[ d' ef'] r4. |
+  f'8[ f' f'] bf'[ a' bf'] | c''[ bf' g'] r4. |
+  d''8[ d'' d''] ef''[ d'' d''] | c''[ d'' ef''] r4. |
+  ef''8[ d'' c''] d''[ c'' bf'] | c''[ ef'' e''] f''4. |
+}
+% A3, trumpet 1: straight, with the low brass; one accented hit per phrase
+% (score: R1 | R1 | R1 | r4 e2.-> | in B-flat).
+propre-high-A-one-hits = { \repeat unfold 3 { R1 | r2 r8 d''4.-> | } R1*2 }
 
 propre-high-B = {
   % B: trumpet beamed by the quarter note. Bars 9-12 (written, B-flat):
@@ -161,7 +164,7 @@ endFour  = { d,16 d, r8 r4 d,2-> | }
 endThree = { d,16 d, r8 r4 r8 d,4.~ | }
 endTwo   = { d,16 d, r8 r4 r4 d,4 | }
 endOne   = { d,16 d, r8 r4 r4. d,8 | }
-% First pass only, two lyric lines below the bass drum (the tuba rests) (count over words), one per
+% Countdown numbers below the bass drum (the tuba rests in A1) (count over words), one per
 % beat in the score (durations doubled):
 %   bars 3-5:  5   | 4   3    2   1    |
 %              pro | pre ante pen ulti | matum   (bar 5 downbeat)
@@ -169,8 +172,11 @@ endOne   = { d,16 d, r8 r4 r4. d,8 | }
 %                    pre ante pen ulti
 % Timed from the start of the piece in original values (score bar 3 = original
 % bar 2, second half); the score doubles them with the music.
-propre-count = \lyricmode { \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1 \skip 2 "4"8 "3" "2" "1" }
-propre-words = \lyricmode { \skip 1 \skip 4. pro8 pre ante pen ulti matum \skip 1 \skip 4. pre8 ante pen ulti }
+% A1 as before; from A2 (score bar 20) "4 3 2 1" on every countdown bar.
+propre-count = \lyricmode {
+  \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1 \skip 2 "4"8 "3" "2" "1" \skip 1*4
+  \repeat unfold 4 { \repeat unfold 3 { \skip 1 \skip 2 "4"8 "3" "2" "1" } \skip 1*2 }
+}
 propreBassA = #(define-music-function (ending last) (ly:music? ly:music?)
   #{ \propre-bass-pattern $ending \propre-bass-pattern $ending
      \propre-bass-pattern $last \propre-bass-A-tail #})
@@ -268,15 +274,21 @@ propre-marks = {
 }
 % FORM: A1 A2 A3 A4 A5 B.  (propre-*-C is not in the form.)
 %   A1  snare and bass drum alone (the bass drum carries the tuba's rhythm)
-%   A2  tuba and trombone join, the "pre-" pass: whole notes, accented hit on 1
-%   A3  trumpet joins; trumpet and trombone in triplet feel (not fully defined)
-%   A4, A5  all
+%   A2  tuba and trombones join, the "pre-" pass: whole notes, accented hit on 1
+%   A3  trumpet 2 + trombone 1 in triplets; trumpet 1 hits, trombone 2 with the tuba
+%   A4, A5  all: trumpets split the triplet chords, trombones in unison
 propre-tacet-A = { R1*8 }
-propre-high = { \clef treble \propre-start
-  \propre-tacet-A \propre-tacet-A \propre-high-A \propre-high-A \propre-high-A
+propre-high-one = { \clef treble \propre-start
+  \propre-tacet-A \propre-tacet-A \propre-high-A-one-hits \propre-high-A-one \propre-high-A-one
   \propre-high-B \bar "|." }
-propre-mid = { \clef bass \propre-start
+propre-high-two = { \clef treble \propre-start
+  \propre-tacet-A \propre-tacet-A \propre-high-A-two \propre-high-A-two \propre-high-A-two
+  \propre-high-B \bar "|." }
+propre-mid-one = { \clef bass \propre-start
   \propre-tacet-A \propre-mid-A-four \propre-mid-A-trip \propre-mid-A \propre-mid-A
+  \propre-mid-B \bar "|." }
+propre-mid-two = { \clef bass \propre-start
+  \propre-tacet-A \propre-mid-A-four \propre-mid-A \propre-mid-A \propre-mid-A
   \propre-mid-B \bar "|." }
 propre-bass = { \clef bass \propre-start
   \propre-tacet-A

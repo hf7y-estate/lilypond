@@ -19,10 +19,8 @@
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % four times
 spencer-tpt-one-A = {
-  \repeat unfold 4 {
-    d''4 r4 ees''4 r4 |
-    c''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 |
-  }
+\repeat volta 3 { d''4 r4 ees''4 r4 | c''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
+  d''4 r4 ees''4 r4 | c''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 |
 }
 
 spencer-tpt-one-B = {
@@ -47,25 +45,13 @@ spencer-tpt-one-B = {
 
 % trumpet 2 A: Spencer's line without the first note of each (score) bar
 spencer-tpt-two-A = {
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 1
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 2
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 3
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 4
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 5
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 6
-  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
-  r8. g'16 ~ g'8 bes'8 r2 |  % 8
+\repeat volta 3 { r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 | r8. d'16 ~ d'8 ees'16 d'16 r2 | }
+  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 | r8. g'16 ~ g'8 bes'8 r2 |
 }
 % trumpet 2 A5: the phrase ends tie over into a whole note, like the winds
 spencer-tpt-two-A-five = {
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 1
-  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 2
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 3
-  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 4
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 5
-  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 6
-  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
-  r8. g'16 ~ g'8 bes'8 r2 |  % 8
+\repeat volta 3 { r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 | r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 | }
+  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 | r8. g'16 ~ g'8 bes'8 r2 |
 }
 
 spencer-tpt-two-B = {
@@ -91,16 +77,14 @@ spencer-tpt-two-B = {
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
 % g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
 spencer-tbn-A = {
-  \repeat unfold 3 { d4 r4 e4 r4 | f4.( fis8) r2 | }  % 1-6
-  g8 r8 r4 a2( |  % 7
-  b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
+\repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r2 | }
+  g8 r8 r4 a2( | b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |
 }
 % trombone A5 (score): d'8 d' r4 d2 | r2 es2 | r4. f8 r4 fis4 | R1 |, three times,
 % then the A tail
 spencer-tbn-A-five = {
-  \repeat unfold 3 { d'16 d' r8 d4 r4 ees4 | r8. f16 r8 fis8 r2 | }  % 1-6
-  g8 r8 r4 a2( |  % 7
-  b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
+\repeat volta 3 { d'16 d' r8 d4 r4 ees4 | r8. f16 r8 fis8 r2 | }
+  g8 r8 r4 a2( | b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |
 }
 
 spencer-tbn-B = {
@@ -125,10 +109,8 @@ spencer-tbn-B = {
 % tuba A (A5 only; score): es8( d4.) r2 | es8( d4.) r2 | des2 r4 c4 |
 % c4 d8 c c4 d8 c |, four times
 spencer-tuba-A = {
-  \repeat unfold 4 {
-    ees,16( d,8.) r4 ees,16( d,8.) r4 |
-    des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 |
-  }
+\repeat volta 3 { ees,16( d,8.) r4 ees,16( d,8.) r4 | des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 | }
+  ees,16( d,8.) r4 ees,16( d,8.) r4 | des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 |
 }
 
 spencer-tuba-B = {
@@ -151,14 +133,8 @@ spencer-tuba-B = {
 }
 
 spencer-cym-A = {
-  R1 |  % 1
-  R1 |  % 2
-  R1 |  % 3
-  R1 |  % 4
-  R1 |  % 5
-  R1 |  % 6
-  R1 |  % 7
-  r2 r4 cis4 |  % 8
+\repeat volta 3 { R1 | R1 | }
+  R1 | r2 r4 cis4 |
 }
 
 spencer-cym-B = {
@@ -183,12 +159,8 @@ spencer-cym-B = {
 % snare A (score): sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | r4 \tuplet 3/2 { sn8 sn sn } r2 |
 % three times, then sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | sn4 sn8 sn sn4 sn8 sn8 |
 spencer-snare-A = {
-  \repeat unfold 3 {
-    e,16 e, r8 e,4 r4 e,4 |
-    r8. e,16 r8 e,8 r8 \tuplet 3/2 { e,16 e, e, } r4 |
-  }  % 1-6
-  e,16 e, r8 e,4 r4 e,4 |  % 7
-  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 8
+\repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 r8 \tuplet 3/2 { e,16 e, e, } r4 | }
+  e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |
 }
 
 spencer-snare-B = {
@@ -213,14 +185,8 @@ spencer-snare-B = {
 % kick A (A5 only): every third score bar bd4. bd8 r4 bd4, every fourth
 % the tuba's 4 8 8 4 8 8
 spencer-kick-A = {
-  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 1
-  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 2
-  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 3
-  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 4
-  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 5
-  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 6
-  f,16 f,16 r8 r8. f,16 f,4 r8. f,16 |  % 7
-  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 8
+\repeat volta 3 { f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 | f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 | }
+  f,16 f,16 r8 r8. f,16 f,4 r8. f,16 | f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |
 }
 
 % kick B (score), with the tuba: bd4 bd bd bd | bd2 bd2 | bd4. bd8 r4 bd4 | bd2 bd2 |,
@@ -261,49 +227,44 @@ cut = #(define-music-function (m) (ly:music?)
 % beamed group of three; his c8. d16~ d8 es16 d16 bars keep the last note, as a
 % sixteenth pair on the group's third eighth; the last bar (score 47-48,
 % 63-64, 79-80) ties it over: c8 es e16 f~ f4.
-spencer-winds-one-six = {
-  r4. r4. | r4. r4. |
-  f'8[ f' f'] bes'[ a' bes'] | c''8[ bes' g'16 f'] r4. |
-  d''8[ d'' d''] es''[ d'' d''] | c''8[ d'' es''16 d''] r4. |
-  es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''~] f''4. |
+% Winds A, folded: the repeat's three passes stacked as chords (lower line,
+% then the top line's 2nd and 3rd passes; the parts unfold them); bars 13-16
+% part-combined. A5 ties each phrase end over (es16 d~ d4.).
+spencer-winds-tail-one = { es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''~] f''4. | }
+spencer-winds-tail-two = { d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. | }
+spencer-winds-A = {
+  \repeat volta 3 {
+    <d' f' d''>8[ q q] <es' bes' es''>[ <d' a' d''> <d' bes' d''>] |
+    <c' c''>8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>] r4. |
+  }
+  \partCombine \spencer-winds-tail-one \spencer-winds-tail-two
 }
-spencer-winds-two-six = {
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
-  d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. |
-}
-% A5: every phrase end ties over, like the last bar (c8 d es16 d~ d4.)
-spencer-winds-one-six-tied = {
-  r4. r4. | r4. r4. |
-  f'8[ f' f'] bes'[ a' bes'] | c''8[ bes' g'16 f'~] f'4. |
-  d''8[ d'' d''] es''[ d'' d''] | c''8[ d'' es''16 d''~] d''4. |
-  es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''~] f''4. |
-}
-spencer-winds-two-six-tied = {
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
-  d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. |
+spencer-winds-A-tied = {
+  \repeat volta 3 {
+    <d' f' d''>8[ q q] <es' bes' es''>[ <d' a' d''> <d' bes' d''>] |
+    <c' c''>8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>~] q4. |
+  }
+  \partCombine \spencer-winds-tail-one \spencer-winds-tail-two
 }
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
-sixBars = { s1*32 \repeat unfold 24 { s1 \once \override Staff.BarLine.stencil = ##f
+sixBars = { s1*16 \repeat unfold 12 { s1 \once \override Staff.BarLine.stencil = ##f
                                        \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
-tacetA = { R1*8 }
+tacetA = { \repeat volta 3 { R1*2 } R1*2 }  % an A, folded
 tacetB = { R1 R2 \time 1/2 R4 \time 2/2 R1*14 }  % B, with its half bar
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
-  \skip 1*7 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16 -- matum4
+  \skip 1*3 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16 -- matum4
 }
 spencer-form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff \tempo 2 = 100
-  \mark \markup \box \pad-markup #0.3 \bold "A1" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A2" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A3" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A4" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A5" \repeat unfold 4 { s1*4 \break }
+  % each A folded: bars 1-4 repeated three times, then 13-16; bar numbers as if written out
+  \mark \markup \box \pad-markup #0.3 \bold "A1" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #13 s1*4 \break
+  \mark \markup \box \pad-markup #0.3 \bold "A2" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #29 s1*4 \break
+  \mark \markup \box \pad-markup #0.3 \bold "A3" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #45 s1*4 \break
+  \mark \markup \box \pad-markup #0.3 \bold "A4" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #61 s1*4 \break
+  \mark \markup \box \pad-markup #0.3 \bold "A5" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #77 s1*4 \break
   \mark \markup \box \pad-markup #0.3 \bold "B" s1*3 s2 \break \repeat unfold 6 { s1*4 \break } s1*4  % bar 84 is a half bar
 }
 
@@ -312,8 +273,7 @@ spencerScore = <<
     % A3-A5: the winds, both lines on one staff, in 6/8
     \new Staff = "Winds" \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
       << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
-           \repeat unfold 2 { \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six }
-           \tptSix \partCombine \spencer-winds-one-six-tied \spencer-winds-two-six-tied
+           \tptSix \spencer-winds-A \tptSix \spencer-winds-A \tptSix \spencer-winds-A-tied
            \cut \tacetB } >>
     % trumpet 2 above trumpet 1, next to the winds
     \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }

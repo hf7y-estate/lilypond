@@ -33,7 +33,7 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
 | B | 81–112 | Spencer's bars 9–24. Both trumpets on one staff; bar 84 is a half bar (1/2) |
 
-Durations are written in Spencer's note values and doubled by `\cut`. The staves are hidden in a system where they rest throughout (French score).
+Each A is printed folded, as 8 bars: bars 1–4 under a repeat sign marked 3×, then bars 13–16. The bar numbers are set so that they match the unfolded score. Inside the repeat, the winds show their three passes stacked as chords, to be unfolded in the parts. The MIDI plays the repeats written out. Durations are written in Spencer's note values and doubled by `\cut`. The staves are hidden in a system where they rest throughout (French score).
 
 ## Logic
 

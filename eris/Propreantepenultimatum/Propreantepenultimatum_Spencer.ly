@@ -1,6 +1,6 @@
 \version "2.24.0"
-% FORM (additive): A1 snare | A2 + trombone | A3 + trumpets on the old 6/8
-% triplets | A4 + tuba, kick and cymbal, trumpets as Spencer (straight) | B =
+% FORM (additive): A1 snare | A2 + trombone | A3 + winds on one staff, the old 6/8
+% triplets | A4 + trumpets, tuba, kick and cymbal (trumpets as Spencer, straight) | B =
 % Spencer's bars 9-24. Each A is Spencer's bars 1-8; the snare and trombone
 % lines there are rewritten, and the kick follows the tuba and trumpets.
 %
@@ -250,8 +250,8 @@ spencerDrums = #(define-music-function (m) (ly:music?)
 cut = #(define-music-function (m) (ly:music?)
   #{ \time 2/2 \shiftDurations #-1 #0 $m #})
 
-% A3: the trumpets' old 6/8 lines. One 6/8 bar lasts two 2/2 bars; its
-% half-way bar line is hidden in the trumpet staves and does not reach down.
+% A3: the winds' 6/8 lines (the old trumpet triplets). One 6/8 bar lasts two
+% 2/2 bars; its half-way bar line is hidden in the winds staff and does not reach down.
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
 sixBars = { s1*32 \repeat unfold 8 { s1 \once \override Staff.BarLine.stencil = ##f
@@ -273,12 +273,15 @@ spencer-form = {
 
 spencerScore = <<
   \new StaffGroup <<
+    % A3: the winds, both lines on one staff (the old 6/8 triplets)
+    \new Staff \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
+      << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
+           \tptSix \partCombine \propre-high-A-one-six \propre-high-A-two-six
+           \cut { \tacetA \tacetA \tacetA } } >>
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
-      << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
-           \tptSix \propre-high-A-one-six \cut { \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." } >>
+      { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." }
     \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
-           \tptSix \propre-high-A-two-six \cut { \spencer-tpt-two-A \spencer-tpt-two-B } } >>
+      { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-B } }
     \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
       { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-B } }
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }

@@ -249,19 +249,19 @@ cut = #(define-music-function (m) (ly:music?)
 % 2/2 bars; its half-way bar line is hidden in the winds staff and does not reach down.
 % Spencer's trumpet melody in 6/8 eighths: each quarter-note triplet becomes a
 % beamed group of three; his c8. d16~ d8 es16 d16 bars keep the last note, as a
-% sixteenth pair on the group's third eighth, and so does the last bar
-% (c8 es e16 f r4.): every wind phrase ends that way.
+% sixteenth pair on the group's third eighth; the last bar (score 47-48,
+% 63-64, 79-80) ties it over: c8 es e16 f~ f4.
 spencer-winds-one-six = {
   r4. r4. | r4. r4. |
   f'8[ f' f'] bes'[ a' bes'] | c''8[ bes' g'16 f'] r4. |
   d''8[ d'' d''] es''[ d'' d''] | c''8[ d'' es''16 d''] r4. |
-  es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''] r4. |
+  es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''~] f''4. |
 }
 spencer-winds-two-six = {
   d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
   d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
   d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
-  d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'] r4. |
+  d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. |
 }
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})

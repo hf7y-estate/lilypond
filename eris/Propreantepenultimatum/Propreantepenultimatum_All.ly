@@ -40,15 +40,13 @@ form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
   \tempo 2 = 100
-  % pass 1: shorter lines, room for the countdown words in bars 3-5 and 8
-  \mark #1 s1*4 \break s1*4 \break s1*8 \break
-  \grace s8 \mark #2 s1*2 s2.*2 s1*2 s2.*2 \break s1*2 s2.*2 s1*4 \break
-  \repeat unfold 3 {
-    \mark #1 s1*8 \break s1*8 \break
-    \grace s8 \mark #2 s1*2 s2.*2 s1*2 s2.*2 \break s1*2 s2.*2 s1*4 \break
-  }
-  \mark #1 s1*8 \break s1*8 \break
-  \mark #3 s1*8 \break s1*8
+  % A1: shorter lines, room for the countdown words in bars 3-5 and 8
+  \propre-markA "A1" s1*4 \break s1*4 \break s1*8 \break
+  \propre-markA "A2" s1*8 \break s1*8 \break
+  \propre-markA "A3" s1*8 \break s1*8 \break
+  \propre-markA "A4" s1*8 \break s1*8 \break
+  \propre-markA "A5" s1*8 \break s1*8 \break
+  \grace s8 \mark #2 s1*2 s2.*2 s1*2 s2.*2 \break s1*2 s2.*2 s1*4
 }
 
 % \tempo is two things in 2.24: the printed mark (TempoChangeEvent) and
@@ -85,17 +83,19 @@ doubled = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 \noT
     \with-color #(x11-color 'blue) \bold "▶ play MIDI"
 }
 
+tbnA = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \propre-mid-A-trip-six }
 tptA = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \propre-high-A-six }
 
 propreScore = <<
   \new StaffGroup <<
     \new Staff \with { instrumentName = "B♭ Tpt / Cl" shortInstrumentName = "B♭" midiInstrument = "trumpet" }
       << \form \msRange g f'' fis a'' \plainRests { \transpose bes c' { \clef treble \key d \minor
-           \repeat unfold 2 { \time 4/4 \doubled \propre-tacet-A \doubled \propre-high-B }
-           \repeat unfold 2 { \tptA \time 4/4 \doubled \propre-high-B }
-           \tptA \time 4/4 \doubled \propre-high-C \bar "|." } } >>
+           \time 4/4 \doubled \propre-tacet-A \doubled \propre-tacet-A
+           \tptA \tptA \tptA \time 4/4 \doubled \propre-high-B \bar "|." } } >>
     \new Staff \with { instrumentName = "Tbn / Bar" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
-      \msRange g, es' f, f' \plainRests { \doubled \propre-mid }
+      \msRange g, es' f, f' \plainRests {
+        \doubled { \clef bass \propre-start \propre-tacet-A \propre-mid-A-four }
+        \tbnA \time 4/4 \doubled { \propre-mid-A \propre-mid-A \propre-mid-B } \bar "|." }
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
       \msRange g,, es g,, f \plainRests { \doubled \propre-bass }
   >>

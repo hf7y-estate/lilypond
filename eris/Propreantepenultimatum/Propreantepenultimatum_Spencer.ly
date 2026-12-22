@@ -165,7 +165,7 @@ spencer-snare = \relative e, {
 }  % 24 bars
 
 spencer-kick = \relative f, {
-  f4 r4 f4 r8. f16 |  % 1
+  f16 f r8 r4 f16 f r8 r8. f16 |  % 1  (score bars 1-2: the tuba's rhythm)
   f8. f16 r16 f8 f16 r2 |  % 2
   f4 r4 f4 r8. f16 |  % 3
   f8. f16 r16 f8 f16 r2 |  % 4

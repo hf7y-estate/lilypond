@@ -35,13 +35,15 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 
 Printed layout (`spencerPrint`, 3 pages):
 - **A1–A5** share their music, so page 1 prints them once: 8 bars on two systems, bars 1–4 under a 3× repeat, then bars 13–16, then a double bar (sections repeat as a rule). The bar numbers match the unfolded score.
-- **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 2 (sn tacet); 5th tutti.
-- **Staves:**
-  - No drum staff: the cue box names the drums, and the MIDI plays them.
+- **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 1 (sn tacet); 5th tutti.
+- **Staves**, in orchestral order:
+  - Winds and trumpet 1 on one staff in 6/8. Winds are chords, stems up. Trumpet 1 has stems down: the winds' 2nd and 3rd notes of each group, with the rest beamed in. Phrase ends tie over every time.
+  - Trumpet 2.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
-  - Winds and trumpet 2 on one staff in 6/8. Winds are chords, stems up. Trumpet 2 has stems down: the winds' 2nd and 3rd notes of each group, with the rest beamed in. Phrase ends tie over every time.
-  - Trumpet 1, then tuba.
-- **Bar lines:** the half-way bar lines inside a 6/8 bar are cut at the trombone; the full 6/8 bar lines cross all staves.
+  - Tuba.
+  - No drum staff: the cue box names the drums, and the MIDI plays them.
+  - In the .ly, trumpet 1 is `spencer-tpt-two-*` and trumpet 2 is `spencer-tpt-one-*`.
+- **Bar lines:** the half-way bar lines inside a 6/8 bar are hidden on the winds staff.
 - **Countdown:** not printed in the score, since it went with the drum staff. The words are still in `spencer-words`.
 
 The MIDI (`spencerScore`) plays every pass written out, with its own players. The printed page comes from `spencerPrint`.

@@ -51,7 +51,8 @@ propre-high-A-two-drop-six = {
   r8[ f' g'] r[ g' bf'] | r[ g' bf'] b'4. |
 }
 propre-high-A-one-fill = {
-  \repeat unfold 3 { d'8 r8 r4 ef'8 r8 r4 | c'8 r8 r4 r2 | }
+  % score (B-flat): e4 r4 r2 | f4 r4 r2 | d4 r4 r2 | r2 e2 | -- the last on the tuba's pen- beat
+  \repeat unfold 3 { d'8 r8 r4 ef'8 r8 r4 | c'8 r8 r4 r4 d'4 | }
   d'8 r8 r4 ef'8 r8 r4 | a'8 r8 r4 r2 |
 }
 % A3, trumpet 1: straight, with the low brass; one accented hit per phrase

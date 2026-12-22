@@ -83,24 +83,30 @@ doubled = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 \noT
     \with-color #(x11-color 'blue) \bold "▶ play MIDI"
 }
 
+% A3, A4: trumpet 1, trombone 2 and tuba are in 4/4 against 6/8 in trumpet 2
+% and trombone 1. At the half-way bar lines of the 6/8 bars, trumpet 1's bar
+% line does not reach down, so only trombone 2 and tuba are joined.
+midBars = { s1*32 \repeat unfold 16 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 tbnA = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \propre-mid-A-trip-six }
 tptOne = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \propre-high-A-one-six }
+tptTwoDrop = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \propre-high-A-two-drop-six }
 tptTwo = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \propre-high-A-two-six }
 
 propreScore = <<
   \new StaffGroup <<
     \new Staff \with { instrumentName = "B♭ Tpt 1" shortInstrumentName = "B♭ 1" midiInstrument = "trumpet" }
-      << \form \msRange g f'' fis a'' \plainRests { \transpose bes c' { \clef treble \key d \minor
-           \time 4/4 \doubled \propre-tacet-A \doubled \propre-tacet-A \doubled \propre-high-A-one-hits
-           \tptOne \tptOne \time 4/4 \doubled \propre-high-B \bar "|." } } >>
+      << \form \midBars \msRange g f'' fis a'' \plainRests { \transpose bes c' { \clef treble \key d \minor
+           \time 4/4 \doubled \propre-tacet-A \doubled \propre-tacet-A
+           \doubled \propre-high-A-one-hits \doubled \propre-high-A-one-fill
+           \tptOne \time 4/4 \doubled \propre-high-B \bar "|." } } >>
     \new Staff \with { instrumentName = "B♭ Tpt 2" shortInstrumentName = "B♭ 2" midiInstrument = "trumpet" }
       \msRange g f'' fis a'' \plainRests { \transpose bes c' { \clef treble \key d \minor
            \time 4/4 \doubled \propre-tacet-A \doubled \propre-tacet-A
-           \tptTwo \tptTwo \tptTwo \time 4/4 \doubled \propre-high-B \bar "|." } }
+           \tptTwoDrop \tptTwoDrop \tptTwo \time 4/4 \doubled \propre-high-B \bar "|." } }
     \new Staff \with { instrumentName = "Tbn 1" shortInstrumentName = "Tbn 1" midiInstrument = "trombone" }
       \msRange g, es' f, f' \plainRests {
-        \doubled { \clef bass \propre-start \propre-tacet-A \propre-mid-A-four }
-        \tbnA \time 4/4 \doubled { \propre-mid-A \propre-mid-A \propre-mid-B } \bar "|." }
+        \doubled { \clef bass \propre-start \propre-tacet-A \propre-tacet-A }
+        \tbnA \tbnA \time 4/4 \doubled { \propre-mid-A \propre-mid-B } \bar "|." }
     \new Staff \with { instrumentName = "Tbn 2" shortInstrumentName = "Tbn 2" midiInstrument = "trombone" }
       \msRange g, es' f, f' \plainRests { \doubled \propre-mid-two }
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }

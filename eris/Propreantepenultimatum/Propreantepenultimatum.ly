@@ -40,6 +40,20 @@ propre-high-A-one-six = {
   d''8[ d'' d''] ef''[ d'' d''] | c''[ d'' ef''] r4. |
   ef''8[ d'' c''] d''[ c'' bf'] | c''[ ef'' e''] f''4. |
 }
+% A3, A4: trumpet 2 (and trombone 1) drop the first note of every triplet;
+% in A4 trumpet 1 plays those notes, straight, in the trombone 2 rhythm.
+propre-high-A-two-drop = {
+  \repeat unfold 3 { \tuplet 3/2 { r4 d' d' } \tuplet 3/2 { r d' d' } | \tuplet 3/2 { r4 d' ef' } r2 | }
+  \tuplet 3/2 { r4 f' g' } \tuplet 3/2 { r g' bf' } | \tuplet 3/2 { r4 g' bf' } b'2 |
+}
+propre-high-A-two-drop-six = {
+  \repeat unfold 3 { r8[ d' d'] r[ d' d'] | r[ d' ef'] r4. | }
+  r8[ f' g'] r[ g' bf'] | r[ g' bf'] b'4. |
+}
+propre-high-A-one-fill = {
+  \repeat unfold 3 { d'8 r8 r4 ef'8 r8 r4 | c'8 r8 r4 r2 | }
+  d'8 r8 r4 ef'8 r8 r4 | a'8 r8 r4 r2 |
+}
 % A3, trumpet 1: straight, with the low brass; one accented hit per phrase
 % (score: R1 | R1 | R1 | r4 e2.-> | in B-flat).
 propre-high-A-one-hits = { \repeat unfold 3 { R1 | r2 r8 d''4.-> | } R1*2 }
@@ -101,23 +115,15 @@ propre-mid-A-four = {
   d2 g2 |  % 7
   bf1 |  % 8
 }
-% A3: triplet feel with the trumpet (its lower voice, an octave down).
-% Parts in 4/4 triplets; the score's 6/8 copy is propre-mid-A-trip-six.
+% A3, A4: trombone 1 with trumpet 2 (an octave down), first note of each
+% triplet dropped. Parts in 4/4 triplets; the score's 6/8 copy is -six.
 propre-mid-A-trip = {
-  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 1
-  \tuplet 3/2 { c4 d ef } r2 |  % 2
-  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 3
-  \tuplet 3/2 { c4 d ef } r2 |  % 4
-  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 5
-  \tuplet 3/2 { c4 d ef } r2 |  % 6
-  \tuplet 3/2 { d4 f g } \tuplet 3/2 { ef g bf } |  % 7
-  \tuplet 3/2 { a4 g bf } b2 |  % 8
+  \repeat unfold 3 { \tuplet 3/2 { r4 d d } \tuplet 3/2 { r d d } | \tuplet 3/2 { r4 d ef } r2 | }
+  \tuplet 3/2 { r4 f g } \tuplet 3/2 { r g bf } | \tuplet 3/2 { r4 g bf } b2 |
 }
 propre-mid-A-trip-six = {
-  d8[ d d] ef[ d d] | c[ d ef] r4. |
-  d8[ d d] ef[ d d] | c[ d ef] r4. |
-  d8[ d d] ef[ d d] | c[ d ef] r4. |
-  d8[ f g] ef[ g bf] | a[ g bf] b4. |
+  \repeat unfold 3 { r8[ d d] r[ d d] | r[ d ef] r4. | }
+  r8[ f g] r[ g bf] | r[ g bf] b4. |
 }
 propre-mid-B = {
   \repeat volta 2 {
@@ -172,9 +178,10 @@ endOne   = { d,16 d, r8 r4 r4. d,8 | }
 %                    pre ante pen ulti
 % Timed from the start of the piece in original values (score bar 3 = original
 % bar 2, second half); the score doubles them with the music.
-% A1 as before; from A2 (score bar 20) "4 3 2 1" on every countdown bar.
+% A1: "5 4 3 2 1" once (score bars 3-4; bars 8 and 12 repeat bar 4 unnumbered);
+% from A2 (score bar 20) "4 3 2 1" on every countdown bar.
 propre-count = \lyricmode {
-  \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1 \skip 2 "4"8 "3" "2" "1" \skip 1*4
+  \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1*6
   \repeat unfold 4 { \repeat unfold 3 { \skip 1 \skip 2 "4"8 "3" "2" "1" } \skip 1*2 }
 }
 propreBassA = #(define-music-function (ending last) (ly:music? ly:music?)
@@ -274,18 +281,20 @@ propre-marks = {
 }
 % FORM: A1 A2 A3 A4 A5 B.  (propre-*-C is not in the form.)
 %   A1  snare and bass drum alone (the bass drum carries the tuba's rhythm)
-%   A2  tuba and trombones join, the "pre-" pass: whole notes, accented hit on 1
-%   A3  trumpet 2 + trombone 1 in triplets; trumpet 1 hits, trombone 2 with the tuba
-%   A4, A5  all: trumpets split the triplet chords, trombones in unison
+%   A2  tuba and trombone 2 join, the "pre-" pass: whole notes, accented hit on 1
+%   A3  trumpet 2 + trombone 1 in triplets, first note dropped; trumpet 1 hits;
+%       trombone 2 with the tuba
+%   A4  as A3, trumpet 1 plays the dropped notes, straight
+%   A5  all: trumpets split the triplet chords, trombones in unison
 propre-tacet-A = { R1*8 }
 propre-high-one = { \clef treble \propre-start
-  \propre-tacet-A \propre-tacet-A \propre-high-A-one-hits \propre-high-A-one \propre-high-A-one
+  \propre-tacet-A \propre-tacet-A \propre-high-A-one-hits \propre-high-A-one-fill \propre-high-A-one
   \propre-high-B \bar "|." }
 propre-high-two = { \clef treble \propre-start
-  \propre-tacet-A \propre-tacet-A \propre-high-A-two \propre-high-A-two \propre-high-A-two
+  \propre-tacet-A \propre-tacet-A \propre-high-A-two-drop \propre-high-A-two-drop \propre-high-A-two
   \propre-high-B \bar "|." }
 propre-mid-one = { \clef bass \propre-start
-  \propre-tacet-A \propre-mid-A-four \propre-mid-A-trip \propre-mid-A \propre-mid-A
+  \propre-tacet-A \propre-tacet-A \propre-mid-A-trip \propre-mid-A-trip \propre-mid-A
   \propre-mid-B \bar "|." }
 propre-mid-two = { \clef bass \propre-start
   \propre-tacet-A \propre-mid-A-four \propre-mid-A \propre-mid-A \propre-mid-A

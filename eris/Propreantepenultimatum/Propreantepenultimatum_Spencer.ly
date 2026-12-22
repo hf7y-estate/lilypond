@@ -30,7 +30,7 @@ spencer-tpt-one-B = {
   b'8. a'16 r8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
   R1 |  % 11 (low block)
   r2 \time 1/2 r4 \time 2/2 |  % 12 (low block) (score 88: a half bar)
-  d'16-\tweak whiteout #1 -\tweak whiteout-style #'outline -\tweak layer #2 _\markup \italic "Tba sim." ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
+  d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
   c''8. d''16 r8 ees''8 \time 1/2 f''8 f''8 \time 2/2 |  % 14 (score 92: a half bar)
   R1 |  % 15 (low block)
   r2 \time 1/2 r4 |  % 16 (low block; score 96: a half bar)
@@ -193,12 +193,14 @@ spencer-winds-A-tied-print = {
   }
   \spencer-winds-tail-chords
 }
-% tuba B on the page: written once (85-88); "Tba sim." under system 3; it plays throughout
+% tuba B on the page: printed with the trombone (85-88, 93-96); it plays throughout
 spencer-tuba-B-print = {
   R1 | r2 \time 1/2 r4 \time 2/2 |
   d,4 r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 g,8 \time 1/2 ees,4 \time 2/2 |  % score 88: a half bar
-  R1 | r2 \time 1/2 r4 \time 2/2 | R1 | r2 \time 1/2 r4 |
+  R1 | r2 \time 1/2 r4 \time 2/2 |
+  d,4 r8 ees,8 d,4 cis,4 |
+  d,8. ees,16 r8 f,8 \time 1/2 r16 g,16 r8 |  % score 96: a half bar
 }
 % winds and trumpet 2 written as one voice (printed score): trumpet 2's notes
 % join the winds' chords; in bars 13-15 they double winds notes already there
@@ -210,7 +212,7 @@ spencer-winds-tpt-print = {
   \spencer-winds-tail-chords
 }
 tptSix = #(define-music-function (m) (ly:music?)
-  #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
+  #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
 sixBars = { s1*16 \repeat unfold 12 { s1 \once \override Staff.BarLine.stencil = ##f
                                        \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 tacetA = { \repeat volta 3 { R1*2 } R1 R2 }  % an A, folded: 3x bars 1-4, then 13-15
@@ -239,16 +241,15 @@ spencerScore = <<
     \new Staff = "Winds" \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
       << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
            \repeat unfold 3 { \tptSix \spencer-winds-A-tied-print }
-           \cut \tacetB } >>
+           \cut \spencer-tpt-two-B } >>
     % trumpet 2 (the 6/8 line, with the winds) and trumpet 1
     \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
       << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA }
-           \repeat unfold 2 { \tptSix \spencer-tpt-two-six-A-five } \cut \tacetB } >>
+           \repeat unfold 2 { \tptSix \spencer-tpt-two-six-A-five } \cut \spencer-tpt-one-B } >>
     \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A }
-           % B: both trumpets on this staff
-           \set Staff.shortInstrumentName = "Tpt 1, 2"
-           \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
+           % B: both trumpets play the trumpet line; the winds the second line
+           \cut \spencer-tpt-one-B \bar "|." } >>
     \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
       << { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A-five \spencer-tbn-B } } >>
     \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
@@ -293,7 +294,7 @@ spencer-form-print = {
     \line { \bold "3rd" "time: tbn + sn + winds" }
     \line { \bold "4th" "time: tbn + winds + tpt 2 (sn tacet)" }
     \line { \bold "5th" "time: tutti (+ tpt 1, tba, bd, cym)" } }
-  \set Score.currentBarNumber = #81 \pageBreak
+  \set Score.currentBarNumber = #81 \break
   % B: high and low trade 4-bar blocks, one system each, each ending in a half bar (84, 88, 92, 96)
   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
   \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*3 s2
@@ -321,12 +322,13 @@ spencerPrint = \new StaffGroup <<
   \new Staff = "Trumpet 1" \with { instrumentName = "Tpt 1" shortInstrumentName = "Tpt 1" }
     << \spencer-form-print \midBarsTop
        { \clef treble \key d \minor \cut \spencer-tpt-one-A
-         \set Staff.shortInstrumentName = "Tpt 1, 2"
-         \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
-  % winds (stems up) and trumpet 2 (stems down) on one staff
+         \set Staff.shortInstrumentName = "Tpt"
+         \cut \spencer-tpt-one-B \bar "|." } >>
+  % winds and trumpet 2 on one staff in A; in B the winds take the second line
   \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Ww" "Tpt 2" }
                                 shortInstrumentName = \markup \center-column { "Ww" "Tpt 2" } }
-    << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print \cut \tacetB } >>
+    << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print
+         \set Staff.shortInstrumentName = "Ww" \cut \spencer-tpt-two-B } >>
   \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
     { \clef bass \key d \minor \cut { \spencer-tbn-A \spencer-tbn-B } }
   \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }

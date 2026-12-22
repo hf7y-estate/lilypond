@@ -203,10 +203,14 @@ endOne   = { d,16 d, r8 r4 r4. d,8 | }
 % Timed from the start of the piece in original values (score bar 3 = original
 % bar 2, second half); the score doubles them with the music.
 % A1: "5 4 3 2 1" once (score bars 3-4; bars 8 and 12 repeat bar 4 unnumbered);
-% from A2 (score bar 20) "4 3 2 1" on every countdown bar.
+% from A2 (score bar 20) the beats the tuba holds: A2 4 3 2 1, A3 3 2 1,
+% A4 2 1, A5 1.
 propre-count = \lyricmode {
   \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1*6
-  \repeat unfold 4 { \repeat unfold 3 { \skip 1 \skip 2 "4"8 "3" "2" "1" } \skip 1*2 }
+  \repeat unfold 3 { \skip 1 \skip 2 "4"8 "3" "2" "1" } \skip 1*2
+  \repeat unfold 3 { \skip 1 \skip 2 \skip 8 "3"8 "2" "1" } \skip 1*2
+  \repeat unfold 3 { \skip 1 \skip 2. "2"8 "1" } \skip 1*2
+  \repeat unfold 3 { \skip 1 \skip 2.. "1"8 } \skip 1*2
 }
 propreBassA = #(define-music-function (ending last) (ly:music? ly:music?)
   #{ \propre-bass-pattern $ending \propre-bass-pattern $ending
@@ -270,12 +274,21 @@ propre-bd-C = \drummode { \time 4/4 \repeat unfold 4 { bd2 r2 | R1 | } }
 propreBdA = #(define-music-function (ending) (ly:music?)
   #{ \time 4/4 \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-tail #})
 
-propre-sn-pattern = \drummode { r4 sn8 r8 r4 sn16 sn r8 | r8 r16 sn16 sn8 sn8:32~ sn2:32 | }
-% A2: the roll gives way to one accented hit on the score's downbeat, with the
-% tuba and trombone whole note.
-propre-sn-pattern-hit = \drummode { r4 sn8 r8 r4 sn16 sn r8 | r8 r16 sn16 sn8 r8 sn4-> r4 | }
-propre-sn-A-hit = { \time 4/4 \propre-sn-pattern-hit \propre-sn-pattern-hit \propre-sn-pattern-hit \drummode { R1*2 } }
-propre-sn-A = { \time 4/4 \propre-sn-pattern \propre-sn-pattern \propre-sn-pattern \drummode { R1*2 } }
+% The roll moves with the tuba's held note (score values):
+%   A1 bar 3 beat 4 (tied over), A2 bar 4 beat 1 (accented), A3 beat 2 (tied
+%   into the next bar, like the tuba), A4 beat 3, A5 beat 4.
+propre-sn-one  = \drummode { r4 sn8 r8 r4 sn16 sn r8 | }
+propre-sn-one-tied = \drummode { sn8:32 r8 sn8 r8 r4 sn16 sn r8 | }
+propre-sn-five  = \drummode { r8 r16 sn16 sn8 sn8:32~ sn2:32 | }
+propre-sn-four  = \drummode { r8 r16 sn16 sn8 r8 sn2:32-> | }
+propre-sn-three = \drummode { r8 r16 sn16 sn8 r8 r8 sn4.:32~ | }
+propre-sn-two   = \drummode { r8 r16 sn16 sn8 r8 r4 sn4:32 | }
+propre-sn-ulti  = \drummode { r8 r16 sn16 sn8 r8 r4. sn8:32 | }
+propreSnA = #(define-music-function (ending) (ly:music?)
+  #{ \time 4/4 \propre-sn-one $ending \propre-sn-one $ending \propre-sn-one $ending \drummode { R1*2 } #})
+propre-sn-A-ante = { \time 4/4
+  \propre-sn-one \propre-sn-three \propre-sn-one-tied \propre-sn-three
+  \propre-sn-one-tied \propre-sn-three \drummode { sn8:32 r8 r4 r2 | R1 | } }
 propre-sn-B = \drummode {
   \repeat volta 2 { \grace s16 R1 | \time 3/4 R2. | \time 4/4 R1 | \time 3/4 R2. | }
   \repeat volta 2 { \time 4/4 R1 | \time 3/4 R2. | \time 4/4 R1 | R1 | }
@@ -284,7 +297,8 @@ propre-sn-C = \drummode { \time 4/4 R1*8 }
 
 propre-drum-start = { \time 4/4 \tempo 4 = 100 }
 propre-sn = { \propre-drum-start
-  \propre-sn-A \propre-sn-A-hit \propre-sn-A \propre-sn-A \propre-sn-A
+  \propreSnA \propre-sn-five \propreSnA \propre-sn-four \propre-sn-A-ante
+  \propreSnA \propre-sn-two \propreSnA \propre-sn-ulti
   \propre-sn-B \bar "|." }
 propre-bd = { \propre-drum-start
   \propreBdA \propre-bd-five

@@ -1,6 +1,6 @@
 \version "2.24.0"
-% FORM (additive): A1 snare | A2 + trombone | A3 + winds on one staff, the old 6/8
-% triplets | A4 + trumpets, tuba, kick and cymbal (trumpets as Spencer, straight) | B =
+% FORM (additive): A1 snare | A2 + trombone | A3 + winds on one staff, Spencer's
+% trumpet melody in 6/8 | A4 + trumpets, tuba, kick and cymbal (trumpets as Spencer, straight) | B =
 % Spencer's bars 9-24. Each A is Spencer's bars 1-8; the snare and trombone
 % lines there are rewritten, and the kick follows the tuba and trumpets.
 %
@@ -12,7 +12,6 @@
 % them: snare E -> snare, D -> acoustic snare; kick/tom F -> bass drum,
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat.
 \include "../Global.ly"
-\include "Propreantepenultimatum.ly"  % for the old 6/8 trumpet lines (A3)
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
 
@@ -250,8 +249,23 @@ spencerDrums = #(define-music-function (m) (ly:music?)
 cut = #(define-music-function (m) (ly:music?)
   #{ \time 2/2 \shiftDurations #-1 #0 $m #})
 
-% A3: the winds' 6/8 lines (the old trumpet triplets). One 6/8 bar lasts two
+% A3: the winds' 6/8 lines. One 6/8 bar lasts two
 % 2/2 bars; its half-way bar line is hidden in the winds staff and does not reach down.
+% Spencer's trumpet melody in 6/8 eighths: each quarter-note triplet becomes a
+% beamed group of three; his c8. d16~ d8 es16 d16 bars keep the last note, as a
+% sixteenth pair on the group's third eighth.
+spencer-winds-one-six = {
+  r4. r4. | r4. r4. |
+  f'8[ f' f'] bes'[ a' bes'] | c''8[ bes' g'16 f'] r4. |
+  d''8[ d'' d''] es''[ d'' d''] | c''8[ d'' es''16 d''] r4. |
+  es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''] f''4. |
+}
+spencer-winds-two-six = {
+  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
+  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
+  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
+  d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'] b'4. |
+}
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
 sixBars = { s1*32 \repeat unfold 8 { s1 \once \override Staff.BarLine.stencil = ##f
@@ -276,7 +290,7 @@ spencerScore = <<
     % A3: the winds, both lines on one staff (the old 6/8 triplets)
     \new Staff \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
       << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
-           \tptSix \partCombine \propre-high-A-one-six \propre-high-A-two-six
+           \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six
            \cut { \tacetA \tacetA \tacetA } } >>
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." }

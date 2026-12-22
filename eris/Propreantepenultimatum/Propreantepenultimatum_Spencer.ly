@@ -26,8 +26,9 @@ spencer-tpt-one-A = {
 }
 
 spencer-tpt-one-B = {
-  f''16 ees''16 ~ ees''8 f''16 ees''16 ~ ees''8 d''8 cis''8 d''8 cis''8 |  % 9
-  c''8 bes'8 a'8 gis'8 \tuplet 3/2 { g'8 f'8 ees'8 } d'4 |  % 10
+  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4 r4 a4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
+  b'8 r8 a'8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
   d'1 ~ |  % 11
   d'2. fis'4 |  % 12
   d'16 ees'16 ~ ees'8 f'16 fis'16 ~ fis'8 g'8 gis'8 a'8 bes'8 |  % 13
@@ -68,8 +69,9 @@ spencer-tpt-two-A-five = {
 }
 
 spencer-tpt-two-B = {
-  f''16 ees''16 ~ ees''8 f''16 ees''16 ~ ees''8 d''8 cis''8 d''8 cis''8 |  % 9
-  c''8 bes'8 a'8 gis'8 \tuplet 3/2 { g'8 f'8 ees'8 } d'4 |  % 10
+  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4 r4 a4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
+  b'8 r8 a'8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
   d'1 ~ |  % 11
   d'2. fis'4 |  % 12
   d'16 ees'16 ~ ees'8 f'16 fis'16 ~ fis'8 g'8 gis'8 a'8 bes'8 |  % 13
@@ -103,7 +105,7 @@ spencer-tbn-A-five = {
 
 spencer-tbn-B = {
   a2 gis2 |  % 9
-  g2 f4 d4 |  % 10
+  g2 \time 1/2 f4 \time 2/2 |  % 10 (score 84: a half bar)
   d8. d16 r8 d8 ees4 ees8 ees8 |  % 11
   f8. g16 ~ g8 gis8 b4 c'4 |  % 12
   d2 f2 |  % 13
@@ -131,7 +133,7 @@ spencer-tuba-A = {
 
 spencer-tuba-B = {
   d,4 r8 ees,8 d,4 cis,4 |  % 9
-  d,8. ees,16 r8 f,8 ees,4 d,4 |  % 10
+  d,8. ees,16 r8 f,8 \time 1/2 ees,4 \time 2/2 |  % 10 (score 84: a half bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 11
   d,8. ees,16 r8 g,8 ees,4 d,4 |  % 12
   d,4 r8 ees,8 d,4 cis,4 |  % 13
@@ -161,7 +163,7 @@ spencer-cym-A = {
 
 spencer-cym-B = {
   R1 |  % 9
-  R1 |  % 10
+  r2 \time 1/2 r4 \time 2/2 |  % 10 (score 84: a half bar)
   R1 |  % 11
   R1 |  % 12
   R1 |  % 13
@@ -191,7 +193,7 @@ spencer-snare-A = {
 
 spencer-snare-B = {
   r4 e,4 r4 e,8 e,8 |  % 9
-  r8. e,16 r8 e,8 r8 e,16 d,16 e,8 e,8 |  % 10
+  r8. e,16 r8 e,8 \time 1/2 r8 e,16 d,16 \time 2/2 |  % 10 (score 84: a half bar)
   r4 e,4 r4 e,8 e,8 |  % 11
   r8. e,16 r8 e,8 r8 e,16 d,16 e,8 e,8 |  % 12
   r4 e,4 r4 e,8 e,8 |  % 13
@@ -224,7 +226,9 @@ spencer-kick-A = {
 % kick B (score), with the tuba: bd4 bd bd bd | bd2 bd2 | bd4. bd8 r4 bd4 | bd2 bd2 |,
 % through the whole B section (replaces Spencer's kick/tom there)
 spencer-kick-B = {
-  \repeat unfold 8 {
+  f,8 f, f, f, f,4 f,4 |
+  f,8. f,16 r8 f,8 \time 1/2 f,4 \time 2/2 |  % score 84: a half bar
+  \repeat unfold 7 {
     f,8 f, f, f, f,4 f,4 |
     f,8. f,16 r8 f,8 f,4 f,4 |
   }
@@ -287,6 +291,7 @@ tptSix = #(define-music-function (m) (ly:music?)
 sixBars = { s1*32 \repeat unfold 24 { s1 \once \override Staff.BarLine.stencil = ##f
                                        \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 tacetA = { R1*8 }
+tacetB = { R1 R2 \time 1/2 R4 \time 2/2 R1*14 }  % B, with its half bar
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
   \skip 1*7 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16 -- matum4
@@ -299,7 +304,7 @@ spencer-form = {
   \mark \markup \box \pad-markup #0.3 \bold "A3" \repeat unfold 4 { s1*4 \break }
   \mark \markup \box \pad-markup #0.3 \bold "A4" \repeat unfold 4 { s1*4 \break }
   \mark \markup \box \pad-markup #0.3 \bold "A5" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "B" \repeat unfold 7 { s1*4 \break } s1*4
+  \mark \markup \box \pad-markup #0.3 \bold "B" s1*3 s2 \break \repeat unfold 6 { s1*4 \break } s1*4  % bar 84 is a half bar
 }
 
 spencerScore = <<
@@ -309,12 +314,15 @@ spencerScore = <<
       << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
            \repeat unfold 2 { \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six }
            \tptSix \partCombine \spencer-winds-one-six-tied \spencer-winds-two-six-tied
-           \cut { \tacetA \tacetA } } >>
+           \cut \tacetB } >>
     % trumpet 2 above trumpet 1, next to the winds
     \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A-five \spencer-tpt-two-B } } >>
+      << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A-five \tacetB } } >>
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
-      << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." } >>
+      << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A }
+           % B: both trumpets on this staff
+           \set Staff.shortInstrumentName = "Tpt 1, 2"
+           \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
     \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
       << { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A-five \spencer-tbn-B } } >>
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }

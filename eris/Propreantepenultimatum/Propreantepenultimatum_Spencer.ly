@@ -92,14 +92,14 @@ spencer-tbn = \relative d {
 }  % 24 bars
 
 spencer-tuba = \relative d, {
-  % bars 1-6: the cut-time figure (score: d8 d r4 r2 | d8 d d4 r4 r8 d |
-  % d4 r4 r4 d4~ | d4 r4 r4 r8 c8), Spencer's pickups (c, e-flat, c) a bar later
-  d16 d r8 r4 d16 d d8 r8 r16 d16 |  % 1
-  d8 r8 r8 d8~ d8 r8 r8 r16 c16 |  % 2
-  d16 d r8 r4 d16 d d8 r8 r16 d16 |  % 3
-  d8 r8 r8 d8~ d8 r8 r8 r16 es16 |  % 4
-  d16 d r8 r4 d16 d d8 r8 r16 d16 |  % 5
-  d8 r8 r8 d8~ d8 r8 r8 r16 c16 |  % 6
+  % bars 1-6 (score: d8 d r4 r2 | d8 d r4 r4. d8 | d4 r4 r4 r8 c8 | R1):
+  % Spencer's figure, his pickup (c, e-flat, c) on the and of 4 of the third bar
+  d16 d r8 r4 d16 d r8 r8. d16 |  % 1
+  d8 r8 r8 r16 c16 r2 |  % 2
+  d16 d r8 r4 d16 d r8 r8. d16 |  % 3
+  d8 r8 r8 r16 es16 r2 |  % 4
+  d16 d r8 r4 d16 d r8 r8. d16 |  % 5
+  d8 r8 r8 r16 c16 r2 |  % 6
   d16 d16 r8 r8. es16 es4 r8. e16 |  % 7
   e4 r4 f2 |  % 8
   d4 r8 es8 d4 cis4 |  % 9

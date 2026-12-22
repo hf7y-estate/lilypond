@@ -175,14 +175,14 @@ cut = #(define-music-function (m) (ly:music?)
 % note of each group, the rest beamed in (r8[ d d]); the phrase ends tie over.
 spencer-tpt-two-six-A-five = {
   \repeat volta 3 { r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'~] d'4. | }
-  r8[ f' g'] r[ g' bes'] | \set Staff.timeSignatureFraction = 3/8 r8[ g' bes'16 b'] |
+  r8[ f' g'] r[ g' bes'] | \set Staff.timeSignatureFraction = 3/8 r8[ g' bes'] |
 }
 % Winds (score and MIDI), on one staff with trumpet 2: the repeat's passes stacked
 % as chords, bars 13-16 as chords too, without the lower octave's d, es, c
 % (trumpet 2 has the lower line's 2nd and 3rd notes)
 spencer-winds-tail-chords = {
   es''8[ <f' d''> <g' c''>] d''[ <g' c''> bes'] |
-  \set Staff.timeSignatureFraction = 3/8 <a' c''>8[ <g' es''> <bes' e''>16 <b' f''>] |
+  \set Staff.timeSignatureFraction = 3/8 <a' c''>8[ <g' es''> <bes' e''>] |
 }
 spencer-winds-A-tied-print = {
   \repeat volta 3 {

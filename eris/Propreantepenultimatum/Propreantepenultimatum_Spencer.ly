@@ -281,63 +281,61 @@ cueBox = #(define-scheme-function (arg) (markup?)
      \textEndMark \markup \fill-line { \box \pad-markup #cue-pad \column { \small #arg } } #})
 sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
                                       \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
-spencer-form-print = {
+spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff \tempo 2 = 100
   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
   \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "A1–A5"
-  s1*4 \numRepeats "3×" \set Score.currentBarNumber = #13
+  s1*4 \numRepeats "3×" \break
   s1*3 \bar "||"  % sections repeat as a rule: the cue box gives the passes
-  \cueBox \markup \column {
+  % the cue box sits to the right of the short last line
+  \tweak self-alignment-X #LEFT \tweak X-offset #3
+  \tweak outside-staff-priority ##f \tweak Y-offset #-4
+  \textEndMark \markup \box \pad-markup #cue-pad \small \column {
     \line { \bold "1st" "time: snare" }
     \line { \bold "2nd" "time: tbn + sn" }
     \line { \bold "3rd" "time: tbn + sn + winds" }
     \line { \bold "4th" "time: tbn + winds + tpt 2 (sn tacet)" }
     \line { \bold "5th" "time: tutti (+ tpt 1, tba, bd, cym)" } }
-  \set Score.currentBarNumber = #81 \break
+}
+spencer-form-print-B = {
+  \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
+  \autoLineBreaksOff
   % B: high and low trade 4-bar blocks, one system each, each ending in a half bar (84, 88, 92, 96)
   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
   \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*3 s2
 }
-% drums on one staff: snare on the top line, bass drum on the bottom line,
-% cymbal on a ledger line above
-#(define spencer-drum-style
-   (alist->hash-table
-     '((snare default #f 1) (acousticsnare default #f 1)
-       (bassdrum default #f -1) (highfloortom default #f -1)
-       (crashcymbal cross #f 3) (openhihat cross #f 3))))
-#(define (rests-to-skips m)
-   (music-map (lambda (x)
-     (if (or (music-is-of-type? x 'rest-event) (music-is-of-type? x 'multi-measure-rest))
-         (make-music 'SkipEvent 'duration (ly:music-property x 'duration))
-         x)) m))
-restsToSkips = #(define-music-function (m) (ly:music?) (rests-to-skips m))
 % Printed order: trumpet 1, winds + trumpet 2, trombone, tuba. Trumpet 1 is
 % spencer-tpt-one-*, trumpet 2 (on the winds staff) spencer-tpt-two-*.
 % In A, trumpet 1's half-way bar lines stop at its staff: they would cross
 % the 6/8 staff below; the full 6/8 bar lines cross.
+% A and B print as two scores, so A's short second line can be ragged.
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
-spencerPrint = \new StaffGroup <<
+spencerPrintA = \new StaffGroup <<
   % drums are not printed (the cue box names them; the MIDI plays them)
   \new Staff = "Trumpet 1" \with { instrumentName = "Tpt 1" shortInstrumentName = "Tpt 1" }
-    << \spencer-form-print \midBarsTop
-       { \clef treble \key d \minor \cut \spencer-tpt-one-A
-         \set Staff.shortInstrumentName = "Tpt"
-         \cut \spencer-tpt-one-B \bar "|." } >>
-  % winds and trumpet 2 on one staff in A; in B the winds take the second line
+    << \spencer-form-print-A \midBarsTop { \clef treble \key d \minor \cut \spencer-tpt-one-A } >>
+  % winds and trumpet 2 on one staff, one voice
   \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Ww" "Tpt 2" }
                                 shortInstrumentName = \markup \center-column { "Ww" "Tpt 2" } }
-    << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print
-         \set Staff.shortInstrumentName = "Ww" \cut \spencer-tpt-two-B } >>
+    << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
   \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
-    { \clef bass \key d \minor \cut { \spencer-tbn-A \spencer-tbn-B } }
+    { \clef bass \key d \minor \cut \spencer-tbn-A }
   \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
-    { \clef bass \key d \minor \cut { \spencer-tuba-A \spencer-tuba-B-print } \bar "|." }
+    { \clef bass \key d \minor \cut \spencer-tuba-A }
+>>
+% B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
+spencerPrintB = \new StaffGroup <<
+  \new Staff = "High" \with { instrumentName = \markup \center-column { "Tpt" "Ww" }
+                              shortInstrumentName = \markup \center-column { "Tpt" "Ww" } }
+    << \spencer-form-print-B { \clef treble \key d \minor \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
+  \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
+    { \clef bass \key d \minor \cut \spencer-tbn-B }
+  \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
+    { \clef bass \key d \minor \cut \spencer-tuba-B-print \bar "|." }
 >>
 
-\score {
-  \spencerPrint
-  \layout { indent = 10\mm short-indent = 10\mm
+spencerPrintLayout = \layout { indent = 10\mm short-indent = 10\mm
     \context { \Score endRepeatBarType = #":|." }  % no flared bracket (Global.ly sets :|])
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
@@ -345,8 +343,13 @@ spencerPrint = \new StaffGroup <<
     % French score: a staff that rests for a whole system is left out of it
     \context { \Staff \RemoveAllEmptyStaves
       \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
-    \context { \DrumStaff \RemoveAllEmptyStaves
-      \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
-  }
 }
+% one page: tighter spacing between systems and between the A and B scores
+\paper {
+  system-system-spacing = #'((basic-distance . 11) (minimum-distance . 8) (padding . 2) (stretchability . 4))
+  score-system-spacing = #'((basic-distance . 12) (minimum-distance . 10) (padding . 3) (stretchability . 4))
+  markup-system-spacing.padding = #1
+}
+\score { \spencerPrintA \layout { \spencerPrintLayout ragged-last = ##t } }
+\score { \spencerPrintB \layout { \spencerPrintLayout } }
 \score { \unfoldRepeats \spencerScore \midi { } }

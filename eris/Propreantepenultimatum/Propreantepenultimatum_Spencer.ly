@@ -295,17 +295,20 @@ sectionWatermark = #(define-music-function (letter) (string?)
        \translate #'(-16 . -34)
        \with-color #(x11-color 'grey85)
        \fontsize #18 \bold #letter #})
+spacingSecondLine = #1.9  % tuned by eye against the first line
 cueBoxY = #-18.5  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff  % the tempo is on the snare system above
   s1*4 \numRepeats "3×" \break
+  % the short line spaced out to about the width of the first line's bars
+  \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
   s1*3 \bar "||"  % sections repeat as a rule: the cue box gives the passes
   % the cue box sits to the right of the short last line, centred on it
   % vertically; pass numbers and descriptions in two columns
   \tweak self-alignment-X #LEFT \tweak X-offset #3
   \tweak outside-staff-priority ##f \tweak Y-offset #cueBoxY
-  \textEndMark \markup \general-align #Y #CENTER \box \pad-markup #1.5 \small \line {
+  \textEndMark \markup \general-align #Y #CENTER \box \pad-markup #1.5 \small \override #'(baseline-skip . 3.6) \line {
     \bold \column { "1st" "2nd" "3rd" "4th" "5th" }
     \hspace #2
     \column { "snares start" "mids join" "winds join" "melody 2 joins, no snare" "all" } }

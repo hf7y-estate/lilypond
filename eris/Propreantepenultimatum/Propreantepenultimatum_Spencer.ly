@@ -177,7 +177,7 @@ cut = #(define-music-function (m) (ly:music?)
 % Trumpet 2 A, in 6/8 under the winds: the winds' lower line without the first
 % note of each group, the rest beamed in (r8[ d d]); the phrase ends tie over.
 spencer-tpt-two-six-A-five = {
-  \repeat volta 3 { r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'~] d'4. | }
+  \repeat volta 3 { r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. | }
   r8[ f' g'] r[ g' bes'] | \set Staff.timeSignatureFraction = 3/8 r8[ g' bes'] |
 }
 % Winds (score and MIDI), on one staff with trumpet 2: the repeat's passes stacked
@@ -190,7 +190,7 @@ spencer-winds-tail-chords = {
 spencer-winds-A-tied-print = {
   \repeat volta 3 {
     r8[ <f' d''> q] r[ <a' d''> <bes' d''>] |
-    r8[ <bes' d''> <g' es''>16 <f' d''>~] q4. |
+    r8[ <bes' d''> <g' es''>16 <f' d''>] r4. |
   }
   \spencer-winds-tail-chords
 }
@@ -208,7 +208,7 @@ spencer-tuba-B-print = {
 spencer-winds-tpt-print = {
   \repeat volta 3 {
     r8[ <d' f' d''> q] r[ <d' a' d''> <d' bes' d''>] |
-    r8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>~] q4. |
+    r8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>] r4. |
   }
   \spencer-winds-tail-chords
 }

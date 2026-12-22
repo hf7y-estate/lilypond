@@ -126,8 +126,8 @@ spencer-tuba-A = {
   \grace ees,16( d,2) \grace ees,16( d,2) |
   des,4 r8 c,8 c,8 c,16 c, c,8 c,16 c,16 |
   \grace ees,16( d,2) \grace ees,16( d,2) |
-  % score bar 72: c4 \grace d8( c4) c4 \grace d8( c4)
-  des,4 r8 c,8 c,8 \grace d,16( c,8) c,8 \grace d,16( c,8) |
+  % score bar 72: c4 d8 c c4 d8 c
+  des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 |
   \repeat unfold 2 {
     \grace ees,16( d,2) \grace ees,16( d,2) |
     des,4 r8 c,8 c,8 c,16 c, c,8 c,16 c,16 |
@@ -213,14 +213,15 @@ spencer-snare-B = {
   r4 e,4 r4 e,8 e,8 |  % 24
 }
 
-% kick A (A5 only): every fourth score bar takes the tuba's 4 8 8 4 8 8
+% kick A (A5 only): every third score bar bd4. bd8 r4 bd4, every fourth
+% the tuba's 4 8 8 4 8 8
 spencer-kick-A = {
   f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 1
-  f,8. f,16 r8 f,16 f,16 f,8 f,16 f, f,8 f,16 f,16 |  % 2
+  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 2
   f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 3
-  f,8. f,16 r8 f,16 f,16 f,8 f,16 f, f,8 f,16 f,16 |  % 4
+  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 4
   f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 5
-  f,8. f,16 r8 f,16 f,16 f,8 f,16 f, f,8 f,16 f,16 |  % 6
+  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 6
   f,16 f,16 r8 r8. f,16 f,4 r8. f,16 |  % 7
   f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 8
 }

@@ -40,6 +40,21 @@ propre-high-A-one-six = {
   d''8[ d'' d''] ef''[ d'' d''] | c''[ d'' ef''] r4. |
   ef''8[ d'' c''] d''[ c'' bf'] | c''[ ef'' e''] f''4. |
 }
+% A3, A4: trumpet 2 (and trombone 1) drop the first note of every triplet;
+% in A4 trumpet 1 plays those notes, straight, in the trombone 2 rhythm.
+propre-high-A-two-drop = {
+  \repeat unfold 3 { \tuplet 3/2 { r4 d' d' } \tuplet 3/2 { r d' d' } | \tuplet 3/2 { r4 d' ef' } r2 | }
+  \tuplet 3/2 { r4 f' g' } \tuplet 3/2 { r g' bf' } | \tuplet 3/2 { r4 g' bf' } b'2 |
+}
+propre-high-A-two-drop-six = {
+  \repeat unfold 3 { r8[ d' d'] r[ d' d'] | r[ d' ef'] r4. | }
+  r8[ f' g'] r[ g' bf'] | r[ g' bf'] b'4. |
+}
+propre-high-A-one-fill = {
+  % score (B-flat): e4 r4 r2 | f4 r4 r2 | d4 r4 r2 | r2 e2 | -- the last on the tuba's pen- beat
+  \repeat unfold 3 { d'8 r8 r4 ef'8 r8 r4 | c'8 r8 r4 r4 d'4 | }
+  d'8 r8 r4 ef'8 r8 r4 | a'8 r8 r4 r2 |
+}
 % A3, trumpet 1: straight, with the low brass; one accented hit per phrase
 % (score: R1 | R1 | R1 | r4 e2.-> | in B-flat).
 propre-high-A-one-hits = { \repeat unfold 3 { R1 | r2 r8 d''4.-> | } R1*2 }
@@ -101,23 +116,39 @@ propre-mid-A-four = {
   d2 g2 |  % 7
   bf1 |  % 8
 }
-% A3: triplet feel with the trumpet (its lower voice, an octave down).
-% Parts in 4/4 triplets; the score's 6/8 copy is propre-mid-A-trip-six.
+% A3, A4: trombone 1 with trumpet 2 (an octave down), first note of each
+% triplet dropped. Parts in 4/4 triplets; the score's 6/8 copy is -six.
 propre-mid-A-trip = {
-  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 1
-  \tuplet 3/2 { c4 d ef } r2 |  % 2
-  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 3
-  \tuplet 3/2 { c4 d ef } r2 |  % 4
-  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 5
-  \tuplet 3/2 { c4 d ef } r2 |  % 6
-  \tuplet 3/2 { d4 f g } \tuplet 3/2 { ef g bf } |  % 7
-  \tuplet 3/2 { a4 g bf } b2 |  % 8
+  \repeat unfold 3 { \tuplet 3/2 { r4 d d } \tuplet 3/2 { r d d } | \tuplet 3/2 { r4 d ef } r2 | }
+  \tuplet 3/2 { r4 f g } \tuplet 3/2 { r g bf } | \tuplet 3/2 { r4 g bf } b2 |
 }
 propre-mid-A-trip-six = {
-  d8[ d d] ef[ d d] | c[ d ef] r4. |
-  d8[ d d] ef[ d d] | c[ d ef] r4. |
-  d8[ d d] ef[ d d] | c[ d ef] r4. |
-  d8[ f g] ef[ g bf] | a[ g bf] b4. |
+  \repeat unfold 3 { r8[ d d] r[ d d] | r[ d ef] r4. | }
+  r8[ f g] r[ g bf] | r[ g bf] b4. |
+}
+% A3-A5: the held notes follow the tuba's countdown endings.
+% A3 ante- (r8 x4.~, tied over the bar like the tuba), A4 pen- (r4 x4), A5 ulti- (r4. x8).
+propre-mid-A-ante = {
+  d8 r8 r4 ef16 ef r8 r8. ef16 |  % 1
+  f16 f r8 r4 r8 gf4.~ |  % 2
+  gf8 r8 r4 ef16 ef r8 r8. ef16 |  % 3
+  f16 f r8 r4 r8 af4.~ |  % 4
+  af8 r8 r4 ef16 ef r8 r8. ef16 |  % 5
+  f16 f r8 r4 r8 gf4. |  % 6
+  d2 g2 |  % 7
+  bf1 |  % 8
+}
+propre-mid-A-pen = {
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4 gf4 |
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4 af4 |
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4 gf4 |
+  d2 g2 | bf1 |
+}
+propre-mid-A-ulti = {
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4. gf8 |
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4. af8 |
+  d8 r8 r4 ef16 ef r8 r8. ef16 | f16 f r8 r4 r4. gf8 |
+  d2 g2 | bf1 |
 }
 propre-mid-B = {
   \repeat volta 2 {
@@ -172,10 +203,15 @@ endOne   = { d,16 d, r8 r4 r4. d,8 | }
 %                    pre ante pen ulti
 % Timed from the start of the piece in original values (score bar 3 = original
 % bar 2, second half); the score doubles them with the music.
-% A1 as before; from A2 (score bar 20) "4 3 2 1" on every countdown bar.
+% A1: "5 4 3 2 1" once (score bars 3-4; bars 8 and 12 repeat bar 4 unnumbered);
+% from A2 (score bar 20) the beats the tuba holds: A2 4 3 2 1, A3 3 2 1,
+% A4 2 1, A5 1.
 propre-count = \lyricmode {
-  \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1 \skip 2 "4"8 "3" "2" "1" \skip 1*4
-  \repeat unfold 4 { \repeat unfold 3 { \skip 1 \skip 2 "4"8 "3" "2" "1" } \skip 1*2 }
+  \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1*6
+  \repeat unfold 3 { \skip 1 \skip 2 "4"8 "3" "2" "1" } \skip 1*2
+  \repeat unfold 3 { \skip 1 \skip 2 \skip 8 "3"8 "2" "1" } \skip 1*2
+  \repeat unfold 3 { \skip 1 \skip 2. "2"8 "1" } \skip 1*2
+  \repeat unfold 3 { \skip 1 \skip 2.. "1"8 } \skip 1*2
 }
 propreBassA = #(define-music-function (ending last) (ly:music? ly:music?)
   #{ \propre-bass-pattern $ending \propre-bass-pattern $ending
@@ -239,12 +275,21 @@ propre-bd-C = \drummode { \time 4/4 \repeat unfold 4 { bd2 r2 | R1 | } }
 propreBdA = #(define-music-function (ending) (ly:music?)
   #{ \time 4/4 \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-tail #})
 
-propre-sn-pattern = \drummode { r4 sn8 r8 r4 sn16 sn r8 | r8 r16 sn16 sn8 sn8:32~ sn2:32 | }
-% A2: the roll gives way to one accented hit on the score's downbeat, with the
-% tuba and trombone whole note.
-propre-sn-pattern-hit = \drummode { r4 sn8 r8 r4 sn16 sn r8 | r8 r16 sn16 sn8 r8 sn4-> r4 | }
-propre-sn-A-hit = { \time 4/4 \propre-sn-pattern-hit \propre-sn-pattern-hit \propre-sn-pattern-hit \drummode { R1*2 } }
-propre-sn-A = { \time 4/4 \propre-sn-pattern \propre-sn-pattern \propre-sn-pattern \drummode { R1*2 } }
+% The roll moves with the tuba's held note (score values):
+%   A1 bar 3 beat 4 (tied over), A2 bar 4 beat 1 (accented), A3 beat 2 (tied
+%   into the next bar, like the tuba), A4 beat 3, A5 beat 4.
+propre-sn-one  = \drummode { r4 sn8 r8 r4 sn16 sn r8 | }
+propre-sn-one-tied = \drummode { sn8:32 r8 sn8 r8 r4 sn16 sn r8 | }
+propre-sn-five  = \drummode { r8 r16 sn16 sn8 sn8:32~ sn2:32 | }
+propre-sn-four  = \drummode { r8 r16 sn16 sn8 r8 sn2:32-> | }
+propre-sn-three = \drummode { r8 r16 sn16 sn8 r8 r8 sn4.:32~ | }
+propre-sn-two   = \drummode { r8 r16 sn16 sn8 r8 r4 sn4:32 | }
+propre-sn-ulti  = \drummode { r8 r16 sn16 sn8 r8 r4. sn8:32 | }
+propreSnA = #(define-music-function (ending) (ly:music?)
+  #{ \time 4/4 \propre-sn-one $ending \propre-sn-one $ending \propre-sn-one $ending \drummode { R1*2 } #})
+propre-sn-A-ante = { \time 4/4
+  \propre-sn-one \propre-sn-three \propre-sn-one-tied \propre-sn-three
+  \propre-sn-one-tied \propre-sn-three \drummode { sn8:32 r8 r4 r2 | R1 | } }
 propre-sn-B = \drummode {
   \repeat volta 2 { \grace s16 R1 | \time 3/4 R2. | \time 4/4 R1 | \time 3/4 R2. | }
   \repeat volta 2 { \time 4/4 R1 | \time 3/4 R2. | \time 4/4 R1 | R1 | }
@@ -253,7 +298,8 @@ propre-sn-C = \drummode { \time 4/4 R1*8 }
 
 propre-drum-start = { \time 4/4 \tempo 4 = 100 }
 propre-sn = { \propre-drum-start
-  \propre-sn-A \propre-sn-A-hit \propre-sn-A \propre-sn-A \propre-sn-A
+  \propreSnA \propre-sn-five \propreSnA \propre-sn-four \propre-sn-A-ante
+  \propreSnA \propre-sn-two \propreSnA \propre-sn-ulti
   \propre-sn-B \bar "|." }
 propre-bd = { \propre-drum-start
   \propreBdA \propre-bd-five
@@ -274,21 +320,23 @@ propre-marks = {
 }
 % FORM: A1 A2 A3 A4 A5 B.  (propre-*-C is not in the form.)
 %   A1  snare and bass drum alone (the bass drum carries the tuba's rhythm)
-%   A2  tuba and trombones join, the "pre-" pass: whole notes, accented hit on 1
-%   A3  trumpet 2 + trombone 1 in triplets; trumpet 1 hits, trombone 2 with the tuba
-%   A4, A5  all: trumpets split the triplet chords, trombones in unison
+%   A2  tuba and trombone 2 join, the "pre-" pass: whole notes, accented hit on 1
+%   A3  trumpet 2 + trombone 1 in triplets, first note dropped; trumpet 1 hits;
+%       trombone 2 with the tuba
+%   A4  as A3, trumpet 1 plays the dropped notes, straight
+%   A5  all: trumpets split the triplet chords, trombones in unison
 propre-tacet-A = { R1*8 }
 propre-high-one = { \clef treble \propre-start
-  \propre-tacet-A \propre-tacet-A \propre-high-A-one-hits \propre-high-A-one \propre-high-A-one
+  \propre-tacet-A \propre-tacet-A \propre-high-A-one-hits \propre-high-A-one-fill \propre-high-A-one
   \propre-high-B \bar "|." }
 propre-high-two = { \clef treble \propre-start
-  \propre-tacet-A \propre-tacet-A \propre-high-A-two \propre-high-A-two \propre-high-A-two
+  \propre-tacet-A \propre-tacet-A \propre-high-A-two-drop \propre-high-A-two-drop \propre-high-A-two
   \propre-high-B \bar "|." }
 propre-mid-one = { \clef bass \propre-start
-  \propre-tacet-A \propre-mid-A-four \propre-mid-A-trip \propre-mid-A \propre-mid-A
+  \propre-tacet-A \propre-tacet-A \propre-mid-A-trip \propre-mid-A-trip \propre-mid-A-ulti
   \propre-mid-B \bar "|." }
 propre-mid-two = { \clef bass \propre-start
-  \propre-tacet-A \propre-mid-A-four \propre-mid-A \propre-mid-A \propre-mid-A
+  \propre-tacet-A \propre-mid-A-four \propre-mid-A-ante \propre-mid-A-pen \propre-mid-A-ulti
   \propre-mid-B \bar "|." }
 propre-bass = { \clef bass \propre-start
   \propre-tacet-A

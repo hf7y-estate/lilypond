@@ -31,7 +31,7 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | A3 | 33–48 | + winds: Spencer's trumpet melody in 6/8, on one staff, with the half-way bar lines hidden |
 | A4 | 49–64 | Trombone, winds, trumpet 2 (the snare drops out) |
 | A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
-| B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout and is printed with the trombone (85–88, 93–96). In the high systems the trumpets (both) play the top line and the winds the second; they print on one "Tpt / Ww" staff. Bars 84, 88 and 92 are half bars (1/2); bar 96 is a full bar on the 4 8 8 4 8 8 figure (trombone and tuba on D, snare and kick in the MIDI). Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
+| B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout and is printed with the trombone (85–88, 93–96). In the high systems the trumpets (both) play the top line and the winds the second; they print on one "Tpt / Ww" staff. Bars 84, 88, 92 and 96 are half bars (1/2); bar 96 echoes 84: trombone \\tuplet 3/2 { f4 es d }, tuba d2. Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
 
 Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A's short second line can stay ragged):
 - **Snare loop:** a one-line snare system above A shows the 4-bar loop inside a 4× repeat. Bar 4 sits under an ending bracket labelled "1–3 not 4" (`spencerPrintSnare`). The tempo mark goes above this system.

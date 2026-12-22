@@ -24,26 +24,28 @@ spencer-tpt-one-A = {
 }
 
 spencer-tpt-one-B = {
-  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4 r4 a4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  % (bars 83 and 91 in the trombone's bar-87 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
-  b'8 r8 a'8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
+  b'8. a'16 r8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
   R1 |  % 11 (low block)
   r2 \time 1/2 r4 \time 2/2 |  % 12 (low block) (score 88: a half bar)
   d'16-\tweak whiteout #1 -\tweak whiteout-style #'outline -\tweak layer #2 _\markup \italic "Tba sim." ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8 r8 d''8 ees''8 \time 1/2 f''8 f''8 \time 2/2 |  % 14 (score 92: a half bar)
+  c''8. d''16 r8 ees''8 \time 1/2 f''8 f''8 \time 2/2 |  % 14 (score 92: a half bar)
   R1 |  % 15 (low block)
   r2 \time 1/2 r4 |  % 16 (low block; score 96: a half bar)
 }
 
 
 spencer-tpt-two-B = {
-  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4 r4 a4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  % (bars 83 and 91 in the trombone's bar-87 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
-  b'8 r8 a'8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
+  b'8. a'16 r8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
   R1 |  % 11 (low block)
   r2 \time 1/2 r4 \time 2/2 |  % 12 (low block) (score 88: a half bar)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8 r8 d''8 ees''8 \time 1/2 d''8 d''8 \time 2/2 |  % 14 (score 92: a half bar)
+  c''8. d''16 r8 ees''8 \time 1/2 d''8 d''8 \time 2/2 |  % 14 (score 92: a half bar)
   R1 |  % 15 (low block)
   r2 \time 1/2 r4 |  % 16 (low block; score 96: a half bar)
 }

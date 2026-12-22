@@ -98,6 +98,24 @@ propre-mid-A-four = {
   d2 g2 |  % 7
   bf1 |  % 8
 }
+% A3: triplet feel with the trumpet (its lower voice, an octave down).
+% Parts in 4/4 triplets; the score's 6/8 copy is propre-mid-A-trip-six.
+propre-mid-A-trip = {
+  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 1
+  \tuplet 3/2 { c4 d ef } r2 |  % 2
+  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 3
+  \tuplet 3/2 { c4 d ef } r2 |  % 4
+  \tuplet 3/2 { d4 d d } \tuplet 3/2 { ef d d } |  % 5
+  \tuplet 3/2 { c4 d ef } r2 |  % 6
+  \tuplet 3/2 { d4 f g } \tuplet 3/2 { ef g bf } |  % 7
+  \tuplet 3/2 { a4 g bf } b2 |  % 8
+}
+propre-mid-A-trip-six = {
+  d8[ d d] ef[ d d] | c[ d ef] r4. |
+  d8[ d d] ef[ d d] | c[ d ef] r4. |
+  d8[ d d] ef[ d d] | c[ d ef] r4. |
+  d8[ f g] ef[ g bf] | a[ g bf] b4. |
+}
 propre-mid-B = {
   \repeat volta 2 {
   \grace s16 a2 af2 |  % 9
@@ -184,7 +202,8 @@ propre-bass-C = {
 }
 
 % ---- percussion ---------------------------------------------------------------
-% Bass drum: a hit on every tuba attack; where the tuba holds or ties over,
+% Bass drum: a hit on every tuba attack, and on every beat of the score's
+% countdown bar (pre ante pen ulti); where the tuba holds or ties over,
 % the drum rests (drum notes are not split at bar lines, so nothing here may
 % cross a half bar, which is a bar line in the score).
 % Snare: displaced against the tuba in the A grooves, rests elsewhere; the
@@ -202,11 +221,11 @@ toBassDrum = #(define-music-function (m) (ly:music?) (to-bass-drum m))
 
 propre-bd-pattern      = \drummode { bd8 r8 r4 bd16 bd r8 r8. bd16 | }
 propre-bd-pattern-tied = \drummode { r4 r4 bd16 bd r8 r8. bd16 | }  % after the tie of pass 3
-propre-bd-five  = \drummode { bd16 bd r8 r8 bd8 r2 | }
-propre-bd-four  = \drummode { bd16 bd r8 r4 bd2-> | }
-propre-bd-three = \drummode { bd16 bd r8 r4 r8 bd4. | }
-propre-bd-two   = \drummode { bd16 bd r8 r4 r4 bd4 | }
-propre-bd-one   = \drummode { bd16 bd r8 r4 r4. bd8 | }
+propre-bd-five  = \drummode { bd16 bd r8 r8 bd8 bd8 bd bd bd | }
+propre-bd-four  = \drummode { bd16 bd r8 r4 bd8-> bd bd bd | }
+propre-bd-three = \drummode { bd16 bd r8 r4 bd8 bd bd bd | }
+propre-bd-two   = \drummode { bd16 bd r8 r4 bd8 bd bd bd | }
+propre-bd-one   = \drummode { bd16 bd r8 r4 bd8 bd bd bd | }
 propre-bd-tail      = \drummode { bd16 bd r8 r8. bd16 bd4 r8. bd16 | bd4 r4 bd2 | }
 propre-bd-tail-tied = \drummode { r16 bd16 r8 r8. bd16 bd4 r8. bd16 | bd4 r4 bd2 | }
 propre-bd-B = \toBassDrum \propre-bass-B
@@ -228,37 +247,43 @@ propre-sn-C = \drummode { \time 4/4 R1*8 }
 
 propre-drum-start = { \time 4/4 \tempo 4 = 100 }
 propre-sn = { \propre-drum-start
-  \propre-sn-A \propre-sn-B \propre-sn-A-hit \propre-sn-B
-  \repeat unfold 2 { \propre-sn-A \propre-sn-B } \propre-sn-A \propre-sn-C \bar "|." }
+  \propre-sn-A \propre-sn-A-hit \propre-sn-A \propre-sn-A \propre-sn-A
+  \propre-sn-B \bar "|." }
 propre-bd = { \propre-drum-start
-  \propreBdA \propre-bd-five \propre-bd-B
-  \propreBdA \propre-bd-four \propre-bd-B
+  \propreBdA \propre-bd-five
+  \propreBdA \propre-bd-four
   \time 4/4 \propre-bd-pattern \propre-bd-three \propre-bd-pattern-tied \propre-bd-three
-    \propre-bd-pattern-tied \propre-bd-three \propre-bd-tail-tied \propre-bd-B
-  \propreBdA \propre-bd-two \propre-bd-B
-  \propreBdA \propre-bd-one \propre-bd-C \bar "|." }
+    \propre-bd-pattern-tied \propre-bd-three \propre-bd-tail-tied
+  \propreBdA \propre-bd-two
+  \propreBdA \propre-bd-one
+  \propre-bd-B \bar "|." }
 
 % ---- the form, for the parts (rehearsal marks in propre-marks) ---------------
+propre-markA = #(define-music-function (n) (string?)
+  #{ \mark \markup \box \pad-markup #0.3 \bold #n #})
 propre-marks = {
-  \repeat unfold 4 { \mark #1 s1*8 \grace s16 \mark #2 s1 s2. s1 s2. s1 s2. s1*2 }
-  \mark #1 s1*8 \mark #3 s1*8
+  \propre-markA "A1" s1*8 \propre-markA "A2" s1*8 \propre-markA "A3" s1*8
+  \propre-markA "A4" s1*8 \propre-markA "A5" s1*8
+  \grace s16 \mark #2 s1 s2. s1 s2. s1 s2. s1*2
 }
-% ORCHESTRATION of the A passes
+% FORM: A1 A2 A3 A4 A5 B.  (propre-*-C is not in the form.)
 %   A1  snare and bass drum alone (the bass drum carries the tuba's rhythm)
 %   A2  tuba and trombone join, the "pre-" pass: whole notes, accented hit on 1
-%   A3  trumpet joins with the triplets; A4, A5 all
+%   A3  trumpet joins; trumpet and trombone in triplet feel (not fully defined)
+%   A4, A5  all
 propre-tacet-A = { R1*8 }
 propre-high = { \clef treble \propre-start
-  \propre-tacet-A \propre-high-B \propre-tacet-A \propre-high-B
-  \repeat unfold 2 { \propre-high-A \propre-high-B } \propre-high-A \propre-high-C \bar "|." }
+  \propre-tacet-A \propre-tacet-A \propre-high-A \propre-high-A \propre-high-A
+  \propre-high-B \bar "|." }
 propre-mid = { \clef bass \propre-start
-  \propre-tacet-A \propre-mid-B \propre-mid-A-four \propre-mid-B
-  \repeat unfold 2 { \propre-mid-A \propre-mid-B } \propre-mid-A \propre-mid-C \bar "|." }
+  \propre-tacet-A \propre-mid-A-four \propre-mid-A-trip \propre-mid-A \propre-mid-A
+  \propre-mid-B \bar "|." }
 propre-bass = { \clef bass \propre-start
-  \propre-tacet-A \propre-bass-B
-  \propreBassA \endFour \endFour \propre-bass-B
-  \propreBassA \endThree \endThree \propre-bass-B
-  \propreBassA \endTwo \endTwo \propre-bass-B
-  \propreBassA \endOne \endOne \propre-bass-C \bar "|." }
+  \propre-tacet-A
+  \propreBassA \endFour \endFour
+  \propreBassA \endThree \endThree
+  \propreBassA \endTwo \endTwo
+  \propreBassA \endOne \endOne
+  \propre-bass-B \bar "|." }
 
 \language "nederlands"

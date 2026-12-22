@@ -112,7 +112,12 @@ spencer-tbn-B = {
 % tuba A (A5 only; score): \grace es8( d1) | \grace es8( d1) | des2 r4 c4 |
 % c4 c8 c c4 c8 c8 |, four times
 spencer-tuba-A = {
-  \repeat unfold 4 {
+  \grace ees,16( d,2) \grace ees,16( d,2) |
+  des,4 r8 c,8 c,8 c,16 c, c,8 c,16 c,16 |
+  \grace ees,16( d,2) \grace ees,16( d,2) |
+  % score bar 72: c4 \grace d8( c4) c4 \grace d8( c4)
+  des,4 r8 c,8 c,8 \grace d,16( c,8) c,8 \grace d,16( c,8) |
+  \repeat unfold 2 {
     \grace ees,16( d,2) \grace ees,16( d,2) |
     des,4 r8 c,8 c,8 c,16 c, c,8 c,16 c,16 |
   }

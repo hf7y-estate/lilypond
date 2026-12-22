@@ -37,12 +37,12 @@ propre-high = {
 propre-mid = {
   \clef bass
   \key d \minor \time 4/4 \tempo 4 = 100
-  d4 r4 ef4 r4 |  % 1
-  f4 r8. gf16 r2 |  % 2
-  d4 r4 ef4 r4 |  % 3
-  f4 r8. af16 r2 |  % 4
-  d4 r4 ef4 r4 |  % 5
-  f4 r8. gf16 r2 |  % 6
+  d4 r4 \grace { d16 } ef4 r4 |  % 1
+  \grace { ef16 } f16 f16 r8 r4 \grace { gf16 } gf4 r4 |  % 2
+  d4 r4 \grace { d16 } ef4 r4 |  % 3
+  \grace { ef16 } f16 f16 r8 r4 \grace { af16 } af4 r4 |  % 4
+  d4 r4 \grace { d16 } ef4 r4 |  % 5
+  \grace { ef16 } f16 f16 r8 r4 \grace { gf16 } gf4 r4 |  % 6
   d2 g2 |  % 7
   bf1 |  % 8
   a2 af2 |  % 9
@@ -67,12 +67,12 @@ propre-mid = {
 propre-bass = {
   \clef bass
   \key d \minor \time 4/4 \tempo 4 = 100
-  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 1
-  d,4 r8. c,16 r2 |  % 2
-  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 3
-  d,4 r8. ef,16 r2 |  % 4
-  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 5
-  d,4 r8. c,16 r2 |  % 6
+  d,4 r4 \grace { d,16 } d,4 r4 |  % 1
+  \grace { d,16 } d,16 d,16 r8 r4 \grace { d,16 } d,4 r4 |  % 2
+  d,4 r4 \grace { d,16 } d,4 r4 |  % 3
+  \grace { d,16 } d,16 d,16 r8 r4 \grace { d,16 } d,4 r4 |  % 4
+  d,4 r4 \grace { d,16 } d,4 r4 |  % 5
+  \grace { d,16 } d,16 d,16 r8 r4 \grace { d,16 } d,4 r4 |  % 6
   d,16 d,16 r8 r8. ef,16 ef,4 r8. e,16 |  % 7
   e,4 r4 f,2 |  % 8
   d,4 r8 ef,8 d,4 df,4 |  % 9

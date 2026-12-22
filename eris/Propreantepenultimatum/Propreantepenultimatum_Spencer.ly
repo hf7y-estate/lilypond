@@ -54,13 +54,13 @@ spencer-tpt-two-B = {
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
 % g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
 spencer-tbn-A = {
-  \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) cis'8 cis'16 cis' cis'8 cis'16 cis'16 | }
+  \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r2 | }
   g8 r8 r4 a2( | b4) r8 cis'8 |
 }
 % trombone A5 (score): d'8 d' r4 d2 | r2 es2 | r4. f8 r4 fis4 | R1 |, three times,
 % then the A tail
 spencer-tbn-A-five = {
-  \repeat volta 3 { d'16 d' r8 d4 r4 ees4 | r8. f16 r8 fis8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 | }
+  \repeat volta 3 { d'16 d' r8 d4 r4 ees4 | r8. f16 r8 fis8 r2 | }
   g8 r8 r4 a2( | b4) r8 cis'8 |
 }
 

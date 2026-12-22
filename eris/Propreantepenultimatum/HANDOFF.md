@@ -33,16 +33,16 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
 | B | 81–112 | Spencer's bars 9–24. Both trumpets on one staff; bar 84 is a half bar (1/2) |
 
-Printed layout (`spencerPrint`, 4 pages):
+Printed layout (`spencerPrint`, 3 pages):
 - **A1–A5** share their music, so page 1 prints them once: 8 bars on two systems, bars 1–4 under a 3× repeat, then bars 13–16, then a double bar (sections repeat as a rule). The bar numbers match the unfolded score.
 - **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 2 (sn tacet); 5th tutti.
 - **Staves:**
-  - Drums, on one two-line staff: snare top line, bass drum bottom line, cymbal on a ledger line above.
+  - No drum staff: the cue box names the drums, and the MIDI plays them.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
   - Winds and trumpet 2 on one staff in 6/8. Winds are chords, stems up. Trumpet 2 has stems down: the winds' 2nd and 3rd notes of each group, with the rest beamed in. Phrase ends tie over every time.
   - Trumpet 1, then tuba.
 - **Bar lines:** the half-way bar lines inside a 6/8 bar are cut at the trombone; the full 6/8 bar lines cross all staves.
-- **Countdown:** "(matum)" is on bar 1, and "pro – pre an te pen ul ti" on bars 15–16.
+- **Countdown:** not printed in the score, since it went with the drum staff. The words are still in `spencer-words`.
 
 The MIDI (`spencerScore`) plays every pass written out, with its own players. The printed page comes from `spencerPrint`.
 

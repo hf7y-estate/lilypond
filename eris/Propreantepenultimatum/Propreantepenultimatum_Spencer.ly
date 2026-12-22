@@ -338,15 +338,9 @@ spencer-form-print = {
          x)) m))
 restsToSkips = #(define-music-function (m) (ly:music?) (rests-to-skips m))
 spencerPrint = \new StaffGroup <<
-  \new DrumStaff = "Drums" \with { instrumentName = "Drums" shortInstrumentName = "Dr."
-      drumStyleTable = #spencer-drum-style \override StaffSymbol.line-positions = #'(-1 1) }
-    << \spencer-form-print
-       \new DrumVoice { \voiceOne \cut \spencerDrums { \spencer-snare-A \spencer-snare-B } }
-       \new DrumVoice { \voiceOne \restsToSkips \cut \spencerDrums { \spencer-cym-A \spencer-cym-B } }
-       \new DrumVoice { \voiceTwo \cut \spencerDrums { \spencer-kick-A \spencer-kick-B } } >>
-  \new Lyrics { \shiftDurations #-1 #0 \spencer-words }
+  % drums are not printed (the cue box names them; the MIDI plays them)
   \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
-    << \midBarsTbn { \clef bass \key d \minor \cut { \spencer-tbn-A \spencer-tbn-B } } >>
+    << \spencer-form-print \midBarsTbn { \clef bass \key d \minor \cut { \spencer-tbn-A \spencer-tbn-B } } >>
   % winds (stems up) and trumpet 2 (stems down) on one staff
   \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Tpt 2" }
                                 shortInstrumentName = \markup \center-column { "Winds" "Tpt 2" } }

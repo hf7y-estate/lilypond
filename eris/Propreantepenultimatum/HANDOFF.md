@@ -9,7 +9,7 @@ Status: Spencer's version is cleaned up and in cut time. **It hasn't been sent t
 | `Propreantepenultimatum_Spencer.ly` | Spencer's score: his MusicXML from Logic, cleaned up | yes |
 | `propreantepenultimatum.xml` | Spencer's original MusicXML export | yes |
 | `Propreantepenultimatum.ly`, `_Parts.ly`, `_All.ly` | The earlier arrangement (A1–A5 countdown) with its parts and score | yes |
-| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 9 pages; MIDI; audio, 2:18 | no (ignored) |
+| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 2 pages; MIDI; audio, 1:51 | no (ignored) |
 
 ## Rebuild
 
@@ -31,9 +31,9 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | A3 | 33–48 | + winds: Spencer's trumpet melody in 6/8, on one staff, with the half-way bar lines hidden |
 | A4 | 49–64 | Trombone, winds, trumpet 2 (the snare drops out) |
 | A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
-| B | 81–112 | Spencer's bars 9–24. Both trumpets on one staff; bar 84 is a half bar (1/2) |
+| B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout but is printed once (85–88, "simile throughout B"). Bar 84 is a half bar (1/2). Spencer's long-note bars 17–24 are dropped. |
 
-Printed layout (`spencerPrint`, 3 pages):
+Printed layout (`spencerPrint`, 2 pages: A on page 1, B on four systems on page 2):
 - **A1–A5** share their music, so page 1 prints them once, as 7 bars on one line:
   - bars 1–4 under a 3× repeat, then bars 13–15, then a double bar. Sections repeat as a rule, so there's no repeat sign at the end.
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.

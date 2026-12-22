@@ -177,7 +177,7 @@ spencer-snare-A = {
   e,16 e, r8 e,4 r4 e,4 |  % 5
   r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 6
   r4 e,4 r4 e,4 |  % 7
-  r4 e,4 e,4 \tuplet 3/2 { e,16 e,16 e,16 } r8 |  % 8
+  r4 e,4 e,4 \tuplet 3/2 { e,16 e,16 e,16 } e,8 |  % 8  (score bar 16: sn2 \tuplet 3/2 { sn8 sn sn } sn4)
 }
 
 spencer-snare-B = {

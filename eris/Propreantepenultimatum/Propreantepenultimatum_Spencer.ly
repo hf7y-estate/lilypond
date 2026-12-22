@@ -304,11 +304,11 @@ spencer-form-print-A = {
   \tweak self-alignment-X #LEFT \tweak X-offset #3
   \tweak outside-staff-priority ##f \tweak Y-offset #-4
   \textEndMark \markup \box \pad-markup #cue-pad \small \column {
-    \line { \bold "1st" "snare" }
-    \line { \bold "2nd" "tbn + sn" }
-    \line { \bold "3rd" "tbn + sn + winds" }
-    \line { \bold "4th" "tbn + winds + tpt 2 (sn tacet)" }
-    \line { \bold "5th" "tutti (+ tpt 1, tba, bd, cym)" } }
+    \line { \bold "1st" "snares start" }
+    \line { \bold "2nd" "mids join" }
+    \line { \bold "3rd" "winds join" }
+    \line { \bold "4th" "melody 2 joins, no snare" }
+    \line { \bold "5th" "all" } }
 }
 spencer-form-print-B = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
@@ -377,7 +377,7 @@ spencerPrintSnare = \new DrumStaff \with { instrumentName = "S.D."
     }
     \numRepeats "4×"
   }
-\score { \spencerPrintSnare \layout { \spencerPrintLayout } }
+\score { \spencerPrintSnare \layout { \spencerPrintLayout ragged-last = ##f ragged-right = ##f } }  % justified
 \score { \spencerPrintA \layout { \spencerPrintLayout ragged-last = ##t short-indent = 0 } }
 \score { \spencerPrintB \layout { \spencerPrintLayout } }
 \score { \unfoldRepeats \spencerScore \midi { } }

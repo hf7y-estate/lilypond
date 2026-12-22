@@ -42,7 +42,7 @@ Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.
   - Bars keep their old numbers (1–4, 13–15) in the source, but no numbers are printed.
   - The winds' last 6/8 bar keeps only its first half, marked 3/8.
-- **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 2 (sn tacet); 5th tutti.
+- **Cue box:** 1st snares start; 2nd mids join; 3rd winds join; 4th melody 2 joins, no snare; 5th all.
 - **Staves:**
   - Trumpet 1.
   - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). Phrase ends tie over.

@@ -44,16 +44,13 @@ spencer-tpt-one-B = {
   c''1 |  % 24
 }
 
-% trumpet 2 A: Spencer's line without the first note of each (score) bar
-spencer-tpt-two-A = {
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 1
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 2
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 3
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 4
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 5
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 6
-  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
-  r8. g'16 ~ g'8 bes'8 r2 |  % 8
+% trumpet 2 A (A4, A5), in 6/8 like the winds: the winds' lower line without
+% the first note of each group
+spencer-tpt-two-six = {
+  r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. |
+  r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. |
+  r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. |
+  r8[ f' g'] r[ g' bes'] | r8[ g' bes'16 b'] r4. |
 }
 
 spencer-tpt-two-B = {
@@ -264,6 +261,8 @@ tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
 sixBars = { s1*32 \repeat unfold 24 { s1 \once \override Staff.BarLine.stencil = ##f
                                        \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
+sixBarsLate = { s1*48 \repeat unfold 16 { s1 \once \override Staff.BarLine.stencil = ##f
+                                       \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 tacetA = { R1*8 }
 % the tuba's grace notes on A5's downbeats: a grace skip in every staff, so the
 % bar line comes before the grace
@@ -290,10 +289,12 @@ spencerScore = <<
       << \graceSync \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
            \repeat unfold 3 { \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six }
            \cut { \tacetA \tacetA } } >>
+    % trumpet 2 above trumpet 1: in 6/8 with the winds (A4, A5)
+    \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
+      << \graceSync \sixBarsLate { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA }
+           \repeat unfold 2 { \tptSix \spencer-tpt-two-six } \cut \spencer-tpt-two-B } >>
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." } >>
-    \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A \spencer-tpt-two-B } } >>
     \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
       << \graceSync { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-B } } >>
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }

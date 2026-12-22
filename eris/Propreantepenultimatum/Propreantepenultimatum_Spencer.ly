@@ -16,12 +16,12 @@
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
 
-% trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 d8 d d4 d8 d8 |,
+% trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % four times
 spencer-tpt-one-A = {
   \repeat unfold 4 {
     d''4 r4 ees''4 r4 |
-    c''8 r8 r8 d''8 d''8 d''16 d'' d''8 d''16 d''16 |
+    c''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 |
   }
 }
 
@@ -93,10 +93,10 @@ spencer-tbn-A = {
   g8 r8 r4 a2( |  % 7
   b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
 }
-% trombone A5 (score): d8 d r4 a2 | r2 e2 | r4. f8 r4 fis4-> | R1 |, three times,
+% trombone A5 (score): d'8 d' r4 d2 | r2 es2 | r4. f8 r4 fis4 | R1 |, three times,
 % then the A tail
 spencer-tbn-A-five = {
-  \repeat unfold 3 { d16 d r8 a4 r4 e4 | r8. f16 r8 fis8-> r2 | }  % 1-6
+  \repeat unfold 3 { d'16 d' r8 d4 r4 ees4 | r8. f16 r8 fis8 r2 | }  % 1-6
   g8 r8 r4 a2( |  % 7
   b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
 }

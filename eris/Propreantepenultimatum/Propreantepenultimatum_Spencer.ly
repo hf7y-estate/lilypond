@@ -167,16 +167,15 @@ spencer-cym-B = {
   r2 bes,4 bes,4 |  % 24
 }
 
-% snare A (score): sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | sn4 sn8 sn sn4 sn8 sn8 |, three times
+% snare A (score): sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | r4 \tuplet 3/2 { sn8 sn sn } r2 |
+% three times, then sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | sn4 sn8 sn sn4 sn8 sn8 |
 spencer-snare-A = {
-  e,16 e, r8 e,4 r4 e,4 |  % 1
-  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 2
-  e,16 e, r8 e,4 r4 e,4 |  % 3
-  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 4
-  e,16 e, r8 e,4 r4 e,4 |  % 5
-  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 6
-  r4 e,4 r4 e,4 |  % 7
-  r4 e,4 e,4 \tuplet 3/2 { e,16 e,16 e,16 } e,8 |  % 8  (score bar 16: sn2 \tuplet 3/2 { sn8 sn sn } sn4)
+  \repeat unfold 3 {
+    e,16 e, r8 e,4 r4 e,4 |
+    r8. e,16 r8 e,8 r8 \tuplet 3/2 { e,16 e, e, } r4 |
+  }  % 1-6
+  e,16 e, r8 e,4 r4 e,4 |  % 7
+  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 8
 }
 
 spencer-snare-B = {
@@ -273,7 +272,7 @@ sixBars = { s1*32 \repeat unfold 8 { s1 \once \override Staff.BarLine.stencil = 
 tacetA = { R1*8 }
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
-  \skip 1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16 -- matum4
+  \skip 1*7 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16 -- matum4
 }
 spencer-form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters

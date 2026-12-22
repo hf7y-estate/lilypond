@@ -1,4 +1,9 @@
 \version "2.24.0"
+% FORM (additive): A1 snare | A2 + trombone | A3 + trumpets on the old 6/8
+% triplets | A4 + tuba, kick and cymbal, trumpets as Spencer (straight) | B =
+% Spencer's bars 9-24. Each A is Spencer's bars 1-8; the snare and trombone
+% lines there are rewritten, and the kick follows the tuba and trumpets.
+%
 % Spencer Hitchcock's Propreantepenultimatum as he played it in (MusicXML from
 % Logic, propreantepenultimatum.xml), cleaned up for reading. The music below is
 % in his note values and 4/4 bars; the score doubles every duration and sets
@@ -7,81 +12,93 @@
 % them: snare E -> snare, D -> acoustic snare; kick/tom F -> bass drum,
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat.
 \include "../Global.ly"
+\include "Propreantepenultimatum.ly"  % for the old 6/8 trumpet lines (A3)
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
 
-spencer-tpt-one = \relative f' {
-  % quarter-note triplets in trumpet 2's rhythm (score: 4. 8~ 4 4)
-  R1*2 |  % 1-2
-  f8. f16~ f8 f8 bes8. a16~ a8 bes8 |  % 3
-  c8. bes16 ~ bes8 g16 f16 r2 |  % 4
-  d'8. d16~ d8 d8 es8. d16~ d8 d8 |  % 5
-  c8. d16 ~ d8 es16 d16 r2 |  % 6
-  es8. d16~ d8 c8 d8. c16~ c8 bes8 |  % 7
-  c8. es16~ es8 e8 f2 |  % 8
-  f16 es16 ~ es8 f16 es16 ~ es8 d8 cis8 d8 cis8 |  % 9
-  c8 bes8 a8 gis8 \tuplet 3/2 { g8 f8 es8 } d4 |  % 10
-  d1 ~ |  % 11
-  d2. fis4 |  % 12
-  d16 es16 ~ es8 f16 fis16 ~ fis8 g8 gis8 a8 bes8 |  % 13
-  c8 cis8 d8 es8 f8 f8 f8 f8 |  % 14
-  es1 ~ |  % 15
-  es2 d2 |  % 16
-  es1 ~ |  % 17
-  es1 |  % 18
-  d1 ~ |  % 19
-  d1 |  % 20
-  es1 ~ |  % 21
-  es1 |  % 22
-  c1 ~ |  % 23
-  c1 |  % 24
-}  % 24 bars
+spencer-tpt-one-A = {
+  R1 |  % 1
+  R1 |  % 2
+  f'8. f'16 ~ f'8 f'8 bes'8. a'16 ~ a'8 bes'8 |  % 3
+  c''8. bes'16 ~ bes'8 g'16 f'16 r2 |  % 4
+  d''8. d''16 ~ d''8 d''8 ees''8. d''16 ~ d''8 d''8 |  % 5
+  c''8. d''16 ~ d''8 ees''16 d''16 r2 |  % 6
+  ees''8. d''16 ~ d''8 c''8 d''8. c''16 ~ c''8 bes'8 |  % 7
+  c''8. ees''16 ~ ees''8 e''8 f''2 |  % 8
+}
 
-spencer-tpt-two = \relative d' {
-  % quarter-note triplets rewritten in the rhythm of bar 2 (score: 4. 8~ 4 4)
-  d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 1
-  c8. d16~ d8 es16 d16 r2 |  % 2
-  d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 3
-  c8. d16~ d8 es16 d16 r2 |  % 4
-  d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 5
-  c8. d16~ d8 es16 d16 r2 |  % 6
-  d8. f16~ f8 g8 es8. g16~ g8 bes8 |  % 7
-  a8. g16~ g8 bes8 b2 |  % 8
-  f'16 es16 ~ es8 f16 es16 ~ es8 d8 cis8 d8 cis8 |  % 9
-  c8 bes8 a8 gis8 \tuplet 3/2 { g8 f8 es8 } d4 |  % 10
-  d1 ~ |  % 11
-  d2. fis4 |  % 12
-  d16 es16 ~ es8 f16 fis16 ~ fis8 g8 gis8 a8 bes8 |  % 13
-  c8 cis8 d8 es8 d8 d8 d8 d8 |  % 14
-  fis,1 ~ |  % 15
-  fis2 g2 |  % 16
-  cis,1 ~ |  % 17
-  cis1 |  % 18
-  d1 ~ |  % 19
-  d1 |  % 20
-  cis1 ~ |  % 21
-  cis1 |  % 22
-  es1 ~ |  % 23
-  es1 |  % 24
-}  % 24 bars
+spencer-tpt-one-B = {
+  f''16 ees''16 ~ ees''8 f''16 ees''16 ~ ees''8 d''8 cis''8 d''8 cis''8 |  % 9
+  c''8 bes'8 a'8 gis'8 \tuplet 3/2 { g'8 f'8 ees'8 } d'4 |  % 10
+  d'1 ~ |  % 11
+  d'2. fis'4 |  % 12
+  d'16 ees'16 ~ ees'8 f'16 fis'16 ~ fis'8 g'8 gis'8 a'8 bes'8 |  % 13
+  c''8 cis''8 d''8 ees''8 f''8 f''8 f''8 f''8 |  % 14
+  ees''1 ~ |  % 15
+  ees''2 d''2 |  % 16
+  ees''1 ~ |  % 17
+  ees''1 |  % 18
+  d''1 ~ |  % 19
+  d''1 |  % 20
+  ees''1 ~ |  % 21
+  ees''1 |  % 22
+  c''1 ~ |  % 23
+  c''1 |  % 24
+}
 
-spencer-tbn = \relative d {
-  % bars 1-8 (score): d1( | e2) r2 | f2. fis4-> | R1 | twice, then
-  % d1( | e2) r2 | f1( | fis1 | g4) r4 r2 | a1( | b2) r4 cis | cis cis cis cis |
-  \repeat unfold 2 { d2( e4) r4 | f4. fis8-> r2 | }  % 1-4
+spencer-tpt-two-A = {
+  d'8. d'16 ~ d'8 d'8 ees'8. d'16 ~ d'8 d'8 |  % 1
+  c'8. d'16 ~ d'8 ees'16 d'16 r2 |  % 2
+  d'8. d'16 ~ d'8 d'8 ees'8. d'16 ~ d'8 d'8 |  % 3
+  c'8. d'16 ~ d'8 ees'16 d'16 r2 |  % 4
+  d'8. d'16 ~ d'8 d'8 ees'8. d'16 ~ d'8 d'8 |  % 5
+  c'8. d'16 ~ d'8 ees'16 d'16 r2 |  % 6
+  d'8. f'16 ~ f'8 g'8 ees'8. g'16 ~ g'8 bes'8 |  % 7
+  a'8. g'16 ~ g'8 bes'8 b'2 |  % 8
+}
+
+spencer-tpt-two-B = {
+  f''16 ees''16 ~ ees''8 f''16 ees''16 ~ ees''8 d''8 cis''8 d''8 cis''8 |  % 9
+  c''8 bes'8 a'8 gis'8 \tuplet 3/2 { g'8 f'8 ees'8 } d'4 |  % 10
+  d'1 ~ |  % 11
+  d'2. fis'4 |  % 12
+  d'16 ees'16 ~ ees'8 f'16 fis'16 ~ fis'8 g'8 gis'8 a'8 bes'8 |  % 13
+  c''8 cis''8 d''8 ees''8 d''8 d''8 d''8 d''8 |  % 14
+  fis'1 ~ |  % 15
+  fis'2 g'2 |  % 16
+  cis'1 ~ |  % 17
+  cis'1 |  % 18
+  d'1 ~ |  % 19
+  d'1 |  % 20
+  cis'1 ~ |  % 21
+  cis'1 |  % 22
+  ees'1 ~ |  % 23
+  ees'1 |  % 24
+}
+
+% trombone A (score): d1( | e2) r2 | f2.( fis4) | R1 | twice, then d1( | e2) r2 |
+% f1( | fis1 | g4) r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
+spencer-tbn-A = {
+  d2( e4) r4 |  % 1
+  f4.( fis8) r2 |  % 2
+  d2( e4) r4 |  % 3
+  f4.( fis8) r2 |  % 4
   d2( e4) r4 |  % 5
   f2( fis2 |  % 6
   g8) r8 r4 a2( |  % 7
-  b4) r8 cis8 cis8 cis cis cis |  % 8
+  b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
+}
+
+spencer-tbn-B = {
   a2 gis2 |  % 9
   g2 f4 d4 |  % 10
-  d8. d16 r8 d8 es4 es8 es8 |  % 11
-  f8. g16 ~ g8 gis8 b4 c4 |  % 12
-  d,2 f2 |  % 13
+  d8. d16 r8 d8 ees4 ees8 ees8 |  % 11
+  f8. g16 ~ g8 gis8 b4 c'4 |  % 12
+  d2 f2 |  % 13
   g2 gis4 a4 |  % 14
-  \tuplet 3/2 { c4 c4 c4 } \tuplet 3/2 { bes4 a4 g4 } |  % 15
-  f8. es16 ~ es8 f8 d2 |  % 16
-  bes'1 ~ |  % 17
+  \tuplet 3/2 { c'4 c'4 c'4 } \tuplet 3/2 { bes4 a4 g4 } |  % 15
+  f8. ees16 ~ ees8 f8 d2 |  % 16
+  bes1 ~ |  % 17
   bes1 |  % 18
   a1 ~ |  % 19
   a1 |  % 20
@@ -89,107 +106,128 @@ spencer-tbn = \relative d {
   bes1 |  % 22
   g1 ~ |  % 23
   g1 |  % 24
-}  % 24 bars
+}
 
-spencer-tuba = \relative d, {
-  % bars 1-6 (score: d8 d r4 r2 | d8 d r4 r4. d8 | d4 r4 r4 c4 | R1):
-  % Spencer's figure, his pickup (c, e-flat, c) on beat 4 of the third bar
-  d16 d r8 r4 d16 d r8 r8. d16 |  % 1
-  d8 r8 r8 c8 r2 |  % 2
-  d16 d r8 r4 d16 d r8 r8. d16 |  % 3
-  d8 r8 r8 es8 r2 |  % 4
-  d16 d r8 r4 d16 d r8 r8. d16 |  % 5
-  d8 r8 r8 c8 r2 |  % 6
-  d16 d16 r8 r8. es16 es4 r8. e16 |  % 7
-  e4 r4 f2 |  % 8
-  d4 r8 es8 d4 cis4 |  % 9
-  d8. es16 r8 f8 es4 d4 |  % 10
-  d4 r8 es8 d4 cis4 |  % 11
-  d8. es16 r8 g8 es4 d4 |  % 12
-  d4 r8 es8 d4 cis4 |  % 13
-  d8. es16 r8 f8 es4 d4 |  % 14
-  d4 r8 es8 d4 cis4 |  % 15
-  d8. es16 r8 f8 r16 g16 r8 a4 |  % 16
-  es1 ~ |  % 17
-  es1 |  % 18
-  d1 ~ |  % 19
-  d1 |  % 20
-  es1 ~ |  % 21
-  es1 |  % 22
-  f1 ~ |  % 23
-  f1 |  % 24
-}  % 24 bars
+spencer-tuba-A = {
+  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 1
+  d,8 r8 r8 c,8 r2 |  % 2
+  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 3
+  d,8 r8 r8 ees,8 r2 |  % 4
+  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 5
+  d,8 r8 r8 c,8 r2 |  % 6
+  d,16 d,16 r8 r8. ees,16 ees,4 r8. e,16 |  % 7
+  e,4 r4 f,2 |  % 8
+}
 
-spencer-cym = \relative cis {
-  R1*7 |  % 1-7
+spencer-tuba-B = {
+  d,4 r8 ees,8 d,4 cis,4 |  % 9
+  d,8. ees,16 r8 f,8 ees,4 d,4 |  % 10
+  d,4 r8 ees,8 d,4 cis,4 |  % 11
+  d,8. ees,16 r8 g,8 ees,4 d,4 |  % 12
+  d,4 r8 ees,8 d,4 cis,4 |  % 13
+  d,8. ees,16 r8 f,8 ees,4 d,4 |  % 14
+  d,4 r8 ees,8 d,4 cis,4 |  % 15
+  d,8. ees,16 r8 f,8 r16 g,16 r8 a,4 |  % 16
+  ees,1 ~ |  % 17
+  ees,1 |  % 18
+  d,1 ~ |  % 19
+  d,1 |  % 20
+  ees,1 ~ |  % 21
+  ees,1 |  % 22
+  f,1 ~ |  % 23
+  f,1 |  % 24
+}
+
+spencer-cym-A = {
+  R1 |  % 1
+  R1 |  % 2
+  R1 |  % 3
+  R1 |  % 4
+  R1 |  % 5
+  R1 |  % 6
+  R1 |  % 7
   r2 r4 cis4 |  % 8
-  R1*2 |  % 9-10
-  R1*2 |  % 11-12
-  R1*2 |  % 13-14
-  R1*2 |  % 15-16
+}
+
+spencer-cym-B = {
+  R1 |  % 9
+  R1 |  % 10
+  R1 |  % 11
+  R1 |  % 12
+  R1 |  % 13
+  R1 |  % 14
+  R1 |  % 15
+  R1 |  % 16
   R1 |  % 17
-  r2 r4 r8 bes8 |  % 18
+  r2 r4 r8 bes,8 |  % 18
   R1 |  % 19
-  r2 r4 bes8 bes8 |  % 20
+  r2 r4 bes,8 bes,8 |  % 20
   R1 |  % 21
-  r2 r4 r8 bes8 |  % 22
+  r2 r4 r8 bes,8 |  % 22
   R1 |  % 23
-  r2 bes4 bes4 |  % 24
-}  % 24 bars
+  r2 bes,4 bes,4 |  % 24
+}
 
-spencer-snare = \relative e, {
-  r4 e4 r4 e4 |  % 1
-  r8. e16 r8 e8 r8. e16 e16 e16 r8 |  % 2  (score bar 3: last note on beat 4)
-  r4 e4 r4 e4 |  % 3
-  r8. e16 r4 r8. e16 e16 e16 r8 |  % 4
-  r4 e4 r4 e4 |  % 5
-  r8. e16 r4 r8. e16 e16 e16 r8 |  % 6
-  r4 e4 r4 e4 |  % 7
-  r4 e4 e4 \tuplet 3/2 { e16 e16 e16 } r8 |  % 8
-  r4 e4 r4 e8 e8 |  % 9
-  r8. e16 r8 e8 r8 e16 d16 e8 e8 |  % 10
-  r4 e4 r4 e8 e8 |  % 11
-  r8. e16 r8 e8 r8 e16 d16 e8 e8 |  % 12
-  r4 e4 r4 e8 e8 |  % 13
-  r8. e16 r8 e8 r8 e16 d16 e8 e8 |  % 14
-  r4 e4 r4 e8 e8 |  % 15
-  r8. e16 r8 e8 r8 e16 d16 e4 |  % 16
-  r4 e4 r4 e4 |  % 17
-  r4 e4 r4 e8 e8 |  % 18
-  r4 e4 r4 e4 |  % 19
-  r4 e4 r4 e8 e8 |  % 20
-  r4 e4 r4 e4 |  % 21
-  r4 e4 r4 e8 e8 |  % 22
-  r4 e4 r4 e4 |  % 23
-  r4 e4 r4 e8 e8 |  % 24
-}  % 24 bars
+% snare A (score): sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | sn4 sn8 sn sn4 sn8 sn8 |, three times
+spencer-snare-A = {
+  e,16 e, r8 e,4 r4 e,4 |  % 1
+  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 2
+  e,16 e, r8 e,4 r4 e,4 |  % 3
+  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 4
+  e,16 e, r8 e,4 r4 e,4 |  % 5
+  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 6
+  r4 e,4 r4 e,4 |  % 7
+  r4 e,4 e,4 \tuplet 3/2 { e,16 e,16 e,16 } r8 |  % 8
+}
 
-spencer-kick = \relative f, {
-  f16 f r8 r4 f16 f r8 r8. f16 |  % 1  (score bars 1-2: the tuba's rhythm)
-  f8. f16 r8 f16 f16 r2 |  % 2  (score bar 3: the trumpets' rhythm, the tie a rest)
-  f16 f r8 r4 f16 f r8 r8. f16 |  % 3
-  f8. f16 r8 f16 f16 r2 |  % 4
-  f16 f r8 r4 f16 f r8 r8. f16 |  % 5
-  f8. f16 r8 f16 f16 r2 |  % 6
-  f16 f r8 r8. f16 f4 r8. f16 |  % 7  (tuba's rhythm)
-  f8. f16 r8 f8 f4 r4 |  % 8  (trumpet 2's rhythm)
-  g8 g8 <f g>8 g8 g16 f16 g8 <f g>8 g8 |  % 9
-  g8 g16 <f g>16 r8 g8 <f g>4 <f g>8 g8 |  % 10
-  g8 g8 <f g>8 g8 g16 f16 g8 <f g>8 g8 |  % 11
-  g8 g16 <f g>16 r8 g8 <f g>4 <f g>8 g8 |  % 12
-  g8 g8 <f g>8 g8 g16 f16 g8 <f g>8 g8 |  % 13
-  g8 g16 <f g>16 r8 g8 <f g>4 <f g>8 g8 |  % 14
-  g8 g8 <f g>8 g8 g16 f16 g8 <f g>8 g8 |  % 15
-  g8 g16 <f g>16 r8 g8 <f g>4 <f g>4 |  % 16
-  <f g>8 g8 g8 g8 <f g>8 g8 g8 g8 |  % 17
-  <f g>8 g8 g8 g8 <f g>8 g8 g8 g8 |  % 18
-  <f g>8 g8 g8 g8 <f g>8 g8 g8 g8 |  % 19
-  <f g>8 g8 g8 g8 <f g>8 g8 g8 g8 |  % 20
-  <f g>8 g8 g8 g8 <f g>8 g8 g8 g8 |  % 21
-  <f g>8 g8 g8 g8 <f g>8 g8 g8 g8 |  % 22
-  <f g>8 g8 g8 g8 <f g>8 g8 g8 g8 |  % 23
-  <f g>8 g8 g8 g8 <f g>8 g8 g8 g8 |  % 24
-}  % 24 bars
+spencer-snare-B = {
+  r4 e,4 r4 e,8 e,8 |  % 9
+  r8. e,16 r8 e,8 r8 e,16 d,16 e,8 e,8 |  % 10
+  r4 e,4 r4 e,8 e,8 |  % 11
+  r8. e,16 r8 e,8 r8 e,16 d,16 e,8 e,8 |  % 12
+  r4 e,4 r4 e,8 e,8 |  % 13
+  r8. e,16 r8 e,8 r8 e,16 d,16 e,8 e,8 |  % 14
+  r4 e,4 r4 e,8 e,8 |  % 15
+  r8. e,16 r8 e,8 r8 e,16 d,16 e,4 |  % 16
+  r4 e,4 r4 e,4 |  % 17
+  r4 e,4 r4 e,8 e,8 |  % 18
+  r4 e,4 r4 e,4 |  % 19
+  r4 e,4 r4 e,8 e,8 |  % 20
+  r4 e,4 r4 e,4 |  % 21
+  r4 e,4 r4 e,8 e,8 |  % 22
+  r4 e,4 r4 e,4 |  % 23
+  r4 e,4 r4 e,8 e,8 |  % 24
+}
+
+spencer-kick-A = {
+  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 1
+  f,8. f,16 r8 f,16 f,16 r2 |  % 2
+  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 3
+  f,8. f,16 r8 f,16 f,16 r2 |  % 4
+  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 5
+  f,8. f,16 r8 f,16 f,16 r2 |  % 6
+  f,16 f,16 r8 r8. f,16 f,4 r8. f,16 |  % 7
+  f,8. f,16 r8 f,8 f,4 r4 |  % 8
+}
+
+spencer-kick-B = {
+  g,8 g,8 < f, g, >8 g,8 g,16 f,16 g,8 < f, g, >8 g,8 |  % 9
+  g,8 g,16 < f, g, >16 r8 g,8 < f, g, >4 < f, g, >8 g,8 |  % 10
+  g,8 g,8 < f, g, >8 g,8 g,16 f,16 g,8 < f, g, >8 g,8 |  % 11
+  g,8 g,16 < f, g, >16 r8 g,8 < f, g, >4 < f, g, >8 g,8 |  % 12
+  g,8 g,8 < f, g, >8 g,8 g,16 f,16 g,8 < f, g, >8 g,8 |  % 13
+  g,8 g,16 < f, g, >16 r8 g,8 < f, g, >4 < f, g, >8 g,8 |  % 14
+  g,8 g,8 < f, g, >8 g,8 g,16 f,16 g,8 < f, g, >8 g,8 |  % 15
+  g,8 g,16 < f, g, >16 r8 g,8 < f, g, >4 < f, g, >4 |  % 16
+  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 17
+  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 18
+  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 19
+  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 20
+  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 21
+  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 22
+  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 23
+  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 24
+}
 
 #(define spencer-drum-map
    '(((2 . 0) . snare) ((1 . 0) . acousticsnare)
@@ -212,24 +250,48 @@ spencerDrums = #(define-music-function (m) (ly:music?)
 cut = #(define-music-function (m) (ly:music?)
   #{ \time 2/2 \shiftDurations #-1 #0 $m #})
 
+% A3: the trumpets' old 6/8 lines. One 6/8 bar lasts two 2/2 bars; its
+% half-way bar line is hidden in the trumpet staves and does not reach down.
+tptSix = #(define-music-function (m) (ly:music?)
+  #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
+sixBars = { s1*32 \repeat unfold 8 { s1 \once \override Staff.BarLine.stencil = ##f
+                                       \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
+tacetA = { R1*8 }
+spencer-words = \lyricmode {
+  \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
+  \skip 1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16 -- matum4
+}
+spencer-form = {
+  \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
+  \autoLineBreaksOff \tempo 2 = 100
+  \mark \markup \box \pad-markup #0.3 \bold "A1" \repeat unfold 4 { s1*4 \break }
+  \mark \markup \box \pad-markup #0.3 \bold "A2" \repeat unfold 4 { s1*4 \break }
+  \mark \markup \box \pad-markup #0.3 \bold "A3" \repeat unfold 4 { s1*4 \break }
+  \mark \markup \box \pad-markup #0.3 \bold "A4" \repeat unfold 4 { s1*4 \break }
+  \mark \markup \box \pad-markup #0.3 \bold "B" \repeat unfold 7 { s1*4 \break } s1*4
+}
+
 spencerScore = <<
   \new StaffGroup <<
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
-      { \clef treble \key d \minor \tempo 2 = 100 \cut \spencer-tpt-one \bar "|." }
+      << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
+           \tptSix \propre-high-A-one-six \cut { \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." } >>
     \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      { \clef treble \key d \minor \cut \spencer-tpt-two }
+      << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
+           \tptSix \propre-high-A-two-six \cut { \spencer-tpt-two-A \spencer-tpt-two-B } } >>
     \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
-      { \clef bass \key d \minor \cut \spencer-tbn }
+      { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-B } }
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
-      { \clef bass \key d \minor \cut \spencer-tuba }
+      { \clef bass \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tuba-A \spencer-tuba-B } }
   >>
   \new StaffGroup <<
     \new DrumStaff \with { instrumentName = "Cymbal" shortInstrumentName = "Cym" }
-      { \cut \spencerDrums \spencer-cym }
+      { \cut \spencerDrums { \tacetA \tacetA \tacetA \spencer-cym-A \spencer-cym-B } }
     \new DrumStaff \with { instrumentName = "Snare" shortInstrumentName = "S.D." }
-      { \cut \spencerDrums \spencer-snare }
+      << \spencer-form \cut \spencerDrums { \spencer-snare-A \spencer-snare-A \spencer-snare-A \spencer-snare-A \spencer-snare-B } >>
+    \new Lyrics { \shiftDurations #-1 #0 \spencer-words }
     \new DrumStaff \with { instrumentName = "Kick / Tom" shortInstrumentName = "B.D." }
-      { \cut \spencerDrums \spencer-kick }
+      { \cut \spencerDrums { \tacetA \tacetA \tacetA \spencer-kick-A \spencer-kick-B } }
   >>
 >>
 
@@ -240,8 +302,11 @@ spencerScore = <<
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
       \remove Rest_engraver \consists Completion_rest_engraver }
-    \context { \Staff \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
-    \context { \DrumStaff \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
+    % French score: a staff that rests for a whole system is left out of it
+    \context { \Staff \RemoveAllEmptyStaves
+      \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
+    \context { \DrumStaff \RemoveAllEmptyStaves
+      \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
   }
 }
 \score { \unfoldRepeats \spencerScore \midi { } }

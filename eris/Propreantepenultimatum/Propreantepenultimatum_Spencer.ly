@@ -43,16 +43,6 @@ spencer-tpt-one-B = {
   c''1 |  % 24
 }
 
-% trumpet 2 A: Spencer's line without the first note of each (score) bar
-spencer-tpt-two-A = {
-\repeat volta 3 { r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 | r8. d'16 ~ d'8 ees'16 d'16 r2 | }
-  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 | r8. g'16 ~ g'8 bes'8 r2 |
-}
-% trumpet 2 A5: the phrase ends tie over into a whole note, like the winds
-spencer-tpt-two-A-five = {
-\repeat volta 3 { r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 | r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 | }
-  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 | r8. g'16 ~ g'8 bes'8 r2 |
-}
 
 spencer-tpt-two-B = {
   % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4 r4 a4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
@@ -246,6 +236,35 @@ spencer-winds-A-tied = {
   }
   \partCombine \spencer-winds-tail-one \spencer-winds-tail-two
 }
+% Trumpet 2 A, in 6/8 under the winds: the winds' lower line without the first
+% note of each group, the rest beamed in (r8[ d d]); A5 ties the phrase ends over.
+spencer-tpt-two-six-A = {
+  \repeat volta 3 { r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. | }
+  r8[ f' g'] r[ g' bes'] | r8[ g' bes'16 b'] r4. |
+}
+spencer-tpt-two-six-A-five = {
+  \repeat volta 3 { r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'~] d'4. | }
+  r8[ f' g'] r[ g' bes'] | r8[ g' bes'16 b'] r4. |
+}
+% Winds, printed with trumpet 2 on one staff: bars 13-16 as chords too
+spencer-winds-tail-chords = {
+  <d' es''>8[ <f' d''> <g' c''>] <es' d''>[ <g' c''> bes'] |
+  <a' c''>8[ <g' es''> <bes' e''>16 <b' f''>~] q4. |
+}
+spencer-winds-A-print = {
+  \repeat volta 3 {
+    <d' f' d''>8[ q q] <es' bes' es''>[ <d' a' d''> <d' bes' d''>] |
+    <c' c''>8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>] r4. |
+  }
+  \spencer-winds-tail-chords
+}
+spencer-winds-A-tied-print = {
+  \repeat volta 3 {
+    <d' f' d''>8[ q q] <es' bes' es''>[ <d' a' d''> <d' bes' d''>] |
+    <c' c''>8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>~] q4. |
+  }
+  \spencer-winds-tail-chords
+}
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
 sixBars = { s1*16 \repeat unfold 12 { s1 \once \override Staff.BarLine.stencil = ##f
@@ -277,7 +296,8 @@ spencerScore = <<
            \cut \tacetB } >>
     % trumpet 2 above trumpet 1, next to the winds
     \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A-five \tacetB } } >>
+      << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA }
+           \tptSix \spencer-tpt-two-six-A \tptSix \spencer-tpt-two-six-A-five \cut \tacetB } >>
     \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A }
            % B: both trumpets on this staff
@@ -318,7 +338,7 @@ spencer-form-print = {
   \autoLineBreaksOff \tempo 2 = 100
   \mark \markup \box \pad-markup #0.3 \bold "A1–A4"
   s1*4 \numRepeats "3×" \set Score.currentBarNumber = #13 \break
-  s1*4  % no "4x": the cue box gives the passes
+  s1*4 \bar "||"  % sections repeat as a rule: no repeat sign here; the cue box gives the passes
   \cueBox \markup \column {
     \line { \bold "1st" "time: snare" }
     \line { \bold "2nd" "time: tbn + sn" }
@@ -327,31 +347,37 @@ spencer-form-print = {
   \set Score.currentBarNumber = #65 \pageBreak
   \mark \markup \box \pad-markup #0.3 \bold "A5"
   s1*4 \numRepeats "3×" \set Score.currentBarNumber = #77 \break \noPageBreak
-  s1*4 \pageBreak
+  s1*4 \bar "||" \pageBreak
   \mark \markup \box \pad-markup #0.3 \bold "B" s1*3 s2 \break \repeat unfold 6 { s1*4 \break } s1*4  % bar 84 is a half bar
 }
 spencerPrint = \new StaffGroup <<
   \new DrumStaff = "Snare" \with { instrumentName = "Snare" shortInstrumentName = "S.D." }
     << \spencer-form-print \cut \spencerDrums {
-         \repeat volta 4 { \spencer-snare-A } \spencer-snare-A \spencer-snare-B } >>
+         \spencer-snare-A \spencer-snare-A \spencer-snare-B } >>
   \new Lyrics { \shiftDurations #-1 #0 \spencer-words }
   \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
-    { \clef bass \key d \minor \cut { \repeat volta 4 { \spencer-tbn-A } \spencer-tbn-A-five \spencer-tbn-B } }
-  \new Staff = "Winds" \with { instrumentName = "Winds" shortInstrumentName = "Winds" }
-    << \sixBarsPrint { \clef treble \key d \minor
-         \repeat volta 4 { \tptSix \spencer-winds-A } \tptSix \spencer-winds-A-tied \cut \tacetB } >>
-  \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" }
-    { \clef treble \key d \minor \cut { \repeat volta 4 { \spencer-tpt-two-A } \spencer-tpt-two-A-five \tacetB } }
+    { \clef bass \key d \minor
+      % A: the trombone's bar lines do not reach down to the 6/8 staff
+      \override Staff.BarLine.allow-span-bar = ##f
+      \cut { \spencer-tbn-A \spencer-tbn-A-five }
+      \revert Staff.BarLine.allow-span-bar
+      \cut \spencer-tbn-B }
+  % winds (stems up) and trumpet 2 (stems down) on one staff
+  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Tpt 2" }
+                                shortInstrumentName = \markup \center-column { "Winds" "Tpt 2" } }
+    << \sixBarsPrint { \clef treble \key d \minor s1*32 }
+       \new Voice { \voiceOne \tptSix \spencer-winds-A-print \tptSix \spencer-winds-A-tied-print \cut \tacetB }
+       \new Voice { \voiceTwo \tptSix \spencer-tpt-two-six-A \tptSix \spencer-tpt-two-six-A-five \cut \tacetB } >>
   \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" }
-    { \clef treble \key d \minor \cut { \repeat volta 4 { \tacetA } \spencer-tpt-one-A }
+    { \clef treble \key d \minor \cut { \tacetA \spencer-tpt-one-A }
       \set Staff.shortInstrumentName = "Tpt 1, 2"
       \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." }
   \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
-    { \clef bass \key d \minor \cut { \repeat volta 4 { \tacetA } \spencer-tuba-A \spencer-tuba-B } }
+    { \clef bass \key d \minor \cut { \tacetA \spencer-tuba-A \spencer-tuba-B } }
   \new DrumStaff = "Cymbal" \with { instrumentName = "Cymbal" shortInstrumentName = "Cym" }
-    { \cut \spencerDrums { \repeat volta 4 { \tacetA } \spencer-cym-A \spencer-cym-B } }
+    { \cut \spencerDrums { \tacetA \spencer-cym-A \spencer-cym-B } }
   \new DrumStaff = "Kick" \with { instrumentName = "Kick / Tom" shortInstrumentName = "B.D." }
-    { \cut \spencerDrums { \repeat volta 4 { \tacetA } \spencer-kick-A \spencer-kick-B } }
+    { \cut \spencerDrums { \tacetA \spencer-kick-A \spencer-kick-B } }
 >>
 
 \score {

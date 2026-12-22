@@ -34,7 +34,8 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | B | 81–112 | Spencer's bars 9–24. Both trumpets on one staff; bar 84 is a half bar (1/2) |
 
 Printed layout:
-- **A1–A4** share their music, so page 1 prints them once, inside a 4× repeat. A cue box says who plays each time: 1st snare; 2nd trombone + snare; 3rd trombone + snare + winds; 4th trombone + winds + trumpet 2, snare tacet. Staff order is snare, trombone, winds, trumpet 2.
+- **A1–A4** share their music, so page 1 prints them once, ending in a double bar. There's no repeat sign, because sections repeat as a rule. A cue box says who plays each time: 1st snare; 2nd trombone + snare; 3rd trombone + snare + winds; 4th trombone + winds + trumpet 2, snare tacet.
+- **Staves in A:** snare, trombone, then winds and trumpet 2 together on one staff. Winds have stems up. Trumpet 2 has stems down in 6/8: the winds' 2nd and 3rd notes of each group, with the rest beamed in (`r8[ d d]`). The trombone's bar lines don't reach down to the 6/8 staff.
 - **A5** is page 2.
 - **Each A** is 8 bars on two systems: bars 1–4 under a 3× repeat, then bars 13–16.
 - **Bar numbers** are set so that they match the unfolded score.

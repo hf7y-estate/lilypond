@@ -13,6 +13,7 @@
 % them: snare E -> snare, D -> acoustic snare; kick/tom F -> bass drum,
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat.
 \include "../Global.ly"
+#(set-global-staff-size 18)  % a little smaller, to keep the score on one page
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "raw potato" }
 
@@ -281,29 +282,40 @@ cueBox = #(define-scheme-function (arg) (markup?)
      \textEndMark \markup \fill-line { \box \pad-markup #cue-pad \column { \small #arg } } #})
 sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
                                       \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
+% The rehearsal box sits in the indent, as part of the top staff's name.
+% Section letters as watermarks: big grey letters drawn under the staff
+% lines and notes, at the upper left of the section in the margin, taking no space. It must
+% not reach above its own first staff: an earlier system would be covered.
+sectionWatermark = #(define-music-function (letter) (string?)
+  #{ \once \override Score.RehearsalMark.layer = #-5
+     \once \override Score.RehearsalMark.outside-staff-priority = ##f
+     \once \override Score.RehearsalMark.break-align-symbols = #'(left-edge)
+     \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+     \mark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
+       \translate #'(-16 . -34)
+       \with-color #(x11-color 'grey85)
+       \fontsize #18 \bold #letter #})
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
-  \autoLineBreaksOff \tempo 2 = 100
-  \once \override Score.RehearsalMark.self-alignment-X = #LEFT
-  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "A1–A5"
+  \autoLineBreaksOff  % the tempo is on the snare system above
   s1*4 \numRepeats "3×" \break
   s1*3 \bar "||"  % sections repeat as a rule: the cue box gives the passes
   % the cue box sits to the right of the short last line
   \tweak self-alignment-X #LEFT \tweak X-offset #3
   \tweak outside-staff-priority ##f \tweak Y-offset #-4
   \textEndMark \markup \box \pad-markup #cue-pad \small \column {
-    \line { \bold "1st" "time: snare" }
-    \line { \bold "2nd" "time: tbn + sn" }
-    \line { \bold "3rd" "time: tbn + sn + winds" }
-    \line { \bold "4th" "time: tbn + winds + tpt 2 (sn tacet)" }
-    \line { \bold "5th" "time: tutti (+ tpt 1, tba, bd, cym)" } }
+    \line { \bold "1st" "snare" }
+    \line { \bold "2nd" "tbn + sn" }
+    \line { \bold "3rd" "tbn + sn + winds" }
+    \line { \bold "4th" "tbn + winds + tpt 2 (sn tacet)" }
+    \line { \bold "5th" "tutti (+ tpt 1, tba, bd, cym)" } }
 }
 spencer-form-print-B = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
+  \sectionWatermark "B"
   % B: high and low trade 4-bar blocks, one system each, each ending in a half bar (84, 88, 92, 96)
-  \once \override Score.RehearsalMark.self-alignment-X = #LEFT
-  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*3 s2
+  s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*3 s2
 }
 % Printed order: trumpet 1, winds + trumpet 2, trombone, tuba. Trumpet 1 is
 % spencer-tpt-one-*, trumpet 2 (on the winds staff) spencer-tpt-two-*.
@@ -313,15 +325,14 @@ spencer-form-print-B = {
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 spencerPrintA = \new StaffGroup <<
   % drums are not printed (the cue box names them; the MIDI plays them)
-  \new Staff = "Trumpet 1" \with { instrumentName = "Tpt 1" shortInstrumentName = "Tpt 1" }
+  \new Staff = "Trumpet 1" \with { instrumentName = "Tpt 1" }
     << \spencer-form-print-A \midBarsTop { \clef treble \key d \minor \cut \spencer-tpt-one-A } >>
   % winds and trumpet 2 on one staff, one voice
-  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Ww" "Tpt 2" }
-                                shortInstrumentName = \markup \center-column { "Ww" "Tpt 2" } }
+  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Ww" "Tpt 2" } }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
-  \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
+  \new Staff = "Trombone" \with { instrumentName = "Tbn" }
     { \clef bass \key d \minor \cut \spencer-tbn-A }
-  \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
+  \new Staff = "Tuba" \with { instrumentName = "Tba" }
     { \clef bass \key d \minor \cut \spencer-tuba-A }
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
@@ -335,7 +346,7 @@ spencerPrintB = \new StaffGroup <<
     { \clef bass \key d \minor \cut \spencer-tuba-B-print \bar "|." }
 >>
 
-spencerPrintLayout = \layout { indent = 10\mm short-indent = 10\mm
+spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
     \context { \Score endRepeatBarType = #":|." }  % no flared bracket (Global.ly sets :|])
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
@@ -350,6 +361,23 @@ spencerPrintLayout = \layout { indent = 10\mm short-indent = 10\mm
   score-system-spacing = #'((basic-distance . 12) (minimum-distance . 10) (padding . 3) (stretchability . 4))
   markup-system-spacing.padding = #1
 }
-\score { \spencerPrintA \layout { \spencerPrintLayout ragged-last = ##t } }
+% the snare's loop, on its own line above A: it plays passes 1-3, not the 4th
+spencerPrintSnare = \new DrumStaff \with { instrumentName = "S.D."
+    drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+  { \sectionWatermark "A" \tempo 2 = 100
+    \cut \spencerDrums {
+      \repeat volta 4 {
+        e,16 e, r8 e,4 r4 e,4 |
+        r8. e,16 r8 e,8
+        % the ultimatum bar: passes 1-3, not the 4th
+        \set Score.repeatCommands = #`((volta ,#{ \markup \normal-text \bold "1–3 not 4" #}))
+        e,8 e,16 e, e,8 e,16 e,16 |
+        \set Score.repeatCommands = #'((volta #f))
+      }
+    }
+    \numRepeats "4×"
+  }
+\score { \spencerPrintSnare \layout { \spencerPrintLayout } }
+\score { \spencerPrintA \layout { \spencerPrintLayout ragged-last = ##t short-indent = 0 } }
 \score { \spencerPrintB \layout { \spencerPrintLayout } }
 \score { \unfoldRepeats \spencerScore \midi { } }

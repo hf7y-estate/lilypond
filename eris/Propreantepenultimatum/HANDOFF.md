@@ -34,6 +34,9 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout and is printed with the trombone (85–88, 93–96). In the high systems the trumpets (both) play the top line and the winds the second; they print on one "Tpt / Ww" staff. Bars 84, 88, 92 and 96 are half bars (1/2): each B system ends on one. Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
 
 Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A's short second line can stay ragged):
+- **Snare loop:** a one-line snare system above A shows the 4-bar loop inside a 4× repeat. Bar 4 sits under an ending bracket labelled "1–3 not 4" (`spencerPrintSnare`). The tempo mark goes above this system.
+- **Section letters:** a big grey "A" and "B", drawn as watermarks in the left margin at the top of each section (`sectionWatermark`). They sit behind the notation and take no space; with and without them, the instrument names land in the same places. A letter must not reach above its own section's first staff, because an earlier system would be covered.
+- **Staff size** is 18 (Global.ly's default is 20), to keep one page.
 - **A1–A5** share their music, so the page prints them once, on two systems: 4 bars, then 3. The short second line is ragged, with the cue box to its right.
   - bars 1–4 under a 3× repeat, then bars 13–15, then a double bar. Sections repeat as a rule, so there's no repeat sign at the end.
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.

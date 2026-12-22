@@ -217,51 +217,34 @@ cut = #(define-music-function (m) (ly:music?)
 % beamed group of three; his c8. d16~ d8 es16 d16 bars keep the last note, as a
 % sixteenth pair on the group's third eighth; the last bar (score 47-48,
 % 63-64, 79-80) ties it over: c8 es e16 f~ f4.
-% Winds A, folded: the repeat's three passes stacked as chords (lower line,
-% then the top line's 2nd and 3rd passes; the parts unfold them); bars 13-16
-% part-combined. A5 ties each phrase end over (es16 d~ d4.).
-spencer-winds-tail-one = { es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''~] f''4. | }
-spencer-winds-tail-two = { d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. | }
-spencer-winds-A = {
-  \repeat volta 3 {
-    <d' f' d''>8[ q q] <es' bes' es''>[ <d' a' d''> <d' bes' d''>] |
-    <c' c''>8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>] r4. |
-  }
-  \partCombine \spencer-winds-tail-one \spencer-winds-tail-two
-}
-spencer-winds-A-tied = {
-  \repeat volta 3 {
-    <d' f' d''>8[ q q] <es' bes' es''>[ <d' a' d''> <d' bes' d''>] |
-    <c' c''>8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>~] q4. |
-  }
-  \partCombine \spencer-winds-tail-one \spencer-winds-tail-two
-}
 % Trumpet 2 A, in 6/8 under the winds: the winds' lower line without the first
 % note of each group, the rest beamed in (r8[ d d]); A5 ties the phrase ends over.
 spencer-tpt-two-six-A = {
   \repeat volta 3 { r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. | }
-  r8[ f' g'] r[ g' bes'] | r8[ g' bes'16 b'] r4. |
+  r8[ f' g'] r[ g' bes'] | r8[ g' bes'16 b'~] b'4. |
 }
 spencer-tpt-two-six-A-five = {
   \repeat volta 3 { r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'~] d'4. | }
-  r8[ f' g'] r[ g' bes'] | r8[ g' bes'16 b'] r4. |
+  r8[ f' g'] r[ g' bes'] | r8[ g' bes'16 b'~] b'4. |
 }
-% Winds, printed with trumpet 2 on one staff: bars 13-16 as chords too
+% Winds (score and MIDI), on one staff with trumpet 2: the repeat's passes stacked
+% as chords, bars 13-16 as chords too, without the lower octave's d, es, c
+% (trumpet 2 has the lower line's 2nd and 3rd notes)
 spencer-winds-tail-chords = {
-  <d' es''>8[ <f' d''> <g' c''>] <es' d''>[ <g' c''> bes'] |
+  es''8[ <f' d''> <g' c''>] d''[ <g' c''> bes'] |
   <a' c''>8[ <g' es''> <bes' e''>16 <b' f''>~] q4. |
 }
 spencer-winds-A-print = {
   \repeat volta 3 {
-    <d' f' d''>8[ q q] <es' bes' es''>[ <d' a' d''> <d' bes' d''>] |
-    <c' c''>8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>] r4. |
+    <f' d''>8[ q q] <bes' es''>[ <a' d''> <bes' d''>] |
+    c''8[ <bes' d''> <g' es''>16 <f' d''>] r4. |
   }
   \spencer-winds-tail-chords
 }
 spencer-winds-A-tied-print = {
   \repeat volta 3 {
-    <d' f' d''>8[ q q] <es' bes' es''>[ <d' a' d''> <d' bes' d''>] |
-    <c' c''>8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>~] q4. |
+    <f' d''>8[ q q] <bes' es''>[ <a' d''> <bes' d''>] |
+    c''8[ <bes' d''> <g' es''>16 <f' d''>~] q4. |
   }
   \spencer-winds-tail-chords
 }
@@ -292,7 +275,7 @@ spencerScore = <<
     % A3-A5: the winds, both lines on one staff, in 6/8
     \new Staff = "Winds" \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
       << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
-           \tptSix \spencer-winds-A \tptSix \spencer-winds-A \tptSix \spencer-winds-A-tied
+           \tptSix \spencer-winds-A-print \tptSix \spencer-winds-A-print \tptSix \spencer-winds-A-tied-print
            \cut \tacetB } >>
     % trumpet 2 above trumpet 1, next to the winds
     \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }

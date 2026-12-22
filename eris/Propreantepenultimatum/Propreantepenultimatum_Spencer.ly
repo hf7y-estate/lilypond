@@ -14,7 +14,7 @@
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat.
 \include "../Global.ly"
 
-\header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
+\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "raw potato" }
 
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % four times

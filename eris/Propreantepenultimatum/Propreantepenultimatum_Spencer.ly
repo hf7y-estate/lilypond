@@ -221,23 +221,13 @@ spencer-kick-A = {
   f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 8
 }
 
+% kick B (score), with the tuba: bd4 bd bd bd | bd2 bd2 | bd4. bd8 r4 bd4 | bd2 bd2 |,
+% through the whole B section (replaces Spencer's kick/tom there)
 spencer-kick-B = {
-  g,8 g,8 < f, g, >8 g,8 g,16 f,16 g,8 < f, g, >8 g,8 |  % 9
-  g,8 g,16 < f, g, >16 r8 g,8 < f, g, >4 < f, g, >8 g,8 |  % 10
-  g,8 g,8 < f, g, >8 g,8 g,16 f,16 g,8 < f, g, >8 g,8 |  % 11
-  g,8 g,16 < f, g, >16 r8 g,8 < f, g, >4 < f, g, >8 g,8 |  % 12
-  g,8 g,8 < f, g, >8 g,8 g,16 f,16 g,8 < f, g, >8 g,8 |  % 13
-  g,8 g,16 < f, g, >16 r8 g,8 < f, g, >4 < f, g, >8 g,8 |  % 14
-  g,8 g,8 < f, g, >8 g,8 g,16 f,16 g,8 < f, g, >8 g,8 |  % 15
-  g,8 g,16 < f, g, >16 r8 g,8 < f, g, >4 < f, g, >4 |  % 16
-  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 17
-  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 18
-  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 19
-  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 20
-  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 21
-  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 22
-  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 23
-  < f, g, >8 g,8 g,8 g,8 < f, g, >8 g,8 g,8 g,8 |  % 24
+  \repeat unfold 8 {
+    f,8 f, f, f, f,4 f,4 |
+    f,8. f,16 r8 f,8 f,4 f,4 |
+  }
 }
 
 #(define spencer-drum-map

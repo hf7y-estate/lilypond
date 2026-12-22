@@ -31,7 +31,7 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | A3 | 33–48 | + winds: Spencer's trumpet melody in 6/8, on one staff, with the half-way bar lines hidden |
 | A4 | 49–64 | Trombone, winds, trumpet 2 (the snare drops out) |
 | A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
-| B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout but is printed once (85–88, "simile throughout B"). Bars 84 and 88 are half bars (1/2). Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
+| B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout but is printed once (85–88, marked "sim."). Bars 84 and 88 are half bars (1/2). Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
 
 Printed layout (`spencerPrint`, 2 pages: A on page 1, B on four systems on page 2):
 - **A1–A5** share their music, so page 1 prints them once, as 7 bars on one line:
@@ -42,7 +42,8 @@ Printed layout (`spencerPrint`, 2 pages: A on page 1, B on four systems on page 
 - **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 2 (sn tacet); 5th tutti.
 - **Staves:**
   - Trumpet 1.
-  - Winds and trumpet 2 on one staff in 6/8. Both drop the first note of each group, so they rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`) and printed once. Winds are chords, stems up; trumpet 2 has stems down. Phrase ends tie over.
+  - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). Phrase ends tie over.
+  - Staff names are short (Tpt 1, Ww / Tpt 2, Tbn, Tba), with a 10 mm indent. Section boxes are smaller and set to the left. End repeats are a plain `:|.`, not `Global.ly`'s bracketed `:|]`.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
   - Tuba.
   - No drum staff: the cue box names the drums, and the MIDI plays them.

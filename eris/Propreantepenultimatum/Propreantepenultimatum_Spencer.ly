@@ -191,12 +191,21 @@ spencer-winds-A-tied-print = {
   }
   \spencer-winds-tail-chords
 }
-% tuba B on the page: written once (85-88), then simile; it plays throughout
+% tuba B on the page: written once (85-88), marked "sim."; it plays throughout
 spencer-tuba-B-print = {
   R1 | r2 \time 1/2 r4 \time 2/2 |
-  d,4^\markup \italic "simile throughout B" r8 ees,8 d,4 cis,4 |
+  d,4-\tweak whiteout #1 -\tweak whiteout-style #'outline -\tweak layer #2 _\markup \italic "sim." r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 g,8 \time 1/2 ees,4 \time 2/2 |  % score 88: a half bar
   R1*4 |
+}
+% winds and trumpet 2 written as one voice (printed score): trumpet 2's notes
+% join the winds' chords; in bars 13-15 they double winds notes already there
+spencer-winds-tpt-print = {
+  \repeat volta 3 {
+    r8[ <d' f' d''> q] r[ <d' a' d''> <d' bes' d''>] |
+    r8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>~] q4. |
+  }
+  \spencer-winds-tail-chords
 }
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
@@ -218,7 +227,8 @@ spencer-form = {
   \mark \markup \box \pad-markup #0.3 \bold "A4" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #61 s1*4 \break
   \mark \markup \box \pad-markup #0.3 \bold "A5" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #77 s1*4 \break
   % B: high and low trade 4-bar blocks, one system each (bars 84 and 88 are half bars)
-  \mark \markup \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*4 \break s1*4
+  \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*4 \break s1*4
 }
 
 spencerScore = <<
@@ -271,7 +281,8 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 spencer-form-print = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff \tempo 2 = 100
-  \mark \markup \box \pad-markup #0.3 \bold "A1–A5"
+  \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "A1–A5"
   s1*4 \numRepeats "3×" \set Score.currentBarNumber = #13
   s1*3 \bar "||"  % sections repeat as a rule: the cue box gives the passes
   \cueBox \markup \column {
@@ -282,7 +293,8 @@ spencer-form-print = {
     \line { \bold "5th" "time: tutti (+ tpt 1, tba, bd, cym)" } }
   \set Score.currentBarNumber = #81 \pageBreak
   % B: high and low trade 4-bar blocks, one system each (bars 84 and 88 are half bars)
-  \mark \markup \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*4 \break s1*4
+  \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*4 \break s1*4
 }
 % drums on one staff: snare on the top line, bass drum on the bottom line,
 % cymbal on a ledger line above
@@ -304,28 +316,25 @@ restsToSkips = #(define-music-function (m) (ly:music?) (rests-to-skips m))
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 spencerPrint = \new StaffGroup <<
   % drums are not printed (the cue box names them; the MIDI plays them)
-  \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" }
+  \new Staff = "Trumpet 1" \with { instrumentName = "Tpt 1" shortInstrumentName = "Tpt 1" }
     << \spencer-form-print \midBarsTop
        { \clef treble \key d \minor \cut \spencer-tpt-one-A
          \set Staff.shortInstrumentName = "Tpt 1, 2"
          \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
   % winds (stems up) and trumpet 2 (stems down) on one staff
-  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Tpt 2" }
-                                shortInstrumentName = \markup \center-column { "Winds" "Tpt 2" }
-                                % the two voices' matching rests print once
-                                \consists Merge_rests_engraver }
-    << \sixBarsPrint { \clef treble \key d \minor s1*7 }
-       \new Voice { \voiceOne \tptSix \spencer-winds-A-tied-print \cut \tacetB }
-       \new Voice { \voiceTwo \tptSix \spencer-tpt-two-six-A-five \cut \tacetB } >>
-  \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
+  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Ww" "Tpt 2" }
+                                shortInstrumentName = \markup \center-column { "Ww" "Tpt 2" } }
+    << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print \cut \tacetB } >>
+  \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
     { \clef bass \key d \minor \cut { \spencer-tbn-A \spencer-tbn-B } }
-  \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
+  \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
     { \clef bass \key d \minor \cut { \spencer-tuba-A \spencer-tuba-B-print } \bar "|." }
 >>
 
 \score {
   \spencerPrint
-  \layout { indent = 22\mm short-indent = 10\mm
+  \layout { indent = 10\mm short-indent = 10\mm
+    \context { \Score endRepeatBarType = #":|." }  % no flared bracket (Global.ly sets :|])
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
       \remove Rest_engraver \consists Completion_rest_engraver }

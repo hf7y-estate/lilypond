@@ -11,13 +11,14 @@
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
 
 spencer-tpt-one = \relative f' {
+  % quarter-note triplets in trumpet 2's rhythm (score: 4. 8~ 4 4)
   R1*2 |  % 1-2
-  \tuplet 3/2 { f4 f4 f4 } \tuplet 3/2 { bes4 a4 bes4 } |  % 3
+  f8. f16~ f8 f8 bes8. a16~ a8 bes8 |  % 3
   c8. bes16 ~ bes8 g16 f16 r2 |  % 4
-  \tuplet 3/2 { d'4 d4 d4 } \tuplet 3/2 { es4 d4 d4 } |  % 5
+  d'8. d16~ d8 d8 es8. d16~ d8 d8 |  % 5
   c8. d16 ~ d8 es16 d16 r2 |  % 6
-  \tuplet 3/2 { es4 d4 c4 } \tuplet 3/2 { d4 c4 bes4 } |  % 7
-  \tuplet 3/2 { c4 es4 e4 } f2 |  % 8
+  es8. d16~ d8 c8 d8. c16~ c8 bes8 |  % 7
+  c8. es16~ es8 e8 f2 |  % 8
   f16 es16 ~ es8 f16 es16 ~ es8 d8 cis8 d8 cis8 |  % 9
   c8 bes8 a8 gis8 \tuplet 3/2 { g8 f8 es8 } d4 |  % 10
   d1 ~ |  % 11

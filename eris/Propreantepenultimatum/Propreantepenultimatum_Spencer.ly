@@ -40,11 +40,11 @@ spencer-tpt-one = \relative f' {
 spencer-tpt-two = \relative d' {
   % quarter-note triplets rewritten in the rhythm of bar 2 (score: 4. 8~ 4 4)
   d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 1
-  c8. d16~ d8 \grace es16 d8 r2 |  % 2
+  c8. d16~ d8 es16 d16 r2 |  % 2
   d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 3
-  c8. d16~ d8 \grace es16 d8 r2 |  % 4
+  c8. d16~ d8 es16 d16 r2 |  % 4
   d8. d16~ d8 d8 es8. d16~ d8 d8 |  % 5
-  c8. d16~ d8 \grace es16 d8 r2 |  % 6
+  c8. d16~ d8 es16 d16 r2 |  % 6
   d8. f16~ f8 g8 es8. g16~ g8 bes8 |  % 7
   a8. g16~ g8 bes8 b2 |  % 8
   f'16 es16 ~ es8 f16 es16 ~ es8 d8 cis8 d8 cis8 |  % 9
@@ -66,14 +66,13 @@ spencer-tpt-two = \relative d' {
 }  % 24 bars
 
 spencer-tbn = \relative d {
-  d4 r4 es4 r4 |  % 1
-  f4 r8 fis8 r2 |  % 2
-  d4 r4 es4 r4 |  % 3
-  f4 r8 gis8 r2 |  % 4
-  d4 r4 es4 r4 |  % 5
-  f4 r8 fis8 r2 |  % 6
-  d2 g2 |  % 7
-  bes1 |  % 8
+  % bars 1-8 (score): d1( | e2) r2 | f2. fis4-> | R1 | twice, then
+  % d1( | e2) r2 | f1( | fis1 | g4) r4 r2 | a1( | b2) r4 cis | cis cis cis cis |
+  \repeat unfold 2 { d2( e4) r4 | f4. fis8-> r2 | }  % 1-4
+  d2( e4) r4 |  % 5
+  f2( fis2 |  % 6
+  g8) r8 r4 a2( |  % 7
+  b4) r8 cis8 cis8 cis cis cis |  % 8
   a2 gis2 |  % 9
   g2 f4 d4 |  % 10
   d8. d16 r8 d8 es4 es8 es8 |  % 11
@@ -167,11 +166,11 @@ spencer-snare = \relative e, {
 
 spencer-kick = \relative f, {
   f16 f r8 r4 f16 f r8 r8. f16 |  % 1  (score bars 1-2: the tuba's rhythm)
-  f8. f16 r8 \grace f16 f8 r2 |  % 2  (score bar 3: trumpet 2's rhythm and grace; the tie a rest)
+  f8. f16 r8 f16 f16 r2 |  % 2  (score bar 3: the trumpets' rhythm, the tie a rest)
   f16 f r8 r4 f16 f r8 r8. f16 |  % 3
-  f8. f16 r8 \grace f16 f8 r2 |  % 4
+  f8. f16 r8 f16 f16 r2 |  % 4
   f16 f r8 r4 f16 f r8 r8. f16 |  % 5
-  f8. f16 r8 \grace f16 f8 r2 |  % 6
+  f8. f16 r8 f16 f16 r2 |  % 6
   f16 f r8 r8. f16 f4 r8. f16 |  % 7  (tuba's rhythm)
   f8. f16 r8 f8 f4 r4 |  % 8  (trumpet 2's rhythm)
   g8 g8 <f g>8 g8 g16 f16 g8 <f g>8 g8 |  % 9

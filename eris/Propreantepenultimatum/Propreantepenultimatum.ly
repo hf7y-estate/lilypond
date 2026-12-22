@@ -173,6 +173,56 @@ propre-bass-C = {
   f,1 |  % 24
 }
 
+% ---- percussion ---------------------------------------------------------------
+% Bass drum: a hit on every tuba attack; where the tuba holds or ties over,
+% the drum rests (drum notes are not split at bar lines, so nothing here may
+% cross a half bar, which is a bar line in the score).
+% Snare: displaced against the tuba in the A grooves, rests elsewhere; the
+% tied sn8~ sn2 is a roll (score: r2 sn4 r4 | r2 sn8 sn r4 | r4 r8 sn sn4 sn4~ | sn1).
+#(define (to-bass-drum m)
+   (music-map
+     (lambda (x)
+       (if (and (music-is-of-type? x 'note-event) (ly:pitch? (ly:music-property x 'pitch)))
+           (make-music 'NoteEvent 'drum-type 'bassdrum
+                       'duration (ly:music-property x 'duration)
+                       'articulations (ly:music-property x 'articulations))
+           x))
+     m))
+toBassDrum = #(define-music-function (m) (ly:music?) (to-bass-drum m))
+
+propre-bd-pattern      = \drummode { bd8 r8 r4 bd16 bd r8 r8. bd16 | }
+propre-bd-pattern-tied = \drummode { r4 r4 bd16 bd r8 r8. bd16 | }  % after the tie of pass 3
+propre-bd-five  = \drummode { bd16 bd r8 r8 bd8 r2 | }
+propre-bd-four  = \drummode { bd16 bd r8 r4 bd2 | }
+propre-bd-three = \drummode { bd16 bd r8 r4 r8 bd4. | }
+propre-bd-two   = \drummode { bd16 bd r8 r4 r4 bd4 | }
+propre-bd-one   = \drummode { bd16 bd r8 r4 r4. bd8 | }
+propre-bd-tail      = \drummode { bd16 bd r8 r8. bd16 bd4 r8. bd16 | bd4 r4 bd2 | }
+propre-bd-tail-tied = \drummode { r16 bd16 r8 r8. bd16 bd4 r8. bd16 | bd4 r4 bd2 | }
+propre-bd-B = \toBassDrum \propre-bass-B
+propre-bd-C = \drummode { \time 4/4 \repeat unfold 4 { bd2 r2 | R1 | } }
+propreBdA = #(define-music-function (ending) (ly:music?)
+  #{ \time 4/4 \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-tail #})
+
+propre-sn-pattern = \drummode { r4 sn8 r8 r4 sn16 sn r8 | r8 r16 sn16 sn8 sn8:32~ sn2:32 | }
+propre-sn-A = { \time 4/4 \propre-sn-pattern \propre-sn-pattern \propre-sn-pattern \drummode { R1*2 } }
+propre-sn-B = \drummode {
+  \repeat volta 2 { \grace s16 R1 | \time 3/4 R2. | \time 4/4 R1 | \time 3/4 R2. | }
+  \repeat volta 2 { \time 4/4 R1 | \time 3/4 R2. | \time 4/4 R1 | R1 | }
+}
+propre-sn-C = \drummode { \time 4/4 R1*8 }
+
+propre-drum-start = { \time 4/4 \tempo 4 = 100 }
+propre-sn = { \propre-drum-start
+  \repeat unfold 4 { \propre-sn-A \propre-sn-B } \propre-sn-A \propre-sn-C \bar "|." }
+propre-bd = { \propre-drum-start
+  \propreBdA \propre-bd-five \propre-bd-B
+  \propreBdA \propre-bd-four \propre-bd-B
+  \time 4/4 \propre-bd-pattern \propre-bd-three \propre-bd-pattern-tied \propre-bd-three
+    \propre-bd-pattern-tied \propre-bd-three \propre-bd-tail-tied \propre-bd-B
+  \propreBdA \propre-bd-two \propre-bd-B
+  \propreBdA \propre-bd-one \propre-bd-C \bar "|." }
+
 % ---- the form, for the parts (rehearsal marks in propre-marks) ---------------
 propre-marks = {
   \repeat unfold 4 { \mark #1 s1*8 \grace s16 \mark #2 s1 s2. s1 s2. s1 s2. s1*2 }

@@ -61,6 +61,14 @@ form = {
               (and (ly:music? e) (eq? (ly:music-property e 'symbol) 'tempoWholesPerMinute))))))
 #(define (no-tempo m) (music-filter (lambda (x) (not (tempo-bit? x))) m))
 noTempo = #(define-music-function (m) (ly:music?) (no-tempo m))
+% Drums: the parts' whole-bar rests (R) become plain rests here, split at the
+% bar lines; R running into B's grace-note downbeat trips per-staff timing.
+#(define (mm-to-rests m)
+   (music-map (lambda (x)
+     (if (music-is-of-type? x 'multi-measure-rest)
+         (make-music 'RestEvent 'duration (ly:music-property x 'duration))
+         x)) m))
+plainRests = #(define-music-function (m) (ly:music?) (mm-to-rests m))
 doubled = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 \noTempo #m #})
 
 \header {
@@ -79,7 +87,8 @@ doubled = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 \noT
 
 tptA = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \propre-high-A-six }
 
-propreScore = \new StaffGroup <<
+propreScore = <<
+  \new StaffGroup <<
     \new Staff \with { instrumentName = "B♭ Tpt / Cl" shortInstrumentName = "B♭" midiInstrument = "trumpet" }
       << \form \msRange g f'' fis a'' { \transpose bes c' { \clef treble \key d \minor
            \repeat unfold 4 { \tptA \time 4/4 \doubled \propre-high-B }
@@ -91,6 +100,15 @@ propreScore = \new StaffGroup <<
     \new Lyrics \with { \override LyricText.font-series = #'bold \override LyricText.extra-spacing-width = #'(-0.5 . 0.5) } { \shiftDurations #-1 #0 \propre-count }
     \new Lyrics \with { \override LyricText.extra-spacing-width = #'(-0.5 . 0.5) } { \shiftDurations #-1 #0 \propre-words }
   >>
+  \new StaffGroup <<
+    \new DrumStaff \with { instrumentName = "Snare" shortInstrumentName = "S.D."
+      drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+      { \plainRests \doubled \propre-sn }
+    \new DrumStaff \with { instrumentName = "Bass Drum" shortInstrumentName = "B.D."
+      drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+      { \plainRests \doubled \propre-bd }
+  >>
+>>
 
 \score {
   \propreScore
@@ -98,6 +116,8 @@ propreScore = \new StaffGroup <<
     \context { \Score \remove Timing_translator }
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
       \remove Rest_engraver \consists Completion_rest_engraver }
+    \context { \DrumStaff \consists Timing_translator }
+    \context { \DrumVoice \remove Rest_engraver \consists Completion_rest_engraver }
     \context { \Staff \consists Timing_translator
       \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 12) (minimum-distance . 11) (padding . 2)) } }
 }
@@ -111,5 +131,6 @@ noBarChecks = #(define-music-function (m) (ly:music?)
   \midi {
     \context { \Score \remove Timing_translator }
     \context { \Staff \consists Timing_translator }
+    \context { \DrumStaff \consists Timing_translator }
   }
 }

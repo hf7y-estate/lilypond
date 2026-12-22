@@ -12,3 +12,10 @@
   \score { << \new Staff << \propre-marks \propre-bass >>
     \new Lyrics \with { \override LyricText.font-series = #'bold } \propre-count
     \new Lyrics \propre-words >> } }
+\book { \bookOutputSuffix "Perc"     \header { instrument = "Snare Drum / Bass Drum" }
+  \score { <<
+    \new DrumStaff \with { instrumentName = "S.D." drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+      << \propre-marks \propre-sn >>
+    \new DrumStaff \with { instrumentName = "B.D." drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+      \propre-bd
+  >> } }

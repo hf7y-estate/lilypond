@@ -46,15 +46,16 @@ spencer-tpt-one-B = {
   c''1 |  % 24
 }
 
+% trumpet 2 A: Spencer's line without the first note of each (score) bar
 spencer-tpt-two-A = {
-  d'8. d'16 ~ d'8 d'8 ees'8. d'16 ~ d'8 d'8 |  % 1
-  c'8. d'16 ~ d'8 ees'16 d'16 r2 |  % 2
-  d'8. d'16 ~ d'8 d'8 ees'8. d'16 ~ d'8 d'8 |  % 3
-  c'8. d'16 ~ d'8 ees'16 d'16 r2 |  % 4
-  d'8. d'16 ~ d'8 d'8 ees'8. d'16 ~ d'8 d'8 |  % 5
-  c'8. d'16 ~ d'8 ees'16 d'16 r2 |  % 6
-  d'8. f'16 ~ f'8 g'8 ees'8. g'16 ~ g'8 bes'8 |  % 7
-  a'8. g'16 ~ g'8 bes'8 b'2 |  % 8
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 1
+  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 2
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 3
+  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 4
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 5
+  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 6
+  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
+  r8. g'16 ~ g'8 bes'8 r2 |  % 8
 }
 
 spencer-tpt-two-B = {

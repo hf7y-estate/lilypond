@@ -55,6 +55,17 @@ spencer-tpt-two-A = {
   r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
   r8. g'16 ~ g'8 bes'8 r2 |  % 8
 }
+% trumpet 2 A5: the phrase ends tie over into a whole note, like the winds
+spencer-tpt-two-A-five = {
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 1
+  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 2
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 3
+  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 4
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 5
+  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 6
+  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
+  r8. g'16 ~ g'8 bes'8 r2 |  % 8
+}
 
 spencer-tpt-two-B = {
   f''16 ees''16 ~ ees''8 f''16 ees''16 ~ ees''8 d''8 cis''8 d''8 cis''8 |  % 9
@@ -318,7 +329,7 @@ spencerScore = <<
            \cut { \tacetA \tacetA } } >>
     % trumpet 2 above trumpet 1, next to the winds
     \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A \spencer-tpt-two-B } } >>
+      << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A-five \spencer-tpt-two-B } } >>
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." } >>
     \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }

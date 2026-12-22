@@ -96,11 +96,11 @@ spencer-tbn-B = {
   g1 |  % 24
 }
 
-% tuba A (A5 only; score): es8( d4.) r2 | es8( d4.) r2 | des2 r4 c4 |
+% tuba A (A5 only; score): es8( d4.) r2 | es8( d4.) r4. d8~ | d2 r4 c4 |
 % c4 d8 c c4 d8 c |, four times
 spencer-tuba-A = {
-\repeat volta 3 { ees,16( d,8.) r4 ees,16( d,8.) r4 | des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 | }
-  ees,16( d,8.) r4 ees,16( d,8.) r4 | des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 |
+\repeat volta 3 { ees,16( d,8.) r4 ees,16( d,8.) r8. d,16~ | d,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 | }
+  ees,16( d,8.) r4 ees,16( d,8.) r8. d,16~ | d,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 |
 }
 
 spencer-tuba-B = {

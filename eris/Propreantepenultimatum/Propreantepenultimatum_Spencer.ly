@@ -11,7 +11,8 @@
 % cut time, so each of his bars is two 2/2 bars. Concert pitch.
 % Drums were exported as pitches (General MIDI note numbers); spencerDrums maps
 % them: snare E -> snare, D -> acoustic snare; kick/tom F -> bass drum,
-% G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat.
+% G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat,
+% F-sharp -> closed hi-hat.
 \include "../Global.ly"
 #(set-global-staff-size 18)  % a little smaller, to keep the score on one page
 
@@ -21,7 +22,7 @@
 % four times
 spencer-tpt-one-A = {
   \repeat volta 3 { d''4 r4 ees''4 r4 | c''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
-  d''4 r4 ees''4 r4 | c''8 r8 r8 d''8 |
+  d''8 r8 r4 ees''2( | c''4) r8 d''8 |  % score 13-15: d4 r4 r2 | es1( | c2) r4 d4, the trombone's rhythm
 }
 
 spencer-tpt-one-B = {
@@ -93,9 +94,12 @@ spencer-tuba-B = {
   d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % 16 (score 96: c4 d8 c c4 d8 c, as A bar 4)
 }
 
+% cymbal A (A5 only; score): open hi-hat on beat 1 of each phrase, closed on
+% beat 4 of its third bar, then open on 1 and closed on 3 of its fourth bar
+% (bes = open, fis = closed)
 spencer-cym-A = {
-  \repeat volta 3 { R1 | r2 r4 cis4 | }
-  R1 | r2 |
+  \repeat volta 3 { bes8 r8 r4 r2 | r4 r8 fis8 bes8 r8 fis8 r8 | }
+  bes8 r8 r4 r2 | r4 r8 fis8 |
 }
 
 spencer-cym-B = {
@@ -150,7 +154,7 @@ spencer-kick-B = {
 #(define spencer-drum-map
    '(((2 . 0) . snare) ((1 . 0) . acousticsnare)
      ((3 . 0) . bassdrum) ((4 . 0) . highfloortom)
-     ((0 . 1/2) . crashcymbal) ((6 . -1/2) . openhihat)))
+     ((0 . 1/2) . crashcymbal) ((6 . -1/2) . openhihat) ((3 . 1/2) . closedhihat)))
 spencerDrums = #(define-music-function (m) (ly:music?)
   (music-map
     (lambda (x)
@@ -295,6 +299,8 @@ sectionWatermark = #(define-music-function (letter) (string?)
        \translate #'(-16 . -34)
        \with-color #(x11-color 'grey85)
        \fontsize #18 \bold #letter #})
+% Box and staff names share one vocabulary: snare (S.D.), trombone (Tbn),
+% winds (Ww), trumpet 1/2 (Tpt 1/2), tuba (Tba).
 % one row of the cue box: the pass number in a fixed-width column, then its
 % lines (close together); rows are set apart by \vspace
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
@@ -315,10 +321,10 @@ spencer-form-print-A = {
   \tweak outside-staff-priority ##f \tweak Y-offset #cueBoxY
   \textEndMark \markup \general-align #Y #CENTER \box \pad-markup #1.5 \small
     \override #'(baseline-skip . 2.3) \column {
-      \cueRow "1st" \column { "snares start" } \vspace #0.7
-      \cueRow "2nd" \column { "mids join" } \vspace #0.7
+      \cueRow "1st" \column { "snare starts" } \vspace #0.7
+      \cueRow "2nd" \column { "trombone joins" } \vspace #0.7
       \cueRow "3rd" \column { "winds join" } \vspace #0.7
-      \cueRow "4th" \column { "melody 2 joins" "snares drop out" } \vspace #0.7
+      \cueRow "4th" \column { "trumpet 2 joins" "snare drops out" } \vspace #0.7
       \cueRow "5th" \column { "all" } }
 }
 spencer-form-print-B = {

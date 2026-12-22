@@ -42,7 +42,7 @@ Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.
   - Bars keep their old numbers (1–4, 13–15) in the source, but no numbers are printed.
   - The winds' last 6/8 bar keeps only its first half, marked 3/8.
-- **Cue box:** 1st snares start; 2nd mids join; 3rd winds join; 4th melody 2 joins / snares drop out; 5th all.
+- **Cue box:** 1st snare starts; 2nd trombone joins; 3rd winds join; 4th trumpet 2 joins / snare drops out; 5th all. It uses the same words as the staff names: snare (S.D.), trombone (Tbn), winds (Ww), trumpet 1/2 (Tpt 1/2), tuba (Tba).
 - **Staves:**
   - Trumpet 1.
   - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). Phrase ends tie over.
@@ -62,11 +62,14 @@ Durations are written in Spencer's note values and doubled by `\cut`. The staves
 
 Import with File > Import > MIDI File. Each staff is a named track (Winds, Trumpet 2, Trumpet 1, Trombone, Tuba, Cymbal, Snare, Kick), and there's a tempo track. Logic shows 2/2 at 200 bpm per quarter note. Because of the cut-time doubling, that plays at Spencer's original speed.
 
+In A5 the cymbal plays open hi-hat on beat 1 of each phrase, closed on beat 4 of the phrase's third bar, then open on 1 and closed on 3 of its fourth bar. In A5's last three bars, trumpet 1 follows the trombone's rhythm: d4 r4 r2 | es1( | c2) r4 d4.
+
 The drums are General MIDI notes:
 - snare: E2 (acoustic snare D2)
 - kick: F2 (high floor tom G2)
 - crash: C♯3
 - open hi-hat: B♭2
+- closed hi-hat: F♯2
 
 There's no MusicXML export. LilyPond 2.24 can't write it, and a converter (music21 or python-ly) would be a new dependency.
 

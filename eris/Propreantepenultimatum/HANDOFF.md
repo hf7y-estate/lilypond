@@ -33,13 +33,16 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
 | B | 81–112 | Spencer's bars 9–24. Both trumpets on one staff; bar 84 is a half bar (1/2) |
 
-Printed layout:
-- **A1–A4** share their music, so page 1 prints them once, ending in a double bar. There's no repeat sign, because sections repeat as a rule. A cue box says who plays each time: 1st snare; 2nd trombone + snare; 3rd trombone + snare + winds; 4th trombone + winds + trumpet 2, snare tacet.
-- **Staves in A:** snare, trombone, then winds and trumpet 2 together on one staff. Winds have stems up. Trumpet 2 has stems down in 6/8: the winds' 2nd and 3rd notes of each group, with the rest beamed in (`r8[ d d]`). The trombone's bar lines don't reach down to the 6/8 staff.
-- **A5** is page 2.
-- **Each A** is 8 bars on two systems: bars 1–4 under a 3× repeat, then bars 13–16.
-- **Bar numbers** are set so that they match the unfolded score.
-- **Winds:** inside the repeat they show their three passes stacked as chords, to be unfolded in the parts.
+Printed layout (`spencerPrint`, 4 pages):
+- **A1–A5** share their music, so page 1 prints them once: 8 bars on two systems, bars 1–4 under a 3× repeat, then bars 13–16, then a double bar (sections repeat as a rule). The bar numbers match the unfolded score.
+- **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 2 (sn tacet); 5th tutti.
+- **Staves:**
+  - Drums, on one two-line staff: snare top line, bass drum bottom line, cymbal on a ledger line above.
+  - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
+  - Winds and trumpet 2 on one staff in 6/8. Winds are chords, stems up. Trumpet 2 has stems down: the winds' 2nd and 3rd notes of each group, with the rest beamed in. Phrase ends tie over every time.
+  - Trumpet 1, then tuba.
+- **Bar lines:** the half-way bar lines inside a 6/8 bar are cut at the trombone; the full 6/8 bar lines cross all staves.
+- **Countdown:** "(matum)" is on bar 1, and "pro – pre an te pen ul ti" on bars 15–16.
 
 The MIDI (`spencerScore`) plays every pass written out, with its own players. The printed page comes from `spencerPrint`.
 

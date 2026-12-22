@@ -16,12 +16,12 @@
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
 
-% trumpet 1 A (A5 only; score), with the bass drum: d8 d r4 r2 | d8 d r4 r4. d8 |
-% d4 r4 r4 \grace es8( d4) | d4 d8 d d4 d8 d8 |, four times
+% trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 d8 d d4 d8 d8 |,
+% four times
 spencer-tpt-one-A = {
   \repeat unfold 4 {
-    d''16 d'' r8 r4 d''16 d'' r8 r8. d''16 |
-    d''8 r8 r8 \grace ees''16( d''8) d''8 d''16 d'' d''8 d''16 d''16 |
+    d''4 r4 ees''4 r4 |
+    c''8 r8 r8 d''8 d''8 d''16 d'' d''8 d''16 d''16 |
   }
 }
 
@@ -44,13 +44,16 @@ spencer-tpt-one-B = {
   c''1 |  % 24
 }
 
-% trumpet 2 A (A4, A5), in 6/8 like the winds: the winds' lower line without
-% the first note of each group
-spencer-tpt-two-six = {
-  r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. |
-  r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. |
-  r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. |
-  r8[ f' g'] r[ g' bes'] | r8[ g' bes'16 b'] r4. |
+% trumpet 2 A: Spencer's line without the first note of each (score) bar
+spencer-tpt-two-A = {
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 1
+  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 2
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 3
+  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 4
+  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 5
+  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 6
+  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
+  r8. g'16 ~ g'8 bes'8 r2 |  % 8
 }
 
 spencer-tpt-two-B = {
@@ -257,11 +260,22 @@ spencer-winds-two-six = {
   d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
   d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. |
 }
+% A5: every phrase end ties over, like the last bar (c8 d es16 d~ d4.)
+spencer-winds-one-six-tied = {
+  r4. r4. | r4. r4. |
+  f'8[ f' f'] bes'[ a' bes'] | c''8[ bes' g'16 f'~] f'4. |
+  d''8[ d'' d''] es''[ d'' d''] | c''8[ d'' es''16 d''~] d''4. |
+  es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''~] f''4. |
+}
+spencer-winds-two-six-tied = {
+  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
+  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
+  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
+  d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. |
+}
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
 sixBars = { s1*32 \repeat unfold 24 { s1 \once \override Staff.BarLine.stencil = ##f
-                                       \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
-sixBarsLate = { s1*48 \repeat unfold 16 { s1 \once \override Staff.BarLine.stencil = ##f
                                        \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 tacetA = { R1*8 }
 % the tuba's grace notes on A5's downbeats: a grace skip in every staff, so the
@@ -287,12 +301,12 @@ spencerScore = <<
     % A3-A5: the winds, both lines on one staff, in 6/8
     \new Staff \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
       << \graceSync \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
-           \repeat unfold 3 { \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six }
+           \repeat unfold 2 { \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six }
+           \tptSix \partCombine \spencer-winds-one-six-tied \spencer-winds-two-six-tied
            \cut { \tacetA \tacetA } } >>
-    % trumpet 2 above trumpet 1: in 6/8 with the winds (A4, A5)
+    % trumpet 2 above trumpet 1, next to the winds
     \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      << \graceSync \sixBarsLate { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA }
-           \repeat unfold 2 { \tptSix \spencer-tpt-two-six } \cut \spencer-tpt-two-B } >>
+      << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A \spencer-tpt-two-B } } >>
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." } >>
     \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }

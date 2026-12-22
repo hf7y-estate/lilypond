@@ -16,15 +16,16 @@
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
 
+% trumpet 1 A (A5 only): the first note of each bar, the one trumpet 2 drops
 spencer-tpt-one-A = {
-  R1 |  % 1
-  R1 |  % 2
-  f'8. f'16 ~ f'8 f'8 bes'8. a'16 ~ a'8 bes'8 |  % 3
-  c''8. bes'16 ~ bes'8 g'16 f'16 r2 |  % 4
-  d''8. d''16 ~ d''8 d''8 ees''8. d''16 ~ d''8 d''8 |  % 5
-  c''8. d''16 ~ d''8 ees''16 d''16 r2 |  % 6
-  ees''8. d''16 ~ d''8 c''8 d''8. c''16 ~ c''8 bes'8 |  % 7
-  c''8. ees''16 ~ ees''8 e''8 f''2 |  % 8
+  d'8. r16 r4 ees'8. r16 r4 |  % 1
+  c'8. r16 r4 r2 |  % 2
+  d'8. r16 r4 ees'8. r16 r4 |  % 3
+  c'8. r16 r4 r2 |  % 4
+  d'8. r16 r4 ees'8. r16 r4 |  % 5
+  c'8. r16 r4 r2 |  % 6
+  d'8. r16 r4 ees'8. r16 r4 |  % 7
+  a'8. r16 r4 b'2 |  % 8
 }
 
 spencer-tpt-one-B = {
@@ -104,15 +105,13 @@ spencer-tbn-B = {
   g1 |  % 24
 }
 
+% tuba A (A5 only; score): \grace es8( d1) | \grace es8( d1) | des2 r4 c4 |
+% c4 c8 c c4 c8 c8 |, four times
 spencer-tuba-A = {
-  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 1
-  d,8 r8 r8 c,8 r2 |  % 2
-  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 3
-  d,8 r8 r8 ees,8 r2 |  % 4
-  d,16 d,16 r8 r4 d,16 d,16 r8 r8. d,16 |  % 5
-  d,8 r8 r8 c,8 r2 |  % 6
-  d,16 d,16 r8 r8. ees,16 ees,4 r8. e,16 |  % 7
-  e,4 r4 f,2 |  % 8
+  \repeat unfold 4 {
+    \grace ees,16( d,2) \grace ees,16( d,2) |
+    des,4 r8 c,8 c,8 c,16 c, c,8 c,16 c,16 |
+  }
 }
 
 spencer-tuba-B = {
@@ -194,15 +193,16 @@ spencer-snare-B = {
   r4 e,4 r4 e,8 e,8 |  % 24
 }
 
+% kick A (A5 only): every fourth score bar takes the tuba's 4 8 8 4 8 8
 spencer-kick-A = {
   f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 1
-  f,8. f,16 r8 f,16 f,16 r2 |  % 2
+  f,8. f,16 r8 f,16 f,16 f,8 f,16 f, f,8 f,16 f,16 |  % 2
   f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 3
-  f,8. f,16 r8 f,16 f,16 r2 |  % 4
+  f,8. f,16 r8 f,16 f,16 f,8 f,16 f, f,8 f,16 f,16 |  % 4
   f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 5
-  f,8. f,16 r8 f,16 f,16 r2 |  % 6
+  f,8. f,16 r8 f,16 f,16 f,8 f,16 f, f,8 f,16 f,16 |  % 6
   f,16 f,16 r8 r8. f,16 f,4 r8. f,16 |  % 7
-  f,8. f,16 r8 f,8 f,4 r4 |  % 8
+  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 8
 }
 
 spencer-kick-B = {
@@ -268,6 +268,9 @@ tptSix = #(define-music-function (m) (ly:music?)
 sixBars = { s1*32 \repeat unfold 24 { s1 \once \override Staff.BarLine.stencil = ##f
                                        \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 tacetA = { R1*8 }
+% the tuba's grace notes on A5's downbeats: a grace skip in every staff, so the
+% bar line comes before the grace
+graceSync = { s1*64 \repeat unfold 4 { \grace s8 s1 \grace s8 s1 s1*2 } }
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
   \skip 1*7 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16 -- matum4
@@ -279,7 +282,7 @@ spencer-form = {
   \mark \markup \box \pad-markup #0.3 \bold "A2" \repeat unfold 4 { s1*4 \break }
   \mark \markup \box \pad-markup #0.3 \bold "A3" \repeat unfold 4 { s1*4 \break }
   \mark \markup \box \pad-markup #0.3 \bold "A4" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A5" \repeat unfold 4 { s1*4 \break }
+  \grace s8 \mark \markup \box \pad-markup #0.3 \bold "A5" s1*4 \break \repeat unfold 3 { \grace s8 s1*4 \break }
   \mark \markup \box \pad-markup #0.3 \bold "B" \repeat unfold 7 { s1*4 \break } s1*4
 }
 
@@ -287,26 +290,26 @@ spencerScore = <<
   \new StaffGroup <<
     % A3-A5: the winds, both lines on one staff, in 6/8
     \new Staff \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
-      << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
+      << \graceSync \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
            \repeat unfold 3 { \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six }
            \cut { \tacetA \tacetA } } >>
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
-      { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." }
+      << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." } >>
     \new Staff \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A \spencer-tpt-two-B } }
+      << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A \spencer-tpt-two-B } } >>
     \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
-      { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-B } }
+      << \graceSync { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-B } } >>
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
-      { \clef bass \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tuba-A \spencer-tuba-B } }
+      << \graceSync { \clef bass \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tuba-A \spencer-tuba-B } } >>
   >>
   \new StaffGroup <<
     \new DrumStaff \with { instrumentName = "Cymbal" shortInstrumentName = "Cym" }
-      { \cut \spencerDrums { \tacetA \tacetA \tacetA \tacetA \spencer-cym-A \spencer-cym-B } }
+      << \graceSync { \cut \spencerDrums { \tacetA \tacetA \tacetA \tacetA \spencer-cym-A \spencer-cym-B } } >>
     \new DrumStaff \with { instrumentName = "Snare" shortInstrumentName = "S.D." }
-      << \spencer-form \cut \spencerDrums { \spencer-snare-A \spencer-snare-A \spencer-snare-A \tacetA \spencer-snare-A \spencer-snare-B } >>
+      << \graceSync \spencer-form \cut \spencerDrums { \spencer-snare-A \spencer-snare-A \spencer-snare-A \tacetA \spencer-snare-A \spencer-snare-B } >>
     \new Lyrics { \shiftDurations #-1 #0 \spencer-words }
     \new DrumStaff \with { instrumentName = "Kick / Tom" shortInstrumentName = "B.D." }
-      { \cut \spencerDrums { \tacetA \tacetA \tacetA \tacetA \spencer-kick-A \spencer-kick-B } }
+      << \graceSync { \cut \spencerDrums { \tacetA \tacetA \tacetA \tacetA \spencer-kick-A \spencer-kick-B } } >>
   >>
 >>
 

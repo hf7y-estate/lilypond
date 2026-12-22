@@ -16,16 +16,13 @@
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
 
-% trumpet 1 A (A5 only): the first note of each bar, the one trumpet 2 drops
+% trumpet 1 A (A5 only; score), with the bass drum: d8 d r4 r2 | d8 d r4 r4. d8 |
+% d4 r4 r4 \grace es8( d4) | d4 d8 d d4 d8 d8 |, four times
 spencer-tpt-one-A = {
-  d'8. r16 r4 ees'8. r16 r4 |  % 1
-  c'8. r16 r4 r2 |  % 2
-  d'8. r16 r4 ees'8. r16 r4 |  % 3
-  c'8. r16 r4 r2 |  % 4
-  d'8. r16 r4 ees'8. r16 r4 |  % 5
-  c'8. r16 r4 r2 |  % 6
-  d'8. r16 r4 ees'8. r16 r4 |  % 7
-  a'8. r16 r4 b'2 |  % 8
+  \repeat unfold 4 {
+    d''16 d'' r8 r4 d''16 d'' r8 r8. d''16 |
+    d''8 r8 r8 \grace ees''16( d''8) d''8 d''16 d'' d''8 d''16 d''16 |
+  }
 }
 
 spencer-tpt-one-B = {

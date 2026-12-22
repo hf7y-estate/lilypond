@@ -37,17 +37,17 @@ Printed layout (`spencerPrint`, 2 pages: A on page 1, B on four systems on page 
 - **A1–A5** share their music, so page 1 prints them once, as 7 bars on one line:
   - bars 1–4 under a 3× repeat, then bars 13–15, then a double bar. Sections repeat as a rule, so there's no repeat sign at the end.
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.
-  - Bars keep their old numbers (1–4, 13–15), and every bar is numbered.
+  - Bars keep their old numbers (1–4, 13–15) in the source, but no numbers are printed.
   - The winds' last 6/8 bar keeps only its first half, marked 3/8.
-- **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 1 (sn tacet); 5th tutti.
-- **Staves**, in orchestral order:
-  - Winds and trumpet 1 on one staff in 6/8. Winds are chords, stems up. Trumpet 1 has stems down: the winds' 2nd and 3rd notes of each group, with the rest beamed in. Phrase ends tie over every time.
-  - Trumpet 2.
+- **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 2 (sn tacet); 5th tutti.
+- **Staves:**
+  - Trumpet 1.
+  - Winds and trumpet 2 on one staff in 6/8. Both drop the first note of each group, so they rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`) and printed once. Winds are chords, stems up; trumpet 2 has stems down. Phrase ends tie over.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
   - Tuba.
   - No drum staff: the cue box names the drums, and the MIDI plays them.
-  - In the .ly, trumpet 1 is `spencer-tpt-two-*` and trumpet 2 is `spencer-tpt-one-*`.
-- **Bar lines:** the half-way bar lines inside a 6/8 bar are hidden on the winds staff.
+  - In the .ly, trumpet 1 is `spencer-tpt-one-*` and trumpet 2 is `spencer-tpt-two-*`.
+- **Bar lines:** inside a 6/8 bar the half-way bar line is hidden on the winds staff and stops at trumpet 1; the full 6/8 bar lines cross. No bar numbers are printed.
 - **Countdown:** not printed in the score, since it went with the drum staff. The words are still in `spencer-words`.
 
 The MIDI (`spencerScore`) plays every pass written out, with its own players. The printed page comes from `spencerPrint`.

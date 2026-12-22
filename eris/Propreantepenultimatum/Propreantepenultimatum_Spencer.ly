@@ -181,13 +181,13 @@ spencer-tpt-two-six-A-five = {
 % as chords, bars 13-16 as chords too, without the lower octave's d, es, c
 % (trumpet 2 has the lower line's 2nd and 3rd notes)
 spencer-winds-tail-chords = {
-  es''8[ <f' d''> <g' c''>] d''[ <g' c''> bes'] |
-  \set Staff.timeSignatureFraction = 3/8 <a' c''>8[ <g' es''> <bes' e''>] |
+  r8[ <f' d''> <g' c''>] r[ <g' c''> bes'] |
+  \set Staff.timeSignatureFraction = 3/8 r8[ <g' es''> <bes' e''>] |
 }
 spencer-winds-A-tied-print = {
   \repeat volta 3 {
-    <f' d''>8[ q q] <bes' es''>[ <a' d''> <bes' d''>] |
-    c''8[ <bes' d''> <g' es''>16 <f' d''>~] q4. |
+    r8[ <f' d''> q] r[ <a' d''> <bes' d''>] |
+    r8[ <bes' d''> <g' es''>16 <f' d''>~] q4. |
   }
   \spencer-winds-tail-chords
 }
@@ -228,11 +228,11 @@ spencerScore = <<
       << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
            \repeat unfold 3 { \tptSix \spencer-winds-A-tied-print }
            \cut \tacetB } >>
-    % trumpet 2 above trumpet 1, next to the winds
-    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
+    % trumpet 2 (the 6/8 line, with the winds) and trumpet 1
+    \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
       << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA }
            \repeat unfold 2 { \tptSix \spencer-tpt-two-six-A-five } \cut \tacetB } >>
-    \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
+    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A }
            % B: both trumpets on this staff
            \set Staff.shortInstrumentName = "Tpt 1, 2"
@@ -271,9 +271,6 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 spencer-form-print = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff \tempo 2 = 100
-  % every bar numbered in A (one line), so 13-15 read as such
-  \set Score.barNumberVisibility = #all-bar-numbers-visible
-  \override Score.BarNumber.break-visibility = ##(#t #t #t)
   \mark \markup \box \pad-markup #0.3 \bold "A1–A5"
   s1*4 \numRepeats "3×" \set Score.currentBarNumber = #13
   s1*3 \bar "||"  % sections repeat as a rule: the cue box gives the passes
@@ -281,11 +278,9 @@ spencer-form-print = {
     \line { \bold "1st" "time: snare" }
     \line { \bold "2nd" "time: tbn + sn" }
     \line { \bold "3rd" "time: tbn + sn + winds" }
-    \line { \bold "4th" "time: tbn + winds + tpt 1 (sn tacet)" }
-    \line { \bold "5th" "time: tutti (+ tpt 2, tba, bd, cym)" } }
+    \line { \bold "4th" "time: tbn + winds + tpt 2 (sn tacet)" }
+    \line { \bold "5th" "time: tutti (+ tpt 1, tba, bd, cym)" } }
   \set Score.currentBarNumber = #81 \pageBreak
-  \set Score.barNumberVisibility = #first-bar-number-invisible-and-no-parenthesized-bar-numbers
-  \override Score.BarNumber.break-visibility = ##(#f #f #t)
   % B: high and low trade 4-bar blocks, one system each (bars 84 and 88 are half bars)
   \mark \markup \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*4 \break s1*4
 }
@@ -302,21 +297,26 @@ spencer-form-print = {
          (make-music 'SkipEvent 'duration (ly:music-property x 'duration))
          x)) m))
 restsToSkips = #(define-music-function (m) (ly:music?) (rests-to-skips m))
-% Orchestral order: winds, trumpets, trombone, tuba. The trumpet on the winds
-% staff is trumpet 1 (variables spencer-tpt-two-*), the other trumpet 2
-% (variables spencer-tpt-one-*).
+% Printed order: trumpet 1, winds + trumpet 2, trombone, tuba. Trumpet 1 is
+% spencer-tpt-one-*, trumpet 2 (on the winds staff) spencer-tpt-two-*.
+% In A, trumpet 1's half-way bar lines stop at its staff: they would cross
+% the 6/8 staff below; the full 6/8 bar lines cross.
+midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 spencerPrint = \new StaffGroup <<
   % drums are not printed (the cue box names them; the MIDI plays them)
-  % winds (stems up) and trumpet 1 (stems down) on one staff
-  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Tpt 1" }
-                                shortInstrumentName = \markup \center-column { "Winds" "Tpt 1" } }
-    << \spencer-form-print \sixBarsPrint { \clef treble \key d \minor s1*7 }
+  \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" }
+    << \spencer-form-print \midBarsTop
+       { \clef treble \key d \minor \cut \spencer-tpt-one-A
+         \set Staff.shortInstrumentName = "Tpt 1, 2"
+         \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
+  % winds (stems up) and trumpet 2 (stems down) on one staff
+  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Tpt 2" }
+                                shortInstrumentName = \markup \center-column { "Winds" "Tpt 2" }
+                                % the two voices' matching rests print once
+                                \consists Merge_rests_engraver }
+    << \sixBarsPrint { \clef treble \key d \minor s1*7 }
        \new Voice { \voiceOne \tptSix \spencer-winds-A-tied-print \cut \tacetB }
        \new Voice { \voiceTwo \tptSix \spencer-tpt-two-six-A-five \cut \tacetB } >>
-  \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" }
-    { \clef treble \key d \minor \cut \spencer-tpt-one-A
-      \set Staff.shortInstrumentName = "Tpt 1, 2"
-      \cut \partCombine \spencer-tpt-two-B \spencer-tpt-one-B \bar "|." }
   \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
     { \clef bass \key d \minor \cut { \spencer-tbn-A \spencer-tbn-B } }
   \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
@@ -326,7 +326,6 @@ spencerPrint = \new StaffGroup <<
 \score {
   \spencerPrint
   \layout { indent = 22\mm short-indent = 10\mm
-    \context { \Score \undo \omit BarNumber }
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
       \remove Rest_engraver \consists Completion_rest_engraver }

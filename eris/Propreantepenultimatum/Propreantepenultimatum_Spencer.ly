@@ -295,6 +295,11 @@ sectionWatermark = #(define-music-function (letter) (string?)
        \translate #'(-16 . -34)
        \with-color #(x11-color 'grey85)
        \fontsize #18 \bold #letter #})
+% one row of the cue box: the pass number in a fixed-width column, then its
+% lines (close together); rows are set apart by \vspace
+#(define-markup-command (cueRow layout props num desc) (markup? markup?)
+  (interpret-markup layout props
+    #{ \markup \line { \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num #desc } #}))
 spacingSecondLine = #1.9  % tuned by eye against the first line
 cueBoxY = #-18.5  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
@@ -308,10 +313,13 @@ spencer-form-print-A = {
   % vertically; pass numbers and descriptions in two columns
   \tweak self-alignment-X #LEFT \tweak X-offset #3
   \tweak outside-staff-priority ##f \tweak Y-offset #cueBoxY
-  \textEndMark \markup \general-align #Y #CENTER \box \pad-markup #1.5 \small \override #'(baseline-skip . 3.6) \line {
-    \bold \column { "1st" "2nd" "3rd" "4th" "5th" }
-    \hspace #2
-    \column { "snares start" "mids join" "winds join" "melody 2 joins, no snare" "all" } }
+  \textEndMark \markup \general-align #Y #CENTER \box \pad-markup #1.5 \small
+    \override #'(baseline-skip . 2.3) \column {
+      \cueRow "1st" \column { "snares start" } \vspace #0.7
+      \cueRow "2nd" \column { "mids join" } \vspace #0.7
+      \cueRow "3rd" \column { "winds join" } \vspace #0.7
+      \cueRow "4th" \column { "melody 2 joins" "snares drop out" } \vspace #0.7
+      \cueRow "5th" \column { "all" } }
 }
 spencer-form-print-B = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters

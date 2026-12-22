@@ -319,13 +319,17 @@ propre-marks = {
   \grace s16 \mark #2 s1 s2. s1 s2. s1 s2. s1*2
 }
 % FORM: A1 A2 A3 A4 A5 B.  (propre-*-C is not in the form.)
-%   A1  snare and bass drum alone (the bass drum carries the tuba's rhythm)
+%   A1  snare and bass drum (the bass drum carries the tuba's rhythm); trombone 2
+%       and tuba enter for the last two bars (score 13-16)
 %   A2  tuba and trombone 2 join, the "pre-" pass: whole notes, accented hit on 1
 %   A3  trumpet 2 + trombone 1 in triplets, first note dropped; trumpet 1 hits;
 %       trombone 2 with the tuba
 %   A4  as A3, trumpet 1 plays the dropped notes, straight
 %   A5  all: trumpets split the triplet chords, trombones in unison
 propre-tacet-A = { R1*8 }
+% A1 bars 7-8 (score 13-16): trombone 2 and tuba bring in the end of the figure.
+propre-mid-A-first = { R1*6 d2 g2 | bf1 | }
+propre-bass-A-first = { R1*6 \propre-bass-A-tail }
 propre-high-one = { \clef treble \propre-start
   \propre-tacet-A \propre-tacet-A \propre-high-A-one-hits \propre-high-A-one-fill \propre-high-A-one
   \propre-high-B \bar "|." }
@@ -336,10 +340,10 @@ propre-mid-one = { \clef bass \propre-start
   \propre-tacet-A \propre-tacet-A \propre-mid-A-trip \propre-mid-A-trip \propre-mid-A-ulti
   \propre-mid-B \bar "|." }
 propre-mid-two = { \clef bass \propre-start
-  \propre-tacet-A \propre-mid-A-four \propre-mid-A-ante \propre-mid-A-pen \propre-mid-A-ulti
+  \propre-mid-A-first \propre-mid-A-four \propre-mid-A-ante \propre-mid-A-pen \propre-mid-A-ulti
   \propre-mid-B \bar "|." }
 propre-bass = { \clef bass \propre-start
-  \propre-tacet-A
+  \propre-bass-A-first
   \propreBassA \endFour \endFour
   \propreBassA \endThree \endThree
   \propreBassA \endTwo \endTwo

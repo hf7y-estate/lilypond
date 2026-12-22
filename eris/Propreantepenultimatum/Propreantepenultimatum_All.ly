@@ -40,12 +40,12 @@ form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
   \tempo 2 = 100
-  % A1: shorter lines, room for the countdown words in bars 3-5 and 8
-  \propre-markA "A1" s1*4 \break s1*4 \break s1*8 \break
-  \propre-markA "A2" s1*8 \break s1*8 \break
-  \propre-markA "A3" s1*8 \break s1*8 \break
-  \propre-markA "A4" s1*8 \break s1*8 \break
-  \propre-markA "A5" s1*8 \break s1*8 \break
+  % A: a system every 4 bars, one per phrase (the fourth is the tail)
+  \propre-markA "A1" \repeat unfold 4 { s1*4 \break }
+  \propre-markA "A2" \repeat unfold 4 { s1*4 \break }
+  \propre-markA "A3" \repeat unfold 4 { s1*4 \break }
+  \propre-markA "A4" \repeat unfold 4 { s1*4 \break }
+  \propre-markA "A5" \repeat unfold 4 { s1*4 \break }
   \grace s8 \mark #2 s1*2 s2.*2 s1*2 s2.*2 \break s1*2 s2.*2 s1*4
 }
 

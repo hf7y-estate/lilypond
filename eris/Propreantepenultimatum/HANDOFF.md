@@ -34,7 +34,11 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | B | 81–112 | Spencer's bars 9–24. Both trumpets on one staff; bar 84 is a half bar (1/2) |
 
 Printed layout (`spencerPrint`, 3 pages):
-- **A1–A5** share their music, so page 1 prints them once: 8 bars on two systems, bars 1–4 under a 3× repeat, then bars 13–16, then a double bar (sections repeat as a rule). The bar numbers match the unfolded score.
+- **A1–A5** share their music, so page 1 prints them once, as 7 bars on one line:
+  - bars 1–4 under a 3× repeat, then bars 13–15, then a double bar. Sections repeat as a rule, so there's no repeat sign at the end.
+  - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.
+  - Bars keep their old numbers (1–4, 13–15), and every bar is numbered.
+  - The winds' last 6/8 bar keeps only its first half, marked 3/8.
 - **Cue box:** 1st snare; 2nd tbn + sn; 3rd tbn + sn + winds; 4th tbn + winds + tpt 1 (sn tacet); 5th tutti.
 - **Staves**, in orchestral order:
   - Winds and trumpet 1 on one staff in 6/8. Winds are chords, stems up. Trumpet 1 has stems down: the winds' 2nd and 3rd notes of each group, with the rest beamed in. Phrase ends tie over every time.

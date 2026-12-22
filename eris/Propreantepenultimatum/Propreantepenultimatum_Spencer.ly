@@ -75,16 +75,11 @@ spencer-tpt-two-B = {
   ees'1 |  % 24
 }
 
-% trombone A (score): d1( | e2) r2 | f2.( fis4) | R1 | twice, then d1( | e2) r2 |
-% f1( | fis1 | g4) r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
+% trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
+% g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
 spencer-tbn-A = {
-  d2( e4) r4 |  % 1
-  f4.( fis8) r2 |  % 2
-  d2( e4) r4 |  % 3
-  f4.( fis8) r2 |  % 4
-  d2( e4) r4 |  % 5
-  f2( fis2 |  % 6
-  g8) r8 r4 a2( |  % 7
+  \repeat unfold 3 { d4 r4 e4 r4 | f4.( fis8) r2 | }  % 1-6
+  g8 r8 r4 a2( |  % 7
   b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
 }
 

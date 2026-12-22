@@ -31,7 +31,7 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | A3 | 33–48 | + winds: Spencer's trumpet melody in 6/8, on one staff, with the half-way bar lines hidden |
 | A4 | 49–64 | Trombone, winds, trumpet 2 (the snare drops out) |
 | A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
-| B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout but is printed once (85–88, marked "sim."). Bars 84 and 88 are half bars (1/2). Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
+| B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout but is printed once (85–88), with "Tba sim." under system 3. Bars 84, 88, 92 and 96 are half bars (1/2): each B system ends on one. Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
 
 Printed layout (`spencerPrint`, 2 pages: A on page 1, B on four systems on page 2):
 - **A1–A5** share their music, so page 1 prints them once, as 7 bars on one line:

@@ -29,10 +29,10 @@ spencer-tpt-one-B = {
   b'8 r8 a'8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
   R1 |  % 11 (low block)
   r2 \time 1/2 r4 \time 2/2 |  % 12 (low block) (score 88: a half bar)
-  d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8 r8 d''8 ees''8 f''8 f''8 f''8 f''8 |  % 14
+  d'16-\tweak whiteout #1 -\tweak whiteout-style #'outline -\tweak layer #2 _\markup \italic "Tba sim." ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
+  c''8 r8 d''8 ees''8 \time 1/2 f''8 f''8 \time 2/2 |  % 14 (score 92: a half bar)
   R1 |  % 15 (low block)
-  R1 |  % 16 (low block)
+  r2 \time 1/2 r4 |  % 16 (low block; score 96: a half bar)
 }
 
 
@@ -43,9 +43,9 @@ spencer-tpt-two-B = {
   R1 |  % 11 (low block)
   r2 \time 1/2 r4 \time 2/2 |  % 12 (low block) (score 88: a half bar)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8 r8 d''8 ees''8 d''8 d''8 d''8 d''8 |  % 14
+  c''8 r8 d''8 ees''8 \time 1/2 d''8 d''8 \time 2/2 |  % 14 (score 92: a half bar)
   R1 |  % 15 (low block)
-  R1 |  % 16 (low block)
+  r2 \time 1/2 r4 |  % 16 (low block; score 96: a half bar)
 }
 
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
@@ -67,9 +67,9 @@ spencer-tbn-B = {
   d8. d16 r8 d8 ees4 ees8 ees8 |  % 11
   f8. g16 r8 gis8 \time 1/2 b4 \time 2/2 |  % 12 (score 87: f4. g8 r4 gis4; 88: a half bar)
   R1 |  % 13 (high block)
-  R1 |  % 14 (high block)
+  r2 \time 1/2 r4 \time 2/2 |  % 14 (high block; score 92: a half bar)
   c'8. c'16 r8 c'8 bes4 a8 g8 |  % 15 (93-95 in the rhythm of 85-87)
-  f8. ees16 r8 f8 d2 |  % 16
+  f8. ees16 r8 f8 \time 1/2 d4 |  % 16 (score 96: a half bar)
 }
 
 % tuba A (A5 only; score): es8( d4.) r2 | es8( d4.) r4. d8~ | d2 r4 c4 |
@@ -85,9 +85,9 @@ spencer-tuba-B = {
   d,4 r8 ees,8 d,4 cis,4 |  % 11
   d,8. ees,16 r8 g,8 \time 1/2 ees,4 \time 2/2 |  % 12 (score 88: a half bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 13
-  d,8. ees,16 r8 f,8 ees,4 d,4 |  % 14
+  d,8. ees,16 r8 f,8 \time 1/2 ees,4 \time 2/2 |  % 14 (score 92: a half bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 15
-  d,8. ees,16 r8 f,8 r16 g,16 r8 a,4 |  % 16
+  d,8. ees,16 r8 f,8 \time 1/2 r16 g,16 r8 |  % 16 (score 96: a half bar)
 }
 
 spencer-cym-A = {
@@ -101,9 +101,9 @@ spencer-cym-B = {
   R1 |  % 11
   r2 \time 1/2 r4 \time 2/2 |  % 12 (score 88: a half bar)
   R1 |  % 13
-  R1 |  % 14
+  r2 \time 1/2 r4 \time 2/2 |  % 14 (score 92: a half bar)
   R1 |  % 15
-  R1 |  % 16
+  r2 \time 1/2 r4 |  % 16 (score 96: a half bar)
 }
 
 % snare A (score): sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | r4 \tuplet 3/2 { sn8 sn sn } r2 |
@@ -119,9 +119,9 @@ spencer-snare-B = {
   r4 e,4 r4 e,8 e,8 |  % 11
   r8. e,16 r8 e,8 \time 1/2 r8 e,16 d,16 \time 2/2 |  % 12 (score 88: a half bar)
   r4 e,4 r4 e,8 e,8 |  % 13
-  r8. e,16 r8 e,8 r8 e,16 d,16 e,8 e,8 |  % 14
+  r8. e,16 r8 e,8 \time 1/2 r8 e,16 d,16 \time 2/2 |  % 14 (score 92: a half bar)
   r4 e,4 r4 e,8 e,8 |  % 15
-  r8. e,16 r8 e,8 r8 e,16 d,16 e,4 |  % 16
+  r8. e,16 r8 e,8 \time 1/2 r8 e,16 d,16 |  % 16 (score 96: a half bar)
 }
 
 % kick A (A5 only): every third score bar bd4. bd8 r4 bd4, every fourth
@@ -138,10 +138,10 @@ spencer-kick-B = {
   f,8. f,16 r8 f,8 \time 1/2 f,4 \time 2/2 |  % score 84: a half bar
   f,8 f, f, f, f,4 f,4 |
   f,8. f,16 r8 f,8 \time 1/2 f,4 \time 2/2 |  % score 88: a half bar
-  \repeat unfold 2 {
-    f,8 f, f, f, f,4 f,4 |
-    f,8. f,16 r8 f,8 f,4 f,4 |
-  }
+  f,8 f, f, f, f,4 f,4 |
+  f,8. f,16 r8 f,8 \time 1/2 f,4 \time 2/2 |  % score 92: a half bar
+  f,8 f, f, f, f,4 f,4 |
+  f,8. f,16 r8 f,8 \time 1/2 f,4 |  % score 96: a half bar
 }
 
 #(define spencer-drum-map
@@ -191,12 +191,12 @@ spencer-winds-A-tied-print = {
   }
   \spencer-winds-tail-chords
 }
-% tuba B on the page: written once (85-88), marked "sim."; it plays throughout
+% tuba B on the page: written once (85-88); "Tba sim." under system 3; it plays throughout
 spencer-tuba-B-print = {
   R1 | r2 \time 1/2 r4 \time 2/2 |
-  d,4-\tweak whiteout #1 -\tweak whiteout-style #'outline -\tweak layer #2 _\markup \italic "sim." r8 ees,8 d,4 cis,4 |
+  d,4 r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 g,8 \time 1/2 ees,4 \time 2/2 |  % score 88: a half bar
-  R1*4 |
+  R1 | r2 \time 1/2 r4 \time 2/2 | R1 | r2 \time 1/2 r4 |
 }
 % winds and trumpet 2 written as one voice (printed score): trumpet 2's notes
 % join the winds' chords; in bars 13-15 they double winds notes already there
@@ -212,7 +212,7 @@ tptSix = #(define-music-function (m) (ly:music?)
 sixBars = { s1*16 \repeat unfold 12 { s1 \once \override Staff.BarLine.stencil = ##f
                                        \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 tacetA = { \repeat volta 3 { R1*2 } R1 R2 }  % an A, folded: 3x bars 1-4, then 13-15
-tacetB = { \repeat unfold 2 { R1 R2 \time 1/2 R4 \time 2/2 } R1*4 }  % B (81-96), with its half bars 84 and 88
+tacetB = { \repeat unfold 3 { R1 R2 \time 1/2 R4 \time 2/2 } R1 R2 \time 1/2 R4 }  % B (81-96), with its half bars 84, 88, 92, 96
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
   "(matum)"1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
@@ -226,9 +226,9 @@ spencer-form = {
   \mark \markup \box \pad-markup #0.3 \bold "A3" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #45 s1*4 \break
   \mark \markup \box \pad-markup #0.3 \bold "A4" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #61 s1*4 \break
   \mark \markup \box \pad-markup #0.3 \bold "A5" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #77 s1*4 \break
-  % B: high and low trade 4-bar blocks, one system each (bars 84 and 88 are half bars)
+  % B: high and low trade 4-bar blocks, one system each, each ending in a half bar (84, 88, 92, 96)
   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
-  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*4 \break s1*4
+  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*3 s2
 }
 
 spencerScore = <<
@@ -292,9 +292,9 @@ spencer-form-print = {
     \line { \bold "4th" "time: tbn + winds + tpt 2 (sn tacet)" }
     \line { \bold "5th" "time: tutti (+ tpt 1, tba, bd, cym)" } }
   \set Score.currentBarNumber = #81 \pageBreak
-  % B: high and low trade 4-bar blocks, one system each (bars 84 and 88 are half bars)
+  % B: high and low trade 4-bar blocks, one system each, each ending in a half bar (84, 88, 92, 96)
   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
-  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*4 \break s1*4
+  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*3 s2
 }
 % drums on one staff: snare on the top line, bass drum on the bottom line,
 % cymbal on a ledger line above

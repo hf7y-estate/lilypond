@@ -13,214 +13,125 @@
 % them: snare E -> snare, D -> acoustic snare; kick/tom F -> bass drum,
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat.
 \include "../Global.ly"
+#(set-global-staff-size 18)  % a little smaller, to keep the score on one page
 
-\header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "Spencer's version, in cut time" composer = "Spencer Hitchcock" }
+\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "raw potato" }
 
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % four times
 spencer-tpt-one-A = {
-  \repeat unfold 4 {
-    d''4 r4 ees''4 r4 |
-    c''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 |
-  }
+  \repeat volta 3 { d''4 r4 ees''4 r4 | c''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
+  d''4 r4 ees''4 r4 | c''8 r8 r8 d''8 |
 }
 
 spencer-tpt-one-B = {
-  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4 r4 a4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  % (bars 83 and 91 in the trombone's bar-87 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
-  b'8 r8 a'8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
-  d'1 ~ |  % 11
-  d'2. fis'4 |  % 12
-  d'16 ees'16 ~ ees'8 f'16 fis'16 ~ fis'8 g'8 gis'8 a'8 bes'8 |  % 13
-  c''8 cis''8 d''8 ees''8 f''8 f''8 f''8 f''8 |  % 14
-  ees''1 ~ |  % 15
-  ees''2 d''2 |  % 16
-  ees''1 ~ |  % 17
-  ees''1 |  % 18
-  d''1 ~ |  % 19
-  d''1 |  % 20
-  ees''1 ~ |  % 21
-  ees''1 |  % 22
-  c''1 ~ |  % 23
-  c''1 |  % 24
+  b'8. a'16 r8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
+  R1 |  % 11 (low block)
+  r2 \time 1/2 r4 \time 2/2 |  % 12 (low block) (score 88: a half bar)
+  d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
+  c''8. d''16 r8 ees''8 \time 1/2 f''8 f''8 \time 2/2 |  % 14 (score 92: a half bar)
+  R1 |  % 15 (low block)
+  R1 |  % 16 (low block)
 }
 
-% trumpet 2 A: Spencer's line without the first note of each (score) bar
-spencer-tpt-two-A = {
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 1
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 2
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 3
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 4
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 5
-  r8. d'16 ~ d'8 ees'16 d'16 r2 |  % 6
-  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
-  r8. g'16 ~ g'8 bes'8 r2 |  % 8
-}
-% trumpet 2 A5: the phrase ends tie over into a whole note, like the winds
-spencer-tpt-two-A-five = {
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 1
-  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 2
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 3
-  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 4
-  r8. d'16 ~ d'8 d'8 r8. d'16 ~ d'8 d'8 |  % 5
-  r8. d'16 ~ d'8 ees'16 d'16 ~ d'2 |  % 6
-  r8. f'16 ~ f'8 g'8 r8. g'16 ~ g'8 bes'8 |  % 7
-  r8. g'16 ~ g'8 bes'8 r2 |  % 8
-}
 
 spencer-tpt-two-B = {
-  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4 r4 a4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
+  % (bars 83 and 91 in the trombone's bar-87 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
-  b'8 r8 a'8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
-  d'1 ~ |  % 11
-  d'2. fis'4 |  % 12
-  d'16 ees'16 ~ ees'8 f'16 fis'16 ~ fis'8 g'8 gis'8 a'8 bes'8 |  % 13
-  c''8 cis''8 d''8 ees''8 d''8 d''8 d''8 d''8 |  % 14
-  fis'1 ~ |  % 15
-  fis'2 g'2 |  % 16
-  cis'1 ~ |  % 17
-  cis'1 |  % 18
-  d'1 ~ |  % 19
-  d'1 |  % 20
-  cis'1 ~ |  % 21
-  cis'1 |  % 22
-  ees'1 ~ |  % 23
-  ees'1 |  % 24
+  b'8. a'16 r8 aes'8 \time 1/2 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 84: a half bar)
+  R1 |  % 11 (low block)
+  r2 \time 1/2 r4 \time 2/2 |  % 12 (low block) (score 88: a half bar)
+  d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
+  c''8. d''16 r8 ees''8 \time 1/2 d''8 d''8 \time 2/2 |  % 14 (score 92: a half bar)
+  R1 |  % 15 (low block)
+  R1 |  % 16 (low block)
 }
 
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
 % g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
 spencer-tbn-A = {
-  \repeat unfold 3 { d4 r4 e4 r4 | f4.( fis8) r2 | }  % 1-6
-  g8 r8 r4 a2( |  % 7
-  b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
+  \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r2 | }
+  g8 r8 r4 a2( | b4) r8 cis'8 |
 }
 % trombone A5 (score): d'8 d' r4 d2 | r2 es2 | r4. f8 r4 fis4 | R1 |, three times,
 % then the A tail
 spencer-tbn-A-five = {
-  \repeat unfold 3 { d'16 d' r8 d4 r4 ees4 | r8. f16 r8 fis8 r2 | }  % 1-6
-  g8 r8 r4 a2( |  % 7
-  b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
+  \repeat volta 3 { d'16 d' r8 d4 r4 ees4 | r8. f16 r8 fis8 r2 | }
+  g8 r8 r4 a2( | b4) r8 cis'8 |
 }
 
 spencer-tbn-B = {
-  a2 gis2 |  % 9
-  g2 \time 1/2 f4 \time 2/2 |  % 10 (score 84: a half bar)
+  R1 |  % 9 (high block)
+  r2 \time 1/2 r4 \time 2/2 |  % 10 (high block; score 84: a half bar)
   d8. d16 r8 d8 ees4 ees8 ees8 |  % 11
-  f8. g16 ~ g8 gis8 b4 c'4 |  % 12
-  d2 f2 |  % 13
-  g2 gis4 a4 |  % 14
-  \tuplet 3/2 { c'4 c'4 c'4 } \tuplet 3/2 { bes4 a4 g4 } |  % 15
-  f8. ees16 ~ ees8 f8 d2 |  % 16
-  bes1 ~ |  % 17
-  bes1 |  % 18
-  a1 ~ |  % 19
-  a1 |  % 20
-  bes1 ~ |  % 21
-  bes1 |  % 22
-  g1 ~ |  % 23
-  g1 |  % 24
+  f8. g16 r8 gis8 \time 1/2 b4 \time 2/2 |  % 12 (score 87: f4. g8 r4 gis4; 88: a half bar)
+  R1 |  % 13 (high block)
+  r2 \time 1/2 r4 \time 2/2 |  % 14 (high block; score 92: a half bar)
+  c'8. c'16 r8 c'8 bes4 a8 g8 |  % 15 (93-95 in the rhythm of 85-87)
+  f8. ees16 r8 f8 c8 d16 c c8 d16 c16 |  % 16 (score 96: c4 d8 c c4 d8 c, the tuba's A bar 4)
 }
 
-% tuba A (A5 only; score): es8( d4.) r2 | es8( d4.) r2 | des2 r4 c4 |
-% c4 d8 c c4 d8 c |, four times
+% tuba A (score): es8 d4. r2 | es8 d4. r4. d8 | des2 r4 c4 | c4 d8 c c4 d8 c |
+% (no slurs, no tie)
 spencer-tuba-A = {
-  \repeat unfold 4 {
-    ees,16( d,8.) r4 ees,16( d,8.) r4 |
-    des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 |
-  }
+  \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 | }
+  ees,16 d,8. r4 ees,16 d,8. r8. d,16 | des,4 r8 c,8 |
 }
 
 spencer-tuba-B = {
   d,4 r8 ees,8 d,4 cis,4 |  % 9
   d,8. ees,16 r8 f,8 \time 1/2 ees,4 \time 2/2 |  % 10 (score 84: a half bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 11
-  d,8. ees,16 r8 g,8 ees,4 d,4 |  % 12
+  d,8. ees,16 r8 g,8 \time 1/2 ees,4 \time 2/2 |  % 12 (score 88: a half bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 13
-  d,8. ees,16 r8 f,8 ees,4 d,4 |  % 14
+  d,8. ees,16 r8 f,8 \time 1/2 ees,4 \time 2/2 |  % 14 (score 92: a half bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 15
-  d,8. ees,16 r8 f,8 r16 g,16 r8 a,4 |  % 16
-  ees,1 ~ |  % 17
-  ees,1 |  % 18
-  d,1 ~ |  % 19
-  d,1 |  % 20
-  ees,1 ~ |  % 21
-  ees,1 |  % 22
-  f,1 ~ |  % 23
-  f,1 |  % 24
+  d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % 16 (score 96: c4 d8 c c4 d8 c, as A bar 4)
 }
 
 spencer-cym-A = {
-  R1 |  % 1
-  R1 |  % 2
-  R1 |  % 3
-  R1 |  % 4
-  R1 |  % 5
-  R1 |  % 6
-  R1 |  % 7
-  r2 r4 cis4 |  % 8
+  \repeat volta 3 { R1 | r2 r4 cis4 | }
+  R1 | r2 |
 }
 
 spencer-cym-B = {
   R1 |  % 9
   r2 \time 1/2 r4 \time 2/2 |  % 10 (score 84: a half bar)
   R1 |  % 11
-  R1 |  % 12
+  r2 \time 1/2 r4 \time 2/2 |  % 12 (score 88: a half bar)
   R1 |  % 13
-  R1 |  % 14
+  r2 \time 1/2 r4 \time 2/2 |  % 14 (score 92: a half bar)
   R1 |  % 15
   R1 |  % 16
-  R1 |  % 17
-  r2 r4 r8 bes,8 |  % 18
-  R1 |  % 19
-  r2 r4 bes,8 bes,8 |  % 20
-  R1 |  % 21
-  r2 r4 r8 bes,8 |  % 22
-  R1 |  % 23
-  r2 bes,4 bes,4 |  % 24
 }
 
 % snare A (score): sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | r4 \tuplet 3/2 { sn8 sn sn } r2 |
 % three times, then sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | sn4 sn8 sn sn4 sn8 sn8 |
 spencer-snare-A = {
-  \repeat unfold 3 {
-    e,16 e, r8 e,4 r4 e,4 |
-    r8. e,16 r8 e,8 r8 \tuplet 3/2 { e,16 e, e, } r4 |
-  }  % 1-6
-  e,16 e, r8 e,4 r4 e,4 |  % 7
-  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 8
+  \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | }
+  e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 |
 }
 
 spencer-snare-B = {
   r4 e,4 r4 e,8 e,8 |  % 9
   r8. e,16 r8 e,8 \time 1/2 r8 e,16 d,16 \time 2/2 |  % 10 (score 84: a half bar)
   r4 e,4 r4 e,8 e,8 |  % 11
-  r8. e,16 r8 e,8 r8 e,16 d,16 e,8 e,8 |  % 12
+  r8. e,16 r8 e,8 \time 1/2 r8 e,16 d,16 \time 2/2 |  % 12 (score 88: a half bar)
   r4 e,4 r4 e,8 e,8 |  % 13
-  r8. e,16 r8 e,8 r8 e,16 d,16 e,8 e,8 |  % 14
+  r8. e,16 r8 e,8 \time 1/2 r8 e,16 d,16 \time 2/2 |  % 14 (score 92: a half bar)
   r4 e,4 r4 e,8 e,8 |  % 15
-  r8. e,16 r8 e,8 r8 e,16 d,16 e,4 |  % 16
-  r4 e,4 r4 e,4 |  % 17
-  r4 e,4 r4 e,8 e,8 |  % 18
-  r4 e,4 r4 e,4 |  % 19
-  r4 e,4 r4 e,8 e,8 |  % 20
-  r4 e,4 r4 e,4 |  % 21
-  r4 e,4 r4 e,8 e,8 |  % 22
-  r4 e,4 r4 e,4 |  % 23
-  r4 e,4 r4 e,8 e,8 |  % 24
+  r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 16 (score 96: sn4 sn8 sn sn4 sn8 sn8)
 }
 
 % kick A (A5 only): every third score bar bd4. bd8 r4 bd4, every fourth
 % the tuba's 4 8 8 4 8 8
 spencer-kick-A = {
-  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 1
-  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 2
-  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 3
-  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 4
-  f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 |  % 5
-  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 6
-  f,16 f,16 r8 r8. f,16 f,4 r8. f,16 |  % 7
-  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % 8
+  \repeat volta 3 { f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 | f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 | }
+  f,16 f,16 r8 r8. f,16 f,4 r8. f,16 | f,8. f,16 r8 f,8 |
 }
 
 % kick B (score), with the tuba: bd4 bd bd bd | bd2 bd2 | bd4. bd8 r4 bd4 | bd2 bd2 |,
@@ -228,10 +139,12 @@ spencer-kick-A = {
 spencer-kick-B = {
   f,8 f, f, f, f,4 f,4 |
   f,8. f,16 r8 f,8 \time 1/2 f,4 \time 2/2 |  % score 84: a half bar
-  \repeat unfold 7 {
-    f,8 f, f, f, f,4 f,4 |
-    f,8. f,16 r8 f,8 f,4 f,4 |
-  }
+  f,8 f, f, f, f,4 f,4 |
+  f,8. f,16 r8 f,8 \time 1/2 f,4 \time 2/2 |  % score 88: a half bar
+  f,8 f, f, f, f,4 f,4 |
+  f,8. f,16 r8 f,8 \time 1/2 f,4 \time 2/2 |  % score 92: a half bar
+  f,8 f, f, f, f,4 f,4 |
+  f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % score 96: 4 8 8 4 8 8
 }
 
 #(define spencer-drum-map
@@ -261,50 +174,66 @@ cut = #(define-music-function (m) (ly:music?)
 % beamed group of three; his c8. d16~ d8 es16 d16 bars keep the last note, as a
 % sixteenth pair on the group's third eighth; the last bar (score 47-48,
 % 63-64, 79-80) ties it over: c8 es e16 f~ f4.
-spencer-winds-one-six = {
-  r4. r4. | r4. r4. |
-  f'8[ f' f'] bes'[ a' bes'] | c''8[ bes' g'16 f'] r4. |
-  d''8[ d'' d''] es''[ d'' d''] | c''8[ d'' es''16 d''] r4. |
-  es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''~] f''4. |
+% Trumpet 2 A, in 6/8 under the winds: the winds' lower line without the first
+% note of each group, the rest beamed in (r8[ d d]); the phrase ends tie over.
+spencer-tpt-two-six-A-five = {
+  \repeat volta 3 { r8[ d' d'] r[ d' d'] | r8[ d' es'16 d'] r4. | }
+  r8[ f' g'] r[ g' bes'] | \set Staff.timeSignatureFraction = 3/8 r8[ g' bes'] |
 }
-spencer-winds-two-six = {
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'] r4. |
-  d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. |
+% Winds (score and MIDI), on one staff with trumpet 2: the repeat's passes stacked
+% as chords, bars 13-16 as chords too, without the lower octave's d, es, c
+% (trumpet 2 has the lower line's 2nd and 3rd notes)
+spencer-winds-tail-chords = {
+  r8[ <f' d''> <g' c''>] r[ <g' c''> bes'] |
+  \set Staff.timeSignatureFraction = 3/8 r8[ <g' es''> <bes' e''>] |
 }
-% A5: every phrase end ties over, like the last bar (c8 d es16 d~ d4.)
-spencer-winds-one-six-tied = {
-  r4. r4. | r4. r4. |
-  f'8[ f' f'] bes'[ a' bes'] | c''8[ bes' g'16 f'~] f'4. |
-  d''8[ d'' d''] es''[ d'' d''] | c''8[ d'' es''16 d''~] d''4. |
-  es''8[ d'' c''] d''[ c'' bes'] | c''8[ es'' e''16 f''~] f''4. |
+spencer-winds-A-tied-print = {
+  \repeat volta 3 {
+    r8[ <f' d''> q] r[ <a' d''> <bes' d''>] |
+    r8[ <bes' d''> <g' es''>16 <f' d''>] r4. |
+  }
+  \spencer-winds-tail-chords
 }
-spencer-winds-two-six-tied = {
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
-  d'8[ d' d'] es'[ d' d'] | c'8[ d' es'16 d'~] d'4. |
-  d'8[ f' g'] es'[ g' bes'] | a'8[ g' bes'16 b'~] b'4. |
+% tuba B on the page: printed with the trombone (85-88, 93-96); it plays throughout
+spencer-tuba-B-print = {
+  R1 | r2 \time 1/2 r4 \time 2/2 |
+  d,4 r8 ees,8 d,4 cis,4 |
+  d,8. ees,16 r8 g,8 \time 1/2 ees,4 \time 2/2 |  % score 88: a half bar
+  R1 | r2 \time 1/2 r4 \time 2/2 |
+  d,4 r8 ees,8 d,4 cis,4 |
+  d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % score 96: c4 d8 c c4 d8 c, as A bar 4
+}
+% winds and trumpet 2 written as one voice (printed score): trumpet 2's notes
+% join the winds' chords; in bars 13-15 they double winds notes already there
+spencer-winds-tpt-print = {
+  \repeat volta 3 {
+    r8[ <d' f' d''> q] r[ <d' a' d''> <d' bes' d''>] |
+    r8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>] r4. |
+  }
+  \spencer-winds-tail-chords
 }
 tptSix = #(define-music-function (m) (ly:music?)
-  #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \set Staff.timeSignatureFraction = 2/2 #})
-sixBars = { s1*32 \repeat unfold 24 { s1 \once \override Staff.BarLine.stencil = ##f
+  #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
+sixBars = { s1*16 \repeat unfold 12 { s1 \once \override Staff.BarLine.stencil = ##f
                                        \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
-tacetA = { R1*8 }
-tacetB = { R1 R2 \time 1/2 R4 \time 2/2 R1*14 }  % B, with its half bar
+tacetA = { \repeat volta 3 { R1*2 } R1 R2 }  % an A, folded: 3x bars 1-4, then 13-15
+tacetB = { \repeat unfold 3 { R1 R2 \time 1/2 R4 \time 2/2 } R1*2 }  % B (81-96), with its half bars 84, 88, 92
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
-  \skip 1*7 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16 -- matum4
+  "(matum)"1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
 }
 spencer-form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff \tempo 2 = 100
-  \mark \markup \box \pad-markup #0.3 \bold "A1" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A2" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A3" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A4" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "A5" \repeat unfold 4 { s1*4 \break }
-  \mark \markup \box \pad-markup #0.3 \bold "B" s1*3 s2 \break \repeat unfold 6 { s1*4 \break } s1*4  % bar 84 is a half bar
+  % each A folded: bars 1-4 repeated three times, then 13-16; bar numbers as if written out
+  \mark \markup \box \pad-markup #0.3 \bold "A1" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #13 s1*4 \break
+  \mark \markup \box \pad-markup #0.3 \bold "A2" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #29 s1*4 \break
+  \mark \markup \box \pad-markup #0.3 \bold "A3" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #45 s1*4 \break
+  \mark \markup \box \pad-markup #0.3 \bold "A4" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #61 s1*4 \break
+  \mark \markup \box \pad-markup #0.3 \bold "A5" s1*4 \textEndMark "3×" \set Score.currentBarNumber = #77 s1*4 \break
+  % B: high and low trade 4-bar blocks, one system each, the first three ending in a half bar (84, 88, 92); 96 is a full bar on A bar 4's tuba figure
+  \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+  \mark \markup \fontsize #-2 \box \pad-markup #0.3 \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*4
 }
 
 spencerScore = <<
@@ -312,17 +241,16 @@ spencerScore = <<
     % A3-A5: the winds, both lines on one staff, in 6/8
     \new Staff = "Winds" \with { instrumentName = "Winds" shortInstrumentName = "Winds" midiInstrument = "clarinet" }
       << \sixBars { \clef treble \key d \minor \cut { \tacetA \tacetA }
-           \repeat unfold 2 { \tptSix \partCombine \spencer-winds-one-six \spencer-winds-two-six }
-           \tptSix \partCombine \spencer-winds-one-six-tied \spencer-winds-two-six-tied
-           \cut \tacetB } >>
-    % trumpet 2 above trumpet 1, next to the winds
+           \repeat unfold 3 { \tptSix \spencer-winds-A-tied-print }
+           \cut \spencer-tpt-two-B } >>
+    % trumpet 2 (the 6/8 line, with the winds) and trumpet 1
     \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \spencer-tpt-two-A \spencer-tpt-two-A-five \tacetB } } >>
+      << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA }
+           \repeat unfold 2 { \tptSix \spencer-tpt-two-six-A-five } \cut \spencer-tpt-one-B } >>
     \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A }
-           % B: both trumpets on this staff
-           \set Staff.shortInstrumentName = "Tpt 1, 2"
-           \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
+           % B: both trumpets play the trumpet line; the winds the second line
+           \cut \spencer-tpt-one-B \bar "|." } >>
     \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
       << { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A-five \spencer-tbn-B } } >>
     \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
@@ -339,18 +267,139 @@ spencerScore = <<
   >>
 >>
 
-\score {
-  \spencerScore
-  \layout { indent = 22\mm short-indent = 10\mm
-    \context { \Score \undo \omit BarNumber }
+% ---- the printed score -------------------------------------------------------
+% A1-A5 share their music, so the page prints them once, with a cue box for who
+% plays each time (the trombone shows its A2-A4 line; the A5 figure is for the
+% parts), then B. (The MIDI score
+% below plays the passes written out, each with its own players.)
+% Cue box and repeat count after muertos/Style.ily's cueBox and numRepeats.
+cue-pad = #0.5
+cue-offset = #-8
+numRepeats = #(define-scheme-function (arg) (markup?)
+  #{ \textEndMark \markup { #arg } #})
+cueBox = #(define-scheme-function (arg) (markup?)
+  #{ \tweak direction #DOWN \tweak Y-offset #cue-offset
+     \textEndMark \markup \fill-line { \box \pad-markup #cue-pad \column { \small #arg } } #})
+sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
+                                      \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
+% The rehearsal box sits in the indent, as part of the top staff's name.
+% Section letters as watermarks: big grey letters drawn under the staff
+% lines and notes, at the upper left of the section in the margin, taking no space. It must
+% not reach above its own first staff: an earlier system would be covered.
+sectionWatermark = #(define-music-function (letter) (string?)
+  #{ \once \override Score.RehearsalMark.layer = #-5
+     \once \override Score.RehearsalMark.outside-staff-priority = ##f
+     \once \override Score.RehearsalMark.break-align-symbols = #'(left-edge)
+     \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+     \mark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
+       \translate #'(-16 . -34)
+       \with-color #(x11-color 'grey85)
+       \fontsize #18 \bold #letter #})
+% one row of the cue box: the pass number in a fixed-width column, then its
+% lines (close together); rows are set apart by \vspace
+#(define-markup-command (cueRow layout props num desc) (markup? markup?)
+  (interpret-markup layout props
+    #{ \markup \line { \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num #desc } #}))
+spacingSecondLine = #1.9  % tuned by eye against the first line
+cueBoxY = #-18.5  % the middle of A's second system, in staff spaces below its top staff
+spencer-form-print-A = {
+  \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
+  \autoLineBreaksOff  % the tempo is on the snare system above
+  s1*4 \numRepeats "3×" \break
+  % the short line spaced out to about the width of the first line's bars
+  \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
+  s1*3 \bar "||"  % sections repeat as a rule: the cue box gives the passes
+  % the cue box sits to the right of the short last line, centred on it
+  % vertically; pass numbers and descriptions in two columns
+  \tweak self-alignment-X #LEFT \tweak X-offset #3
+  \tweak outside-staff-priority ##f \tweak Y-offset #cueBoxY
+  \textEndMark \markup \general-align #Y #CENTER \box \pad-markup #1.5 \small
+    \override #'(baseline-skip . 2.3) \column {
+      \cueRow "1st" \column { "snares start" } \vspace #0.7
+      \cueRow "2nd" \column { "mids join" } \vspace #0.7
+      \cueRow "3rd" \column { "winds join" } \vspace #0.7
+      \cueRow "4th" \column { "melody 2 joins" "snares drop out" } \vspace #0.7
+      \cueRow "5th" \column { "all" } }
+}
+spencer-form-print-B = {
+  \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
+  \autoLineBreaksOff
+  \sectionWatermark "B"
+  % B: high and low trade 4-bar blocks, one system each, the first three ending in a half bar (84, 88, 92); 96 is a full bar on A bar 4's tuba figure
+  s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*4
+}
+% Printed order: trumpet 1, winds + trumpet 2, trombone, tuba. Trumpet 1 is
+% spencer-tpt-one-*, trumpet 2 (on the winds staff) spencer-tpt-two-*.
+% In A, trumpet 1's half-way bar lines stop at its staff: they would cross
+% the 6/8 staff below; the full 6/8 bar lines cross.
+% A and B print as two scores, so A's short second line can be ragged.
+midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
+spencerPrintA = \new StaffGroup <<
+  % drums are not printed (the cue box names them; the MIDI plays them)
+  \new Staff = "Trumpet 1" \with { instrumentName = "Tpt 1" }
+    << \spencer-form-print-A \midBarsTop { \clef treble \key d \minor \cut \spencer-tpt-one-A } >>
+  % winds and trumpet 2 on one staff, one voice
+  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Ww" "Tpt 2" } }
+    << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
+  \new Staff = "Trombone" \with { instrumentName = "Tbn" }
+    { \clef bass \key d \minor \cut \spencer-tbn-A }
+  \new Staff = "Tuba" \with { instrumentName = "Tba" }
+    { \clef bass \key d \minor \cut \spencer-tuba-A }
+>>
+% B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
+spencerPrintB = \new StaffGroup <<
+  \new Staff = "High" \with { instrumentName = \markup \center-column { "Tpt" "Ww" }
+                              shortInstrumentName = \markup \center-column { "Tpt" "Ww" } }
+    << \spencer-form-print-B { \clef treble \key d \minor \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
+  \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
+    { \clef bass \key d \minor \cut \spencer-tbn-B }
+  \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
+    { \clef bass \key d \minor \cut \spencer-tuba-B-print \bar "|." }
+>>
+
+spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
+    \context { \Score endRepeatBarType = #":|." }  % no flared bracket (Global.ly sets :|])
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
       \remove Rest_engraver \consists Completion_rest_engraver }
     % French score: a staff that rests for a whole system is left out of it
     \context { \Staff \RemoveAllEmptyStaves
       \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
-    \context { \DrumStaff \RemoveAllEmptyStaves
-      \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
-  }
 }
+% one page: tighter spacing between systems and between the A and B scores
+\paper {
+  system-system-spacing = #'((basic-distance . 11) (minimum-distance . 8) (padding . 2) (stretchability . 4))
+  score-system-spacing = #'((basic-distance . 12) (minimum-distance . 10) (padding . 3) (stretchability . 4))
+  markup-system-spacing.padding = #1
+  % Global.ly's page headers without its "2026" watermark
+  oddHeaderMarkup = \markup {
+    \if \should-print-page-number
+      \fill-line { \null
+        \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
+        \fromproperty #'page:page-number-string } }
+  evenHeaderMarkup = \markup {
+    \if \should-print-page-number
+      \fill-line { \fromproperty #'page:page-number-string
+        \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
+        \null } }
+}
+% the snare's loop, on its own line above A: it plays passes 1-3, not the 4th
+spencerPrintSnare = \new DrumStaff \with { instrumentName = "S.D."
+    drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+  { \sectionWatermark "A" \tempo 2 = 100
+    \cut \spencerDrums {
+      \repeat volta 4 {
+        e,16 e, r8 e,4 r4 e,4 |
+        r8. e,16 r8 e,8
+        % the ultimatum bar: passes 1-3, not the 4th
+        \set Score.repeatCommands = #`((volta ,#{ \markup \normal-text \bold "1–3 not 4" #}))
+        e,8 e,16 e, e,8 e,16 e,16 |
+        \set Score.repeatCommands = #'((volta #f))
+      }
+    }
+    \numRepeats "4×"
+  }
+\score { \spencerPrintSnare \layout { \spencerPrintLayout ragged-last = ##f ragged-right = ##f } }  % justified
+\score { \spencerPrintA \layout { \spencerPrintLayout ragged-last = ##t short-indent = 0 } }
+\score { \spencerPrintB \layout { \spencerPrintLayout } }
 \score { \unfoldRepeats \spencerScore \midi { } }

@@ -9,7 +9,7 @@ Status: Spencer's version is cleaned up and in cut time. **It hasn't been sent t
 | `Propreantepenultimatum_Spencer.ly` | Spencer's score: his MusicXML from Logic, cleaned up | yes |
 | `propreantepenultimatum.xml` | Spencer's original MusicXML export | yes |
 | `Propreantepenultimatum.ly`, `_Parts.ly`, `_All.ly` | The earlier arrangement (A1–A5 countdown) with its parts and score | yes |
-| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 9 pages; MIDI; audio, 2:18 | no (ignored) |
+| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 1 page; MIDI; audio, 1:49 | no (ignored) |
 
 ## Rebuild
 
@@ -31,7 +31,30 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 | A3 | 33–48 | + winds: Spencer's trumpet melody in 6/8, on one staff, with the half-way bar lines hidden |
 | A4 | 49–64 | Trombone, winds, trumpet 2 (the snare drops out) |
 | A5 | 65–80 | Tutti: trumpet 1, tuba, bass drum and cymbal join |
-| B | 81–112 | Spencer's bars 9–24. Both trumpets on one staff; bar 84 is a half bar (1/2) |
+| B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout and is printed with the trombone (85–88, 93–96). In the high systems the trumpets (both) play the top line and the winds the second; they print on one "Tpt / Ww" staff. Bars 84, 88 and 92 are half bars (1/2); bar 96 is a full bar where tuba and trombone play the tuba's A bar 4 figure, c4 d8 c c4 d8 c (the "pre ante pen ulti" rhythm). Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
+
+Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A's short second line can stay ragged):
+- **Snare loop:** a one-line snare system above A shows the 4-bar loop inside a 4× repeat. Bar 4 sits under an ending bracket labelled "1–3 not 4" (`spencerPrintSnare`). The tempo mark goes above this system.
+- **Section letters:** a big grey "A" and "B", drawn as watermarks in the left margin at the top of each section (`sectionWatermark`). They sit behind the notation and take no space; with and without them, the instrument names land in the same places. A letter must not reach above its own section's first staff, because an earlier system would be covered.
+- **Staff size** is 18 (Global.ly's default is 20), to keep one page.
+- **A1–A5** share their music, so the page prints them once, on two systems: 4 bars, then 3. The short second line is ragged, with the cue box to its right.
+  - bars 1–4 under a 3× repeat, then bars 13–15, then a double bar. Sections repeat as a rule, so there's no repeat sign at the end.
+  - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.
+  - Bars keep their old numbers (1–4, 13–15) in the source, but no numbers are printed.
+  - The winds' last 6/8 bar keeps only its first half, marked 3/8.
+- **Cue box:** 1st snares start; 2nd mids join; 3rd winds join; 4th melody 2 joins / snares drop out; 5th all.
+- **Staves:**
+  - Trumpet 1.
+  - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). Phrase ends tie over.
+  - Staff names are short (Tpt 1, Ww / Tpt 2, Tbn, Tba), with a 10 mm indent. Section boxes are smaller and set to the left. End repeats are a plain `:|.`, not `Global.ly`'s bracketed `:|]`.
+  - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
+  - Tuba.
+  - No drum staff: the cue box names the drums, and the MIDI plays them.
+  - In the .ly, trumpet 1 is `spencer-tpt-one-*` and trumpet 2 is `spencer-tpt-two-*`.
+- **Bar lines:** inside a 6/8 bar the half-way bar line is hidden on the winds staff and stops at trumpet 1; the full 6/8 bar lines cross. No bar numbers are printed.
+- **Countdown:** not printed in the score, since it went with the drum staff. The words are still in `spencer-words`.
+
+The MIDI (`spencerScore`) plays every pass written out, with its own players. The printed page comes from `spencerPrint`.
 
 Durations are written in Spencer's note values and doubled by `\cut`. The staves are hidden in a system where they rest throughout (French score).
 

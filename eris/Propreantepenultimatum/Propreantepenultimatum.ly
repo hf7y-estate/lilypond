@@ -4,25 +4,67 @@
 % so this file switches to English and back.
 \language "english"
 
-propre-high = {
-  \clef treble
-  \key d \minor \time 4/4 \tempo 4 = 100
-  \tuplet 3/2 { d'4 d'4 d'4 } \tuplet 3/2 { ef'4 d'4 d'4 } |  % 1
-  c'8. d'16~ d'8 ef'16 d'16 r2 |  % 2
-  \tuplet 3/2 { <d' f'>4 <d' f'>4 <d' f'>4 } \tuplet 3/2 { <ef' bf'>4 <d' a'>4 <d' bf'>4 } |  % 3
-  <c' c''>8. <d' bf'>16~ <d' bf'>8 <ef' g'>16 <d' f'>16 r2 |  % 4
-  \tuplet 3/2 { <d' d''>4 <d' d''>4 <d' d''>4 } \tuplet 3/2 { <ef' ef''>4 <d' d''>4 <d' d''>4 } |  % 5
-  <c' c''>8. <d' d''>16~ <d' d''>8 <ef' ef''>16 <d' d''>16 r2 |  % 6
+% FORM: A B A B A B A B A C. A is played five times, written out each time,
+% because the tuba's A-groove pattern ends differently on every pass, counting
+% down to the title: 5 propreantepenultimatum, 4 preantepenultimatum,
+% 3 antepenultimatum, 2 penultimatum, 1 ultimatum. B loops with A; C comes
+% once, after the last A. Sections are variables per instrument below;
+% propre-high / propre-mid / propre-bass assemble the form (for the parts).
+
+propre-start = { \key d \minor \time 4/4 \tempo 4 = 100 }
+
+% ---- B-flat trumpet / clarinet ----------------------------------------------
+% Section A trumpet, all triplets (written: \tuplet 3/2 { e4 e e } \tuplet 3/2 { f e e } |
+% \tuplet 3/2 { d e f } r2 |); phrases 2 and 3 carry the old voicings.
+% Two spellings of the same music: propre-high-A (4/4, quarter-note triplets,
+% for the parts) and propre-high-A-six (6/8 eighths, for the score, where one
+% 6/8 bar lasts one original 4/4 bar). Change both together.
+propre-high-A = {
+  \tuplet 3/2 { d'4 d' d' } \tuplet 3/2 { ef' d' d' } |  % 1
+  \tuplet 3/2 { c'4 d' ef' } r2 |  % 2
+  \tuplet 3/2 { <d' f'>4 q q } \tuplet 3/2 { <ef' bf'> <d' a'> <d' bf'> } |  % 3
+  \tuplet 3/2 { <c' c''>4 <d' bf'> <ef' g'> } r2 |  % 4
+  \tuplet 3/2 { <d' d''>4 q q } \tuplet 3/2 { <ef' ef''> <d' d''> q } |  % 5
+  \tuplet 3/2 { <c' c''>4 <d' d''> <ef' ef''> } r2 |  % 6
   \tuplet 3/2 { <d' ef''>4 <f' d''>4 <g' c''>4 } \tuplet 3/2 { <ef' d''>4 <g' c''>4 bf'4 } |  % 7
   \tuplet 3/2 { <a' c''>4 <g' ef''>4 <bf' e''>4 } <b' f''>2 |  % 8
-  f''16 ef''8. f''16 ef''8. d''8 df''8 d''8 df''8 |  % 9
-  c''8 bf'8 a'8 af'8 \tuplet 3/2 { g'8 f'8 ef'8 } d'4 |  % 10
-  d'1~ |  % 11
-  d'2. gf'4 |  % 12
-  d'16 ef'8. f'16 gf'8. g'8 af'8 a'8 bf'8 |  % 13
-  c''8 df''8 d''8 ef''8 <d'' f''>8 <d'' f''>8 <d'' f''>8 <d'' f''>8 |  % 14
-  <gf' ef''>1~ |  % 15
+}
+
+propre-high-A-six = {
+  d'8[ d' d'] ef'[ d' d'] |  % 1
+  c'[ d' ef'] r4. |  % 2
+  <d' f'>8[ q q] <ef' bf'>[ <d' a'> <d' bf'>] |  % 3
+  <c' c''>[ <d' bf'> <ef' g'>] r4. |  % 4
+  <d' d''>8[ q q] <ef' ef''>[ <d' d''> q] |  % 5
+  <c' c''>[ <d' d''> <ef' ef''>] r4. |  % 6
+  <d' ef''>8[ <f' d''> <g' c''>] <ef' d''>[ <g' c''> bf'] |  % 7
+  <a' c''>8[ <g' ef''> <bf' e''>] <b' f''>4. |  % 8
+}
+
+propre-high-B = {
+  % B: trumpet beamed by the quarter note. Bars 9-12 (written, B-flat):
+  % \grace{g16} f4 \grace{g16} f4 e4 r4 | d4 c8 bes \tuplet 3/2 {aes g f} | e4 r4 e2~\< | e2. (\f on beat 3) |
+  \set Staff.beamExceptions = #'()
+  \set Staff.baseMoment = #(ly:make-moment 1/4)
+  \set Staff.beatStructure = 1,1,1,1
+  \repeat volta 2 {
+  \grace { f''16 } ef''4 \grace { f''16 } ef''4 d''4 r4 |  % 9
+  \time 3/4 c''4 bf'8 af'8 \tuplet 3/2 { gf'8 f'8 ef'8 } |  % 10
+  \time 4/4 d'4 r4 \once \override Hairpin.whiteout = ##t \once \override Hairpin.layer = #3 d'2~\< |  % 11
+  \time 3/4 \after 2 \f d'2. |  % 12
+  }
+  \repeat volta 2 {
+  \time 4/4 d'16 ef'8. f'16 gf'8. g'8 af'8 a'8 bf'8 |  % 13
+  \time 3/4 c''8 df''8 d''8 ef''8 <d'' f''>8 <d'' f''>8 |  % 14
+  \time 4/4 <gf' ef''>1~ |  % 15
   <gf' ef''>2 <g' d''>2 |  % 16
+  }
+  \unset Staff.beamExceptions
+  \unset Staff.baseMoment
+  \unset Staff.beatStructure
+}
+
+propre-high-C = {
   <df' ef''>1~ |  % 17
   <df' ef''>1 |  % 18
   <d' d''>1~ |  % 19
@@ -31,28 +73,36 @@ propre-high = {
   <df' ef''>1 |  % 22
   <ef' c''>1~ |  % 23
   <ef' c''>1 |  % 24
-  \bar "|."
 }
 
-propre-mid = {
-  \clef bass
-  \key d \minor \time 4/4 \tempo 4 = 100
-  d4 r4 \grace { d16 } ef4 r4 |  % 1
-  \grace { ef16 } f16 f16 r8 r4 \grace { gf16 } gf4 r4 |  % 2
-  d4 r4 \grace { d16 } ef4 r4 |  % 3
-  \grace { ef16 } f16 f16 r8 r4 \grace { af16 } af4 r4 |  % 4
-  d4 r4 \grace { d16 } ef4 r4 |  % 5
-  \grace { ef16 } f16 f16 r8 r4 \grace { gf16 } gf4 r4 |  % 6
+% ---- trombone / baritone ----------------------------------------------------
+propre-mid-A = {
+  d8 r8 r4 ef16 ef r8 r8. ef16 |  % 1
+  f16 f r8 r8 gf8~ gf2 |  % 2
+  d8 r8 r4 ef16 ef r8 r8. ef16 |  % 3
+  f16 f r8 r8 af8~ af2 |  % 4
+  d8 r8 r4 ef16 ef r8 r8. ef16 |  % 5
+  f16 f r8 r8 gf8~ gf2 |  % 6
   d2 g2 |  % 7
   bf1 |  % 8
-  a2 af2 |  % 9
-  g2 f4 d4 |  % 10
-  d8. d16 r8 d8 ef4 ef8 ef8 |  % 11
-  f8. g16~ g8 af8 b4 c'4 |  % 12
-  d2 f2 |  % 13
-  g2 af4 a4 |  % 14
-  \tuplet 3/2 { c'4 c'4 c'4 } \tuplet 3/2 { bf4 a4 g4 } |  % 15
+}
+
+propre-mid-B = {
+  \repeat volta 2 {
+  \grace s16 a2 af2 |  % 9
+  \time 3/4 g2 f4 |  % 10
+  \time 4/4 d8. d16 r8 d8 ef4 ef8 ef8 |  % 11
+  \time 3/4 f8. g16~ g8 af8 b4 |  % 12
+  }
+  \repeat volta 2 {
+  \time 4/4 d2 f2 |  % 13
+  \time 3/4 g2 af4 |  % 14
+  \time 4/4 \tuplet 3/2 { c'4 c'4 c'4 } \tuplet 3/2 { bf4 a4 g4 } |  % 15
   f8. ef16~ ef8 f8 d2 |  % 16
+  }
+}
+
+propre-mid-C = {
   bf1~ |  % 17
   bf1 |  % 18
   a1~ |  % 19
@@ -61,28 +111,58 @@ propre-mid = {
   bf1 |  % 22
   g1~ |  % 23
   g1 |  % 24
-  \bar "|."
 }
 
-propre-bass = {
-  \clef bass
-  \key d \minor \time 4/4 \tempo 4 = 100
-  d,4 r4 \grace { d,16 } d,4 r4 |  % 1
-  \grace { d,16 } d,16 d,16 r8 r4 \grace { d,16 } d,4 r4 |  % 2
-  d,4 r4 \grace { d,16 } d,4 r4 |  % 3
-  \grace { d,16 } d,16 d,16 r8 r4 \grace { d,16 } d,4 r4 |  % 4
-  d,4 r4 \grace { d,16 } d,4 r4 |  % 5
-  \grace { d,16 } d,16 d,16 r8 r4 \grace { d,16 } d,4 r4 |  % 6
+% ---- tuba -------------------------------------------------------------------
+% A: a two-bar pattern played three times (bars 1-6), then the climb into B
+% (bars 7-8). The pattern's second bar is the countdown ending, one per pass
+% (score notation, durations doubled: d4 r r2 | d8 d r4 r4. d8 | d8 d r4 ... | ...):
+%   5 propreantepenultimatum  ... r4 d4~ | d1
+%   4 preantepenultimatum     ... r2 | d1
+%   3 antepenultimatum        ... r2 | r4 d2.~ (into the next downbeat d)
+%   2 penultimatum            ... r2 | r2 d2
+%   1 ultimatum               ... r2 | r2. d4
+propre-bass-pattern = { d,8 r8 r4 d,16 d, r8 r8. d,16 | }
+propre-bass-A-tail = {
   d,16 d,16 r8 r8. ef,16 ef,4 r8. e,16 |  % 7
   e,4 r4 f,2 |  % 8
-  d,4 r8 ef,8 d,4 df,4 |  % 9
-  d,8. ef,16 r8 f,8 ef,4 d,4 |  % 10
-  d,4 r8 ef,8 d,4 df,4 |  % 11
-  d,8. ef,16 r8 g,8 ef,4 d,4 |  % 12
-  d,4 r8 ef,8 d,4 df,4 |  % 13
-  d,8. ef,16 r8 f,8 ef,4 d,4 |  % 14
-  d,4 r8 ef,8 d,4 df,4 |  % 15
+}
+endFive  = { d,16 d, r8 r8 d,8~ d,2 | }
+endFour  = { d,16 d, r8 r4 d,2 | }
+endThree = { d,16 d, r8 r4 r8 d,4.~ | }
+endTwo   = { d,16 d, r8 r4 r4 d,4 | }
+endOne   = { d,16 d, r8 r4 r4. d,8 | }
+% First pass only, two lyric lines below the tuba (count over words), one per
+% beat in the score (durations doubled):
+%   bars 3-5:  5   | 4   3    2   1    |
+%              pro | pre ante pen ulti | matum   (bar 5 downbeat)
+%   bar 8:           4   3    2   1
+%                    pre ante pen ulti
+% Timed from the start of the piece in original values (score bar 3 = original
+% bar 2, second half); the score doubles them with the music.
+endFiveMarked = \endFive
+propre-count = \lyricmode { \skip 1 \skip 4. "5"8 "4" "3" "2" "1" \skip 1 \skip 2 "4"8 "3" "2" "1" }
+propre-words = \lyricmode { \skip 1 \skip 4. pro8 pre ante pen ulti matum \skip 1 \skip 4. pre8 ante pen ulti }
+propreBassA = #(define-music-function (ending last) (ly:music? ly:music?)
+  #{ \propre-bass-pattern $ending \propre-bass-pattern $ending
+     \propre-bass-pattern $last \propre-bass-A-tail #})
+
+propre-bass-B = {
+  \repeat volta 2 {
+  \grace s16 d,4 r8 ef,8 d,4 df,4 |  % 9
+  \time 3/4 d,8. ef,16 r8 f,8 ef,4 |  % 10
+  \time 4/4 d,4 r8 ef,8 d,4 df,4 |  % 11
+  \time 3/4 d,8. ef,16 r8 g,8 ef,4 |  % 12
+  }
+  \repeat volta 2 {
+  \time 4/4 d,4 r8 ef,8 d,4 df,4 |  % 13
+  \time 3/4 d,8. ef,16 r8 f,8 ef,4 |  % 14
+  \time 4/4 d,4 r8 ef,8 d,4 df,4 |  % 15
   d,8. ef,16 r8 f,8 r16 g,16 r8 a,4 |  % 16
+  }
+}
+
+propre-bass-C = {
   ef,1~ |  % 17
   ef,1 |  % 18
   d,1~ |  % 19
@@ -91,7 +171,72 @@ propre-bass = {
   ef,1 |  % 22
   f,1~ |  % 23
   f,1 |  % 24
-  \bar "|."
 }
+
+% ---- percussion ---------------------------------------------------------------
+% Bass drum: a hit on every tuba attack; where the tuba holds or ties over,
+% the drum rests (drum notes are not split at bar lines, so nothing here may
+% cross a half bar, which is a bar line in the score).
+% Snare: displaced against the tuba in the A grooves, rests elsewhere; the
+% tied sn8~ sn2 is a roll (score: r2 sn4 r4 | r2 sn8 sn r4 | r4 r8 sn sn4 sn4~ | sn1).
+#(define (to-bass-drum m)
+   (music-map
+     (lambda (x)
+       (if (and (music-is-of-type? x 'note-event) (ly:pitch? (ly:music-property x 'pitch)))
+           (make-music 'NoteEvent 'drum-type 'bassdrum
+                       'duration (ly:music-property x 'duration)
+                       'articulations (ly:music-property x 'articulations))
+           x))
+     m))
+toBassDrum = #(define-music-function (m) (ly:music?) (to-bass-drum m))
+
+propre-bd-pattern      = \drummode { bd8 r8 r4 bd16 bd r8 r8. bd16 | }
+propre-bd-pattern-tied = \drummode { r4 r4 bd16 bd r8 r8. bd16 | }  % after the tie of pass 3
+propre-bd-five  = \drummode { bd16 bd r8 r8 bd8 r2 | }
+propre-bd-four  = \drummode { bd16 bd r8 r4 bd2 | }
+propre-bd-three = \drummode { bd16 bd r8 r4 r8 bd4. | }
+propre-bd-two   = \drummode { bd16 bd r8 r4 r4 bd4 | }
+propre-bd-one   = \drummode { bd16 bd r8 r4 r4. bd8 | }
+propre-bd-tail      = \drummode { bd16 bd r8 r8. bd16 bd4 r8. bd16 | bd4 r4 bd2 | }
+propre-bd-tail-tied = \drummode { r16 bd16 r8 r8. bd16 bd4 r8. bd16 | bd4 r4 bd2 | }
+propre-bd-B = \toBassDrum \propre-bass-B
+propre-bd-C = \drummode { \time 4/4 \repeat unfold 4 { bd2 r2 | R1 | } }
+propreBdA = #(define-music-function (ending) (ly:music?)
+  #{ \time 4/4 \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-pattern $ending \propre-bd-tail #})
+
+propre-sn-pattern = \drummode { r4 sn8 r8 r4 sn16 sn r8 | r8 r16 sn16 sn8 sn8:32~ sn2:32 | }
+propre-sn-A = { \time 4/4 \propre-sn-pattern \propre-sn-pattern \propre-sn-pattern \drummode { R1*2 } }
+propre-sn-B = \drummode {
+  \repeat volta 2 { \grace s16 R1 | \time 3/4 R2. | \time 4/4 R1 | \time 3/4 R2. | }
+  \repeat volta 2 { \time 4/4 R1 | \time 3/4 R2. | \time 4/4 R1 | R1 | }
+}
+propre-sn-C = \drummode { \time 4/4 R1*8 }
+
+propre-drum-start = { \time 4/4 \tempo 4 = 100 }
+propre-sn = { \propre-drum-start
+  \repeat unfold 4 { \propre-sn-A \propre-sn-B } \propre-sn-A \propre-sn-C \bar "|." }
+propre-bd = { \propre-drum-start
+  \propreBdA \propre-bd-five \propre-bd-B
+  \propreBdA \propre-bd-four \propre-bd-B
+  \time 4/4 \propre-bd-pattern \propre-bd-three \propre-bd-pattern-tied \propre-bd-three
+    \propre-bd-pattern-tied \propre-bd-three \propre-bd-tail-tied \propre-bd-B
+  \propreBdA \propre-bd-two \propre-bd-B
+  \propreBdA \propre-bd-one \propre-bd-C \bar "|." }
+
+% ---- the form, for the parts (rehearsal marks in propre-marks) ---------------
+propre-marks = {
+  \repeat unfold 4 { \mark #1 s1*8 \grace s16 \mark #2 s1 s2. s1 s2. s1 s2. s1*2 }
+  \mark #1 s1*8 \mark #3 s1*8
+}
+propre-high = { \clef treble \propre-start
+  \repeat unfold 4 { \propre-high-A \propre-high-B } \propre-high-A \propre-high-C \bar "|." }
+propre-mid = { \clef bass \propre-start
+  \repeat unfold 4 { \propre-mid-A \propre-mid-B } \propre-mid-A \propre-mid-C \bar "|." }
+propre-bass = { \clef bass \propre-start
+  \propreBassA \endFive \endFiveMarked \propre-bass-B
+  \propreBassA \endFour \endFour \propre-bass-B
+  \propreBassA \endThree \endThree \propre-bass-B
+  \propreBassA \endTwo \endTwo \propre-bass-B
+  \propreBassA \endOne \endOne \propre-bass-C \bar "|." }
 
 \language "nederlands"

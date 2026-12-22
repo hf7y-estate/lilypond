@@ -28,15 +28,48 @@ msOut = "red"
 msRange = #(define-music-function (lo2 hi2 lo3 hi3 music) (ly:pitch? ly:pitch? ly:pitch? ly:pitch? ly:music?)
   (music-map (ms-color lo2 hi2 lo3 hi3) music))
 
-% Sections A (1-8), B (9-16), C (17-end), boxed letters as in the Eris books;
-% four bars a line, every section on a new line.
+% Option 3 notation: every duration doubled (16th -> 8th, quarter -> half), so
+% each original bar is two bars here (4/4 -> two 4/4, 3/4 -> two 3/4). The
+% section-A trumpet is written in 6/8, one 6/8 bar against two low-brass bars;
+% every staff keeps its own bar lines, so a line crosses the staves only where
+% all of them have one.
+% Form A B A B A B A B A C (see Propreantepenultimatum.ly): A written out five
+% times for the tuba's countdown ending, boxed letters as in the Eris books,
+% four original bars a line, each section on a new line.
 form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \mark \default s1*4 \break s1*4 \break
-  \mark \default s1*4 \break s1*4 \break
-  \mark \default s1*4 \break s1*4
+  \tempo 2 = 100
+  % pass 1: shorter lines, room for the countdown words in bars 3-5 and 8
+  \mark #1 s1*4 \break s1*4 \break s1*8 \break
+  \grace s8 \mark #2 s1*2 s2.*2 s1*2 s2.*2 \break s1*2 s2.*2 s1*4 \break
+  \repeat unfold 3 {
+    \mark #1 s1*8 \break s1*8 \break
+    \grace s8 \mark #2 s1*2 s2.*2 s1*2 s2.*2 \break s1*2 s2.*2 s1*4 \break
+  }
+  \mark #1 s1*8 \break s1*8 \break
+  \mark #3 s1*8 \break s1*8
 }
+
+% \tempo is two things in 2.24: the printed mark (TempoChangeEvent) and
+% \set Score.tempoWholesPerMinute, which MIDI reads; drop both.
+#(define (tempo-bit? x)
+   (or (music-is-of-type? x 'tempo-change-event)
+       (eq? (ly:music-property x 'symbol) 'tempoWholesPerMinute)
+       (and (eq? (ly:music-property x 'name) 'ContextSpeccedMusic)
+            (let ((e (ly:music-property x 'element)))
+              (and (ly:music? e) (eq? (ly:music-property e 'symbol) 'tempoWholesPerMinute))))))
+#(define (no-tempo m) (music-filter (lambda (x) (not (tempo-bit? x))) m))
+noTempo = #(define-music-function (m) (ly:music?) (no-tempo m))
+% Drums: the parts' whole-bar rests (R) become plain rests here, split at the
+% bar lines; R running into B's grace-note downbeat trips per-staff timing.
+#(define (mm-to-rests m)
+   (music-map (lambda (x)
+     (if (music-is-of-type? x 'multi-measure-rest)
+         (make-music 'RestEvent 'duration (ly:music-property x 'duration))
+         x)) m))
+plainRests = #(define-music-function (m) (ly:music?) (mm-to-rests m))
+doubled = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 \noTempo #m #})
 
 \header {
   title = \markup \fontsize #-3 "Propreantepenultimatum"
@@ -48,17 +81,56 @@ form = {
   "Middle-school range (written):" "black = Grade 2,"
   \with-color #(x11-color 'darkorange) "orange = Grade 3 stretch,"
   \with-color #(x11-color 'red) "red = beyond Grade 3"
+  "   " \with-url #(string-append "file://" (getcwd) "/" (ly:parser-output-name) ".midi")
+    \with-color #(x11-color 'blue) \bold "▶ play MIDI"
 }
 
-\score {
+tptA = { \time 4/2 \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 \propre-high-A-six }
+
+propreScore = <<
   \new StaffGroup <<
-    \new Staff \with { instrumentName = "B♭ Tpt / Cl" shortInstrumentName = "B♭" }
-      << \form \msRange g f'' fis a'' { \transpose bes c' \propre-high } >>
-    \new Staff \with { instrumentName = "Tbn / Bar" shortInstrumentName = "Tbn" }
-      \msRange g, es' f, f' { \propre-mid }
-    \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
-      \msRange g,, es g,, f { \propre-bass }
+    \new Staff \with { instrumentName = "B♭ Tpt / Cl" shortInstrumentName = "B♭" midiInstrument = "trumpet" }
+      << \form \msRange g f'' fis a'' { \transpose bes c' { \clef treble \key d \minor
+           \repeat unfold 4 { \tptA \time 4/4 \doubled \propre-high-B }
+           \tptA \time 4/4 \doubled \propre-high-C \bar "|." } } >>
+    \new Staff \with { instrumentName = "Tbn / Bar" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
+      \msRange g, es' f, f' { \doubled \propre-mid }
+    \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
+      \msRange g,, es g,, f { \doubled \propre-bass }
+    \new Lyrics \with { \override LyricText.font-series = #'bold \override LyricText.extra-spacing-width = #'(-0.5 . 0.5) } { \shiftDurations #-1 #0 \propre-count }
+    \new Lyrics \with { \override LyricText.extra-spacing-width = #'(-0.5 . 0.5) } { \shiftDurations #-1 #0 \propre-words }
   >>
+  \new StaffGroup <<
+    \new DrumStaff \with { instrumentName = "Snare" shortInstrumentName = "S.D."
+      drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+      { \plainRests \doubled \propre-sn }
+    \new DrumStaff \with { instrumentName = "Bass Drum" shortInstrumentName = "B.D."
+      drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+      { \plainRests \doubled \propre-bd }
+  >>
+>>
+
+\score {
+  \propreScore
   \layout { indent = 22\mm short-indent = 10\mm
-    \context { \Staff \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 12) (minimum-distance . 11) (padding . 2)) } }
+    \context { \Score \remove Timing_translator }
+    \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
+      \remove Rest_engraver \consists Completion_rest_engraver }
+    \context { \DrumStaff \consists Timing_translator }
+    \context { \DrumVoice \remove Rest_engraver \consists Completion_rest_engraver }
+    \context { \Staff \consists Timing_translator
+      \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 12) (minimum-distance . 11) (padding . 2)) } }
+}
+
+% MIDI: click "▶ play MIDI" in the PDF (opens the .midi with the system player).
+% (bar checks are for the page; the MIDI pass, with per-staff meters, drops them)
+noBarChecks = #(define-music-function (m) (ly:music?)
+  (music-filter (lambda (x) (not (music-is-of-type? x 'bar-check))) m))
+\score {
+  \noBarChecks \unfoldRepeats \propreScore
+  \midi {
+    \context { \Score \remove Timing_translator }
+    \context { \Staff \consists Timing_translator }
+    \context { \DrumStaff \consists Timing_translator }
+  }
 }

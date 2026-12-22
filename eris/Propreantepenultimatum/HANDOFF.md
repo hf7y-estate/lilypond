@@ -22,7 +22,13 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 
 `eris/build.sh` builds only `*_Parts.ly`. The Spencer score isn't part of it.
 
-## Form (score bars, 2/2)
+## Form
+
+The whole piece is A A B A A B C A. Each A is its five passes (A1–A5, starting from the snare solo), B is the call-and-response below, and C is Spencer's closing long notes (his bars 17–24). The MIDI and the long score (`Propreantepenultimatum_Spencer-full.pdf`, 56 pages, 423 bars) play and print that whole form, written out. The one-page short score prints each section once.
+
+In B, the tuba and drums rest for its first four bars. The trombone's first low-block bars (audit bars 80 and 88) are four quarter notes, like the bass drum.
+
+## Sections (score bars, 2/2, as in the short score)
 
 | Section | Bars | Who plays |
 |---|---|---|

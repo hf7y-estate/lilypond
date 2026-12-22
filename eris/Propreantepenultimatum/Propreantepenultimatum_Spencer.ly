@@ -318,7 +318,7 @@ spencer-form-print = {
   \autoLineBreaksOff \tempo 2 = 100
   \mark \markup \box \pad-markup #0.3 \bold "A1–A4"
   s1*4 \numRepeats "3×" \set Score.currentBarNumber = #13 \break
-  s1*4 \numRepeats "4×"
+  s1*4  % no "4x": the cue box gives the passes
   \cueBox \markup \column {
     \line { \bold "1st" "time: snare" }
     \line { \bold "2nd" "time: tbn + sn" }

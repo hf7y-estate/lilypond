@@ -82,6 +82,13 @@ spencer-tbn-A = {
   g8 r8 r4 a2( |  % 7
   b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
 }
+% trombone A5 (score): d8 d r4 a2 | r2 e2 | r4. f8 r4 fis4-> | R1 |, three times,
+% then the A tail
+spencer-tbn-A-five = {
+  \repeat unfold 3 { d16 d r8 a4 r4 e4 | r8. f16 r8 fis8-> r2 | }  % 1-6
+  g8 r8 r4 a2( |  % 7
+  b4) r8 cis'8 cis'8 cis'16 cis' cis'8 cis'16 cis'16 |  % 8
+}
 
 spencer-tbn-B = {
   a2 gis2 |  % 9
@@ -310,7 +317,7 @@ spencerScore = <<
     \new Staff \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       << \graceSync { \clef treble \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A \spencer-tpt-one-B } \bar "|." } >>
     \new Staff \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
-      << \graceSync { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-B } } >>
+      << \graceSync { \clef bass \key d \minor \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A-five \spencer-tbn-B } } >>
     \new Staff \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
       << \graceSync { \clef bass \key d \minor \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tuba-A \spencer-tuba-B } } >>
   >>

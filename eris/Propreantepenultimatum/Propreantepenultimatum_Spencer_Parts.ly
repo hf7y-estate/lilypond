@@ -164,17 +164,17 @@ valveKey = \markup \small \column {
   \score { \new Staff { \clef treble \key d \minor \part \partWinds 2 } \layout { \partLayout } } }
 \book { \bookOutputSuffix "Ww-3" \header { instrument = "Winds 3" }
   \score { \new Staff { \clef treble \key d \minor \part \partWinds 3 } \layout { \partLayout } } }
-\book { \bookOutputSuffix "Tpt-1" \header { instrument = "Trumpets 1 (B♭)" }
+\book { \bookOutputSuffix "Tpt-1" \header { instrument = "Trumpet 1 (B♭)" }
   \markup \valveKey
   \score { \new Staff \with \valveStaff { \part \transpose bes c' { \tempo 2 = 100 \form-tptOne \bar "|." } }
     \layout { \valveLayout } } }
-\book { \bookOutputSuffix "Tpt-2" \header { instrument = "Trumpets 2 (B♭)" }
+\book { \bookOutputSuffix "Tpt-2" \header { instrument = "Trumpet 2 (B♭)" }
   \markup \valveKey
   \score { \new Staff \with \valveStaff { \part \transpose bes c' \partTptTwo }
     \layout { \valveLayout } } }
-\book { \bookOutputSuffix "Tbn" \header { instrument = "Trombones" }
+\book { \bookOutputSuffix "Tbn" \header { instrument = "Trombone" }
   \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \part \form-tbn \bar "|." } \layout { \partLayout } } }
-\book { \bookOutputSuffix "Tuba" \header { instrument = "Tubas" }
+\book { \bookOutputSuffix "Tuba" \header { instrument = "Tuba" }
   \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \part \form-tuba \bar "|." } \layout { \partLayout } } }
 \book { \bookOutputSuffix "Perc" \header { instrument = "Percussion" }
   \score { \new StaffGroup <<

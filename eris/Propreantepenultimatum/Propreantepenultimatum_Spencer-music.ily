@@ -381,22 +381,22 @@ spencerScore = <<
       << \sixBars { \clef treble \key d \minor \keepWithTag #'score \formWinds 2 } >>
     \new Staff = "Ww 3" \with { instrumentName = "Winds 3" shortInstrumentName = "Ww 3" midiInstrument = "clarinet" }
       << \sixBars { \clef treble \key d \minor \keepWithTag #'score \formWinds 3 } >>
-    \new Staff = "Trumpet 2" \with { instrumentName = "Trumpets 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
+    \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
       << \sixBarsTpt { \clef treble \key d \minor \keepWithTag #'score \form-tptTwo } >>
-    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpets 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
+    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       { \clef treble \key d \minor \form-tptOne \bar "|." }
-    \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
+    \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
       { \clef bass \key d \minor \form-tbn }
-    \new Staff = "Tuba" \with { instrumentName = "Tubas" shortInstrumentName = "Tba" midiInstrument = "tuba" }
+    \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
       { \clef bass \key d \minor \form-tuba }
   >>
   \new StaffGroup <<
-    \new DrumStaff = "Cymbal" \with { instrumentName = "Cymbals" shortInstrumentName = "Cym" }
+    \new DrumStaff = "Cymbal" \with { instrumentName = "Cymbal" shortInstrumentName = "Cym" }
       { \form-cym }
-    \new DrumStaff = "Snare" \with { instrumentName = "Snares" shortInstrumentName = "S.D." }
+    \new DrumStaff = "Snare" \with { instrumentName = "Snare" shortInstrumentName = "S.D." }
       << \spencer-form \form-snare >>
     \new Lyrics { \shiftDurations #-1 #0 \spencer-words }
-    \new DrumStaff = "Kick" \with { instrumentName = "Bass Drums / Toms" shortInstrumentName = "B.D." }
+    \new DrumStaff = "Kick" \with { instrumentName = "Bass Drum / Tom" shortInstrumentName = "B.D." }
       { \form-kick }
   >>
 >>
@@ -423,11 +423,12 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 bracedPairSpacing = #'((basic-distance . 7.5) (minimum-distance . 6.5) (padding . 1))
 % Ragged left: each score is indented just enough for its names (and brace).
 % The names are measured here, so the indents follow any change to them.
-nameTbnA = "Trombones"
-nameWwA = \markup \center-column { "Winds" "Trumpets 2" }
-nameTptA = "Trumpets 1"
-nameTbaA = \markup \center-column { "Tubas" "Bass Drums" }
-nameHighB = \markup \center-column { "Trumpets" "Winds" }
+nameSnA = "Snare"
+nameTbnA = "Trombone"
+nameWwA = \markup \center-column { "Winds" "Trumpet 2" }
+nameTptA = "Trumpet 1"
+nameTbaA = \markup \center-column { "Tuba" "Bass Drum" }
+nameHighB = \markup \center-column { "Trumpet" "Winds" }
 #(define (name-width m)  ; in staff spaces
    (interval-length
      (ly:stencil-extent
@@ -436,7 +437,7 @@ nameHighB = \markup \center-column { "Trumpets" "Winds" }
 #(define (names-indent-mm . entries)  ; entries: (markup . room for brace/gap, in staff spaces)
    (* (apply max (map (lambda (e) (+ (name-width (car e)) (cdr e))) entries))
       (/ (* 17 1/4 25.4) 72.27)))
-indentA = #(names-indent-mm (cons nameTbnA 1.2) (cons nameWwA 1.2) (cons nameTptA 2.6) (cons nameTbaA 2.6))
+indentA = #(names-indent-mm (cons nameSnA 1.2) (cons nameTbnA 1.2) (cons nameWwA 1.2) (cons nameTptA 2.6) (cons nameTbaA 2.6))
 indentB = #(names-indent-mm (cons nameHighB 2))
 shortIndentB = #(names-indent-mm (cons "Tbn" 2.6) (cons "Tba" 2.6))
 indentC = #(names-indent-mm (cons "All" 2.6))
@@ -465,8 +466,8 @@ smallMarkEnd = #(define-music-function (down lines) (number? markup-list?)
      \textEndMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
        \translate #(cons 6 (- down)) \general-align #X #RIGHT \general-align #Y #DOWN \smallMarkText #lines #})
 % A's staves are in the order they come in, top to bottom (trumpet 1 and tuba,
-% both in at a5, share a brace). The snares' first four bars are a system of
-% their own above (spencerPrintSnare); the cue list beside A's last system gives a1-a5.
+% both in at a5, share a brace). The snare is the top line of both systems;
+% the cue list beside A's last system gives a1-a5.
 % one row of the cue list: the pass in a fixed-width column, then its lines
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
   (interpret-markup layout props
@@ -475,11 +476,11 @@ smallMarkEnd = #(define-music-function (down lines) (number? markup-list?)
 #(define-markup-command (paddedColumn layout props pad args) (number? markup-list?)
   (stack-stencils Y DOWN pad (interpret-markup-list layout props args)))
 cueList = \markup \small \override #'(baseline-skip . 2.3) \paddedColumn #3.4 {
-  \cueRow "1" \column { "Snares" }
-  \cueRow "2" \column { "+ Trombones" }
+  \cueRow "1" \column { "Snare" }
+  \cueRow "2" \column { "+ Trombone" }
   \cueRow "3" \column { "+ Winds" }
-  \cueRow "4" \column { "+ Trumpets 2" "− Snares" }
-  \cueRow "5" \column { "+ Snares" "+ Trumpets 1" "+ Tubas" "+ Bass Drums" } }
+  \cueRow "4" \column { "+ Trumpet 2" "− Snare" }
+  \cueRow "5" \column { "+ Snare" "+ Trumpet 1" "+ Tuba" "+ Bass Drum" } }
 % after A's second system: A is played five times (a1-a5), a big repeat sign
 % with "5×" over it, in the watermark grey
 bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold "5×" \vspace #0.4 \concat {
@@ -542,22 +543,10 @@ spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #8
 % A and B print as two scores, so A's short second line can be ragged.
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % no bracket at the system start: only trumpets 1 and tubas are braced
-% A's first system: the snares alone (a1), their first four bars, three times;
-% the A watermark and the tempo sit here, and the systems below continue A
-spencerPrintSnare = << \new DrumStaff = "Snare" \with {
-    instrumentName = "Snares"
-    drumStyleTable = #percussion-style
-    \override StaffSymbol.line-count = #1
-  } {
-  \sectionWatermarkRaised "A" #indentA #5
-  \cut \spencerDrums { \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | } }
-  % room before the end repeat, so the 4× sits over the bar line alone
-  \once \override Score.BarLine.extra-spacing-width = #'(-5 . 0)
-  \tweak outside-staff-priority ##f \tweak Y-offset #2.6 \numRepeats "4×"
-}
-  % (no words in the short score)
->>
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
+  \new DrumStaff = "Snare" \with { instrumentName = \nameSnA
+      drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+    { \sectionWatermark "A" #indentA \cut \spencerDrums \spencer-snare-A }
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
@@ -579,9 +568,9 @@ spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:
       << $form { \clef treble \key d \minor \cut \partCombine $tptOne $tptTwo } >>
     \new GrandStaff <<  % trombones and tubas braced
       % they first show on B's second system, which takes the short name
-      \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Tbn" \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
+      \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
         { \clef bass \key d \minor \cut $tbn }
-      \new Staff = "Tuba" \with { instrumentName = "Tubas" shortInstrumentName = "Tba" }
+      \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
         { \clef bass \key d \minor \cut $tuba }
     >>
   >> #})

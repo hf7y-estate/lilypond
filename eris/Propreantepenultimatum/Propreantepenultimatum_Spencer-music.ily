@@ -310,8 +310,8 @@ spencer-tuba-B-print-two = {  % B's systems 3-4
   d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % score 96: c4 d8 c c4 d8 c, as A bar 4
 }
 spencer-tuba-B-print = { \spencer-tuba-B-print-one \spencer-tuba-B-print-two }
-% winds and trumpet 2 on one staff, as chords (short score): trumpet 2 doubles the bottom note
-spencer-winds-tpt-print = { \repeat volta 3 { \numberFirstChord \winds-body } \keepWithTag #'score \windsTail }
+% winds and trumpet 2 on one staff, as chords (short score), stems up: trumpet 2 doubles the bottom note
+spencer-winds-tpt-print = { \stemUp \repeat volta 3 { \numberFirstChord \winds-body } \keepWithTag #'score \windsTail }
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
 sixBarsOneA = { s1*30 \repeat unfold 3 { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 } }
@@ -526,7 +526,7 @@ spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #8
                    (let* ((x (+ (sx s) (/ th 2)))
                           (y (+ (car pos) (* slope (- x x0)))))
                      (ly:stencil-add acc
-                       (make-filled-box-stencil (cons (- x th) x) (cons (- y 1.3) y)))))
+                       (make-filled-box-stencil (cons (- x th) x) (cons (- y 1.95) y)))))
                  st bare)))))
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
 % with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).

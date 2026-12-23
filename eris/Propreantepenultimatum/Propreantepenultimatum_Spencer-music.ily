@@ -445,13 +445,10 @@ spencer-form-print-A = {
   \autoLineBreaksOff
   \sectionWatermarkRaised "A" #30 #6 \tempo 2 = 100
   % a1 is the snare alone: said in words above the first system, inside the A
-  % "Snares" centred over the column of staff names, "start" right after it
   \once \override Score.TextMark.break-align-symbols = #'(left-edge)
   \once \override Score.TextMark.self-alignment-X = #LEFT
-  \once \override Score.TextMark.outside-staff-priority = ##f
-  \once \override Score.TextMark.X-offset = #-10.6
-  \once \override Score.TextMark.Y-offset = #5.5  % level with the tempo mark
-  \textMark \markup \concat { \center-align "Snares" " start" }
+  \once \override Score.TextMark.outside-staff-priority = #1500
+  \textMark \markup \fontsize #3 \italic "Snares start"
   s1*4 \numRepeats "3×" \break
   % the short line spaced out to about the width of the first line's bars
   \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine

@@ -19,7 +19,7 @@ cd ~/Documents/Projects/lilypond/eris/Propreantepenultimatum
 | `./spencer.sh mp3` | build and write `Propreantepenultimatum_Spencer.mp3` |
 | `./spencer.sh bars` | the sections with their full-score bars and start times |
 
-FROM is a section (`A1`–`A5` for the first A's passes, `B`, `A2nd`, `B2nd`, `C`, `Alast`), a full-score bar (`b120`) or seconds (`95`). The section table in `spencer.sh` assumes the form A A B A B C A; change it there if the form changes.
+FROM is a section (`a1`–`a5` for the first A's passes, `B`, `A2nd`, `B2nd`, `C`, `Alast`), a full-score bar (`b120`) or seconds (`95`). The section table in `spencer.sh` assumes the form A A B A B C A; change it there if the form changes.
 
 ## Where things are in the .ly
 

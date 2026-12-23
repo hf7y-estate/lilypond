@@ -389,14 +389,15 @@ spencer-form-print-B = {
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 spencerPrintA = \new StaffGroup <<
   % drums are not printed (the cue box names them; the MIDI plays them)
-  \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" }
+  \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" }
     << \spencer-form-print-A \midBarsTop { \clef treble \key d \minor \cut \spencer-tpt-one-A } >>
   % winds and trumpet 2 on one staff, one voice
-  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Trumpet 2" } }
+  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Trumpet 2" }
+                               shortInstrumentName = \markup \center-column { "Ww" "Tpt 2" } }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
-  \new Staff = "Trombone" \with { instrumentName = "Trombone" }
+  \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
     { \clef bass \key d \minor \cut \spencer-tbn-A }
-  \new Staff = "Tuba" \with { instrumentName = "Tuba" }
+  \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
     { \clef bass \key d \minor \cut \spencer-tuba-A }
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
@@ -455,7 +456,7 @@ spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
         \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
         \null } }
 }
-\score { \spencerPrintA \layout { \spencerPrintLayout indent = 20\mm ragged-last = ##t short-indent = 0 } }
+\score { \spencerPrintA \layout { \spencerPrintLayout indent = 20\mm ragged-last = ##t short-indent = 12\mm } }  % short names on the 2nd system
 \score { \spencerPrintB \layout { \spencerPrintLayout } }  % short names on every system
 % C on the page: Spencer's closing long notes as four held chords on one grand
 % staff, one system, justified: each chord held over two bars in a 2x repeat

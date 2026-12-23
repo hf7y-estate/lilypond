@@ -43,10 +43,10 @@ In B, the tuba and drums rest for its first four bars. The trombone's first low-
 
 Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A's short second line can stay ragged):
 - **No snare line:** the snare loop is not printed (the cue box names the snare; the MIDI plays it). The tempo mark and the "A" letter sit on the first A system.
-- **Section letters:** a big grey "A" and "B", drawn as watermarks in the left margin at the top of each section (`sectionWatermark`). They sit behind the notation and take no space; with and without them, the instrument names land in the same places. A letter must not reach above its own section's first staff, because an earlier system would be covered.
-- **C** prints after B as one justified system, with no names and no indent: a grand staff of four held chords, each tied over two bars inside a 2× repeat, 8 bars in all (trumpets 1 and 2 above, trombone and tuba below).
+- **Section letters:** a big grey "A", "B" and "C", drawn as watermarks in the left margin at the top of each section (`sectionWatermark letter indent`). They sit behind the notation and take no space. Each call passes its score's indent in mm (A 20, B and C 12) so the letters line up vertically on the page. A letter must not reach above its own section's first staff, because an earlier system would be covered.
+- **C** prints after B as one justified system, named "All" with a 12 mm indent: a grand staff of four held chords, each tied over two bars inside a 2× repeat, 8 bars in all, ending on a repeat (trumpets 1 and 2 above, trombone and tuba below).
 - **Staff size** is 17 (Global.ly's default is 20), so the whole short score, C included, fits on page 1.
-- **Names and outlines:** A's first system has full instrument names; B has short names on every system; C has no names and no indent. Names, braces, clefs and notes have a white outline where they sit on a grey letter. They are drawn below the staff lines (layer -1) and above the letters (-5), so the outline never cuts a staff line.
+- **Names and outlines:** A's first system has full instrument names; B has short names on every system; C is named "All". Names, braces, clefs, accidentals, rests, beams, ties and slurs have a white outline where they sit on a grey letter, drawn below the staff lines (layer -1) and above the letters (-5). Note heads and stems have no outline: on layer -1 the staff lines ran over them.
 - **A1–A5** share their music, so the page prints them once, on two systems: 4 bars, then 3. The short second line is ragged, with the cue box to its right.
   - bars 1–4 under a 3× repeat, then bars 13–15, then a double bar. Sections repeat as a rule, so there's no repeat sign at the end.
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.
@@ -56,7 +56,7 @@ Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A
 - **Staves:**
   - Trumpet 1.
   - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). Phrase ends tie over.
-  - Staff names are short (Tpt 1, Ww / Tpt 2, Tbn, Tba), with a 10 mm indent. Section boxes are smaller and set to the left. End repeats are a plain `:|.`, not `Global.ly`'s bracketed `:|]`.
+  - Staff names are short (Tpt 1, Ww / Tpt 2, Tbn, Tba), with a 10 mm indent. Section boxes are smaller and set to the left. Repeats are plain (`.|:`, `:|.`, `:|.|:`), not `Global.ly`'s bracketed `[|:`, `:|]`, `:|][|:`.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
   - Tuba.
   - No drum staff: the cue box names the drums, and the MIDI plays them.

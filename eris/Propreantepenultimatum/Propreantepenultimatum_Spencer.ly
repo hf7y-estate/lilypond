@@ -333,13 +333,16 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 % Section letters as watermarks: big grey letters drawn under the staff
 % lines and notes, at the upper left of the section in the margin, taking no space. It must
 % not reach above its own first staff: an earlier system would be covered.
-sectionWatermark = #(define-music-function (letter) (string?)
+% INDENT is the score's indent in mm: the mark is placed from the staff's left
+% edge, so subtracting the indent lines the letters up on the page.
+watermarkStaffSpaceMm = #(/ (* 17/4 25.4) 72.27)  % one staff space at staff size 17
+sectionWatermark = #(define-music-function (letter indent) (string? number?)
   #{ \once \override Score.RehearsalMark.layer = #-5
      \once \override Score.RehearsalMark.outside-staff-priority = ##f
      \once \override Score.RehearsalMark.break-align-symbols = #'(left-edge)
      \once \override Score.RehearsalMark.self-alignment-X = #LEFT
      \mark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
-       \translate #'(-16 . -30)
+       \translate #(cons (- -16 (/ (- indent 12) watermarkStaffSpaceMm)) -30)
        \with-color #(x11-color 'grey85)
        \fontsize #18 \bold #letter #})
 % Box and staff names share one vocabulary: snare (S.D.), trombone (Tbn),
@@ -354,7 +357,7 @@ cueBoxY = #-18.5  % the middle of A's second system, in staff spaces below its t
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \sectionWatermark "A" \tempo 2 = 100
+  \sectionWatermark "A" #20 \tempo 2 = 100
   s1*4 \numRepeats "3×" \break
   % the short line spaced out to about the width of the first line's bars
   \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
@@ -374,7 +377,7 @@ spencer-form-print-A = {
 spencer-form-print-B = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \sectionWatermark "B"
+  \sectionWatermark "B" #12
   % B: high and low trade 4-bar blocks, one system each, the first three ending in a half bar (84, 88, 92); 96 is a full bar on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*4
 }
@@ -419,17 +422,15 @@ spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
       \override Clef.whiteout = #3 \override Clef.whiteout-style = #'outline \override Clef.layer = #-1
       \override KeySignature.whiteout = #3 \override KeySignature.whiteout-style = #'outline \override KeySignature.layer = #-1
       \override TimeSignature.whiteout = #3 \override TimeSignature.whiteout-style = #'outline \override TimeSignature.layer = #-1
-      \override NoteHead.whiteout = #3 \override NoteHead.whiteout-style = #'outline \override NoteHead.layer = #-1
       \override Accidental.whiteout = #3 \override Accidental.whiteout-style = #'outline \override Accidental.layer = #-1
       \override Rest.whiteout = #3 \override Rest.whiteout-style = #'outline \override Rest.layer = #-1
       \override MultiMeasureRest.whiteout = #3 \override MultiMeasureRest.whiteout-style = #'outline \override MultiMeasureRest.layer = #-1
       \override Dots.whiteout = #3 \override Dots.whiteout-style = #'outline \override Dots.layer = #-1
-      \override Stem.whiteout = #3 \override Stem.whiteout-style = #'outline \override Stem.layer = #-1
       \override Beam.whiteout = #3 \override Beam.whiteout-style = #'outline \override Beam.layer = #-1
       \override Flag.whiteout = #3 \override Flag.whiteout-style = #'outline \override Flag.layer = #-1
       \override Tie.whiteout = #3 \override Tie.whiteout-style = #'outline \override Tie.layer = #-1
       \override Slur.whiteout = #3 \override Slur.whiteout-style = #'outline \override Slur.layer = #-1 }
-    \context { \Score endRepeatBarType = #":|." }  % no flared bracket (Global.ly sets :|])
+    \context { \Score startRepeatBarType = #".|:" endRepeatBarType = #":|." doubleRepeatBarType = #":|.|:" }  % plain repeats, no flared brackets (Global.ly sets [|: :|] :|][|:)
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
       \remove Rest_engraver \consists Completion_rest_engraver }
@@ -458,21 +459,21 @@ spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
 \score { \spencerPrintB \layout { \spencerPrintLayout } }  % short names on every system
 % C on the page: Spencer's closing long notes as four held chords on one grand
 % staff, one system, justified: each chord held over two bars in a 2x repeat
-% (trumpets above, trombone and tuba below); no names
-spencerPrintC = \new PianoStaff
+% (trumpets above, trombone and tuba below); named All
+spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
-  \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C"
+  \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C" #12
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }
-    \repeat volta 2 { <es' c''>1~ q1 } \bar "|." }
+    \repeat volta 2 { <es' c''>1~ q1 } }
   \new Staff { \clef bass \key d \minor \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }
     \repeat volta 2 { <d, a>1~ q1 }
     \repeat volta 2 { <es, bes>1~ q1 }
-    \repeat volta 2 { <f, g>1~ q1 } \bar "|." }
+    \repeat volta 2 { <f, g>1~ q1 } }
 >>
-\score { \spencerPrintC \layout { \spencerPrintLayout indent = 0 ragged-right = ##f } }  % one justified system
+\score { \spencerPrintC \layout { \spencerPrintLayout ragged-right = ##f } }  % one justified system, named All
 
 \score { \unfoldRepeats \spencerScore \midi { } }
 

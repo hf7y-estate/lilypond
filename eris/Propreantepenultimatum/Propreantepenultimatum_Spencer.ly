@@ -15,7 +15,7 @@
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat,
 % F-sharp -> closed hi-hat.
 \include "../Global.ly"
-#(set-global-staff-size 18)  % C may run onto page 2
+#(set-global-staff-size 17)  % one page, C included
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "raw potato" }
 
@@ -353,7 +353,8 @@ spacingSecondLine = #1.9  % tuned by eye against the first line
 cueBoxY = #-18.5  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
-  \autoLineBreaksOff  % the tempo is on the snare system above
+  \autoLineBreaksOff
+  \sectionWatermark "A" \tempo 2 = 100
   s1*4 \numRepeats "3×" \break
   % the short line spaced out to about the width of the first line's bars
   \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
@@ -453,42 +454,25 @@ spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
         \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
         \null } }
 }
-% the snare's loop, on its own line above A: it plays passes 1-3, not the 4th
-spencerPrintSnare = \new DrumStaff \with { instrumentName = "Snare"
-    drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-  { \sectionWatermark "A" \tempo 2 = 100
-    \cut \spencerDrums {
-      \repeat volta 4 {
-        e,16 e, r8 e,4 r4 e,4 |
-        r8. e,16 r8 e,8
-        % the ultimatum bar: passes 1-3, not the 4th
-        \set Score.repeatCommands = #`((volta ,#{ \markup \normal-text \bold "1–3 not 4" #}))
-        e,8 e,16 e, e,8 e,16 e,16 |
-        \set Score.repeatCommands = #'((volta #f))
-      }
-    }
-    \numRepeats "4×"
-  }
-\score { \spencerPrintSnare \layout { \spencerPrintLayout ragged-last = ##f ragged-right = ##f } }  % justified
 \score { \spencerPrintA \layout { \spencerPrintLayout indent = 20\mm ragged-last = ##t short-indent = 0 } }
 \score { \spencerPrintB \layout { \spencerPrintLayout } }  % short names on every system
 % C on the page: Spencer's closing long notes as four held chords on one grand
-% staff, each written once in a 4x repeat, tied over (trumpets above, trombone
-% and tuba below); no names
+% staff, one system, justified: each chord held over two bars in a 2x repeat
+% (trumpets above, trombone and tuba below); no names
 spencerPrintC = \new PianoStaff
 <<
   \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C"
-    \repeat volta 4 { <cis' es''>1\laissezVibrer } \numRepeats "4×"
-    \repeat volta 4 { <d' d''>1\laissezVibrer } \numRepeats "4×"
-    \repeat volta 4 { <cis' es''>1\laissezVibrer } \numRepeats "4×"
-    \repeat volta 4 { <es' c''>1\laissezVibrer } \numRepeats "4×" \bar "|." }
+    \repeat volta 2 { <cis' es''>1~ q1 }
+    \repeat volta 2 { <d' d''>1~ q1 }
+    \repeat volta 2 { <cis' es''>1~ q1 }
+    \repeat volta 2 { <es' c''>1~ q1 } \bar "|." }
   \new Staff { \clef bass \key d \minor \time 2/2
-    \repeat volta 4 { <es, bes>1\laissezVibrer }
-    \repeat volta 4 { <d, a>1\laissezVibrer }
-    \repeat volta 4 { <es, bes>1\laissezVibrer }
-    \repeat volta 4 { <f, g>1\laissezVibrer } \bar "|." }
+    \repeat volta 2 { <es, bes>1~ q1 }
+    \repeat volta 2 { <d, a>1~ q1 }
+    \repeat volta 2 { <es, bes>1~ q1 }
+    \repeat volta 2 { <f, g>1~ q1 } \bar "|." }
 >>
-\score { \spencerPrintC \layout { \spencerPrintLayout indent = 0 } }  % each chord held: once, in a 4x repeat
+\score { \spencerPrintC \layout { \spencerPrintLayout indent = 0 ragged-right = ##f } }  % one justified system
 
 \score { \unfoldRepeats \spencerScore \midi { } }
 

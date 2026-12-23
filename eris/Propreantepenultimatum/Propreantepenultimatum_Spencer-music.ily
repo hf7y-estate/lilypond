@@ -425,7 +425,7 @@ watermarkGrey = #(x11-color 'grey85)
 % one row of the cue list: the pass in a fixed-width column, then its lines
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
   (interpret-markup layout props
-    #{ \markup \line { \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num #desc } #}))
+    #{ \markup \line { \vcenter \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
 cueList = \markup \small \override #'(baseline-skip . 2.3) \column {
   \cueRow "A1" \column { "Snares" } \vspace #0.7
   \cueRow "A2" \column { "+ Trombone" } \vspace #0.7
@@ -439,7 +439,7 @@ bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bo
   \hspace #1.2 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
   \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 } }
 spacingSecondLine = #1.9  % tuned by eye against the first line
-repeatSignY = #-17  % the middle of A's second system, in staff spaces below its top staff
+repeatSignY = #-20  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff

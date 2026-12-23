@@ -1,6 +1,6 @@
 # Propreantepenultimatum: handoff
 
-Status: Spencer's version is cleaned up and in cut time. **It hasn't been sent to Spencer.** The email is drafted in `EMAIL-spencer.md`.
+Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12-22 (short score PDF + full-form MIDI).
 
 ## Files (this folder)
 

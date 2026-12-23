@@ -455,8 +455,8 @@ sectionWatermark = #(define-music-function (letter indent) (string? number?)
   #{ \sectionWatermarkRaised #letter #indent #0 #})
 watermarkGrey = #(x11-color 'grey85)
 % A's staves are in the order they come in, top to bottom (trumpet 1 and tuba,
-% both in at a5, share a brace). The snare is not printed: "Snares start" above the
-% first system is a1; the cue list beside the second system gives a2-a5.
+% both in at a5, share a brace). The snares' first four bars are a system of
+% their own above (spencerPrintSnare); the cue list beside A's last system gives a1-a5.
 % one row of the cue list: the pass in a fixed-width column, then its lines
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
   (interpret-markup layout props
@@ -481,13 +481,6 @@ repeatSignY = #-20  % the middle of A's second system, in staff spaces below its
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \sectionWatermarkRaised "A" #indentA #6 \tempo 2 = 100
-  % a1 is the snare alone: said in words above the first system, inside the A
-  \once \override Score.TextMark.break-align-symbols = #'(left-edge)
-  \once \override Score.TextMark.self-alignment-X = #LEFT
-  \once \override Score.TextMark.outside-staff-priority = #1500
-  \once \override Score.TextMark.outside-staff-padding = #2.5  % clear of the tempo mark
-  \textMark \markup \fontsize #3 \italic "Snares start"
   s1*4 \numRepeats "3×" \break
   % bar numbers as in the written-out form: the first line is bars 1-4 three times
   \set Score.currentBarNumber = #13
@@ -538,6 +531,17 @@ spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #8
 % A and B print as two scores, so A's short second line can be ragged.
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % no bracket at the system start: only trumpets 1 and tubas are braced
+% A's first system: the snares alone (a1), their first four bars, three times;
+% the A watermark and the tempo sit here, and the systems below continue A
+spencerPrintSnare = \new DrumStaff \with {
+    instrumentName = "Snares"
+    drumStyleTable = #percussion-style
+    \override StaffSymbol.line-count = #1
+  } {
+  \sectionWatermarkRaised "A" #indentA #5 \tempo 2 = 100
+  \cut \spencerDrums { \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | } }
+  \numRepeats "3×"
+}
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>

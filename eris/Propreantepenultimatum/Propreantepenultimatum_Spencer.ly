@@ -24,6 +24,7 @@
         \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
         \null } }
 }
+\score { \spencerPrintSnare \layout { \spencerPrintLayout indent = #(* indentA mm) ragged-right = ##f } }  % A's first system: snares alone
 \score { \spencerPrintA \layout { \spencerPrintLayout indent = #(* indentA mm) ragged-last = ##t short-indent = 2.5\mm } }  % names on the first system only
 \score { \spencerPrintB \layout { \spencerPrintLayout indent = #(* indentB mm) short-indent = #(* shortIndentB mm) } }  % B's systems 1-2, long names
 \score { \spencerPrintBTwo \layout { \spencerPrintLayout indent = 2.5\mm short-indent = 2.5\mm \context { \Staff \omit InstrumentName } } }  % B's systems 3-4, no names

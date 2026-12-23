@@ -16,7 +16,7 @@
 \include "Propreantepenultimatum_Spencer-music.ily"
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato"
-          subtitle = \markup \fontsize #-6 "Form: A A B A B C A" }
+          subtitle = \markup \fontsize #-6 "Form: A B C A B C" }
 
 \paper {
   % Global.ly's page headers without its "2026" watermark (as in the short score)
@@ -107,15 +107,14 @@ partWindsA = #(define-music-function (p) (integer?)
      \windsPass #p 3 \windsPass #p 4 \windsPass #p 5 #})
 partWindsB = { \tempo 2 = 100 \partMark "B" \B-winds }
 partWinds = #(define-music-function (p) (integer?)
-  #{ \partWindsA #p \partWindsA #p \partWindsB \partWindsA #p \partWindsB
-     \tempo 2 = 100 \partMark "C" \C-winds \partWindsA #p \bar "|." #})
+  #{ \partWindsA #p \partWindsB \tempo 2 = 100 \partMark "C" \C-winds
+     \partWindsA #p \partWindsB \tempo 2 = 100 \partMark "C" \C-winds \bar "|." #})
 % trumpet 2: A in 6/8 too (it plays Ww 1's line in a4 and a5)
 partTptTwoA = {
   \tempo \markup { \concat { \general-align #Y #DOWN \note {4.} #UP " = 50" } }
   \partMark "a1" \partTacetSix \partMark "a2" \partTacetSix \partMark "a3" \partTacetSix
   \tptTwoPass 4 \tptTwoPass 5 }
-partTptTwo = { \partTptTwoA \partTptTwoA \tempo 2 = 100 \partMark "B" \B-tptTwo \partTptTwoA
-  \tempo 2 = 100 \partMark "B" \B-tptTwo \tempo 2 = 100 \partMark "C" \C-tptTwo \partTptTwoA \bar "|." }
+partTptTwo = { \repeat unfold 2 { \partTptTwoA \tempo 2 = 100 \partMark "B" \B-tptTwo \tempo 2 = 100 \partMark "C" \C-tptTwo } \bar "|." }
 
 % ---- trumpets: fingerings only, at a height that follows the pitch ------------
 % B-flat trumpet, written pitch. No note heads, stems, beams or staff lines:

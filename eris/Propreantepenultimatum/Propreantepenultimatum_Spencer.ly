@@ -5,7 +5,7 @@
 #(set-global-staff-size 17)  % one page, C included
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato"
-          subtitle = \markup \fontsize #-6 "Form: A A B A B C A" }
+          subtitle = \markup \fontsize #-6 "Form: A B C A B C" }
 
 % one page: tighter spacing between systems and between the A and B scores
 \paper {
@@ -34,7 +34,7 @@
 % (Propreantepenultimatum_Spencer-full.pdf)
 \book {
   \bookOutputSuffix "full"
-  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A A B A B C A" composer = "Rapa Tato" }
+  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A B C A B C" composer = "Rapa Tato" }
   \score {
     \unfoldRepeats \keepWithTag #'score \spencerScore
     \layout { indent = 20\mm short-indent = 10\mm

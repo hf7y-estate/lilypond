@@ -11,7 +11,7 @@ Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12
 | `Propreantepenultimatum_Spencer_Parts.ly` | The parts, from the same `.ily`: `_Parts-Ww-1/2/3`, `-Tpt-1/2`, `-Tbn`, `-Tuba`, `-Perc.pdf` | yes |
 | `propreantepenultimatum.xml` | Spencer's original MusicXML export | yes |
 | `Propreantepenultimatum.ly`, `_Parts.ly`, `_All.ly` | The earlier arrangement (A1–A5 countdown) with its parts and score | yes |
-| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 1 page; MIDI of the whole form (Ww 1–3 on their own tracks); audio, 6:56 (FluidR3_GM: clarinet for winds, trumpet, trombone, tuba, Standard kit on channel 10) | no (ignored) |
+| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 1 page; MIDI of the whole form (Ww 1–3 on their own tracks); audio, 4:17 (FluidR3_GM: clarinet for winds, trumpet, trombone, tuba, Standard kit on channel 10) | no (ignored) |
 
 ## Rebuild
 
@@ -21,7 +21,7 @@ Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12
 
 ## Form
 
-The whole piece is A A B A B C A. Each A is its five passes (A1–A5, starting from the snare solo), B is the call-and-response below, and C is Spencer's closing long notes (his bars 17–24). The MIDI and the long score (`Propreantepenultimatum_Spencer-full.pdf`, 46 pages, 348 bars) play and print that whole form, written out. The one-page short score prints each section once.
+The whole piece is A B C A B C. Each A is its five passes (A1–A5, starting from the snare solo), B is the call-and-response below, and C is Spencer's closing long notes (his bars 17–24). The MIDI and the long score (`Propreantepenultimatum_Spencer-full.pdf`, 28 pages, 208 bars) play and print that whole form, written out. The one-page short score prints each section once.
 
 In A5, the bass drum plays the tuba's rhythm in the tail's first two bars (full score 73–74: bd8 bd4. r2 | bd8 bd4. r4. bd8). In C, it plays bd4 bd bd bd | bd2 r2 | bd4 bd bd bd | bd4 bd bd2, four times, bass drum only.
 
@@ -44,12 +44,12 @@ Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A
 - **C** prints after B as one justified system, named "All" with a 12 mm indent: a grand staff of four held chords, each tied over two bars inside a 2× repeat, 8 bars in all, ending on a repeat (trumpets 1 and 2 above, trombone and tuba below).
 - **Staff size** is 17 (Global.ly's default is 20), so the whole short score, C included, fits on page 1.
 - **Names and outlines:** A's first system has the entry names above and its second short ones (Tbn, Ww / Tpt 2, Tpt 1, Tba); B has short names on every system; C is named "All". Names, braces, clefs, accidentals, rests, beams, ties and slurs have a white outline where they sit on a grey letter, drawn below the staff lines (layer -1) and above the letters (-5). Note heads and stems have no outline: on layer -1 the staff lines ran over them.
-- **A1–A5** share their music, so the page prints them once, on two systems: 4 bars, then 3. The short second line is ragged; to its right a big grey repeat sign (play A again: A A) and the cue list. Under the end of B's last system, "to A" in the watermark grey.
+- **A1–A5** share their music, so the page prints them once, on two systems: 4 bars, then 3. The short second line is ragged; to its right a big grey repeat sign with "5×" over it (A is five passes) and the cue list.
   - bars 1–4 under a 3× repeat, then bars 13–15, then a double bar. Sections repeat as a rule, so there's no repeat sign at the end.
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.
   - Bars keep their old numbers (1–4, 13–15) in the source, but no numbers are printed.
   - The winds' last 6/8 bar keeps only its first half, marked 3/8.
-- **Cue list** (no box, right of A's second system): a2 + Trombone; a3 + Winds; a4 + Trumpet 2 / − Snare; a5 + Snare / + Trumpet 1 / + Tuba / + Bass Drum. The winds' first chord has its note heads numbered 1–3 low to high (black heads, white numbers: `\numberFirstChord`).
+- **Cue list** (no box, right of A's second system): A1 Snares; A2 + Trombone; A3 + Winds; A4 + Trumpet 2 / − Snare; A5 + Snare / + Trumpet 1 / + Tuba / + Bass Drum. The winds' first chord has its note heads numbered 1–3 low to high (black heads, white numbers: `\numberFirstChord`).
 - **Staves** (A, top to bottom):
   - Snare, one line, first system only.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
@@ -110,6 +110,10 @@ The parts (`./spencer.sh parts`):
 - **Trombone, Tuba:** as written; a pass they sit out is one bar-count rest (15).
 - **Percussion:** cymbal, snare and bass drum on three one-line staves, repeats kept so the staves line up.
 - Every repeat ends with its count (3×).
+
+## Later
+
+- "to A" after B (a grey watermark-style "to A" under B's last bar, or a grey A with an up arrow): parked when the form became A B C A B C.
 
 ## Open questions
 

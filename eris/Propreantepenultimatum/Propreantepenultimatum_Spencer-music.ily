@@ -304,8 +304,8 @@ tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
 sixBarsOneA = { s1*30 \repeat unfold 3 { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 } }
 sixBarsTptOneA = { s1*45 \repeat unfold 2 { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 } }
-sixBars = { \sixBarsOneA \sixBarsOneA s1*14 s2 \sixBarsOneA s1*14 s2 s1*16 \sixBarsOneA }
-sixBarsTpt = { \sixBarsTptOneA \sixBarsTptOneA s1*14 s2 \sixBarsTptOneA s1*14 s2 s1*16 \sixBarsTptOneA }
+sixBars = { \repeat unfold 2 { \sixBarsOneA s1*14 s2 s1*16 } }
+sixBarsTpt = { \repeat unfold 2 { \sixBarsTptOneA s1*14 s2 s1*16 } }
 tacetA = { \repeat volta 3 { R1*2 } R1 R2 }  % an A, folded: 3x bars 1-4, then 13-15
 tacetB = { \repeat unfold 3 { R1 \time 3/2 R2. \time 2/2 } R1*2 }  % B: three times 2/2 + 3/2, then two 2/2
 spencer-words = \lyricmode {
@@ -324,15 +324,15 @@ spencer-form-C = { \mark \markup \box \bold "C" \repeat unfold 4 { s1*4 \break }
 spencer-form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff \tempo 2 = 100
-  \spencer-form-A \spencer-form-A \spencer-form-B \spencer-form-A \spencer-form-B \spencer-form-C \spencer-form-A
+  \spencer-form-A \spencer-form-B \spencer-form-C \spencer-form-A \spencer-form-B \spencer-form-C
 }
 
-% FORM (the MIDI, the scores and the parts): A A B A B C A, each A its five passes.
+% FORM (the MIDI, the scores and the parts): A B C A B C, each A its five passes.
 % \passes puts the part-only marks a1-a5 before the five passes of an A.
 passes = #(define-music-function (a b c d e) (ly:music? ly:music? ly:music? ly:music? ly:music?)
   #{ \partMark "a1" $a \partMark "a2" $b \partMark "a3" $c \partMark "a4" $d \partMark "a5" $e #})
 formOf = #(define-music-function (a b c) (ly:music? ly:music? ly:music?)
-  #{ $a $a \partMark "B" $b $a \partMark "B" $b \partMark "C" $c $a #})
+  #{ $a \partMark "B" $b \partMark "C" $c $a \partMark "B" $b \partMark "C" $c #})
 % winds: a1 and a2 tacet, a3-a5 from windsPass; in the 2/2 score each 6/8 bar spans two bars (tptSix)
 throughWinds = #(define-music-function (p) (integer?)
   #{ \cut { \partMark "a1" \tacetA \partMark "a2" \tacetA }
@@ -427,17 +427,17 @@ watermarkGrey = #(x11-color 'grey85)
   (interpret-markup layout props
     #{ \markup \line { \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num #desc } #}))
 cueList = \markup \small \override #'(baseline-skip . 2.3) \column {
-  \cueRow "a2" \column { "+ Trombone" } \vspace #0.7
-  \cueRow "a3" \column { "+ Winds" } \vspace #0.7
-  \cueRow "a4" \column { "+ Trumpet 2" "− Snare" } \vspace #0.7
-  \cueRow "a5" \column { "+ Snare" "+ Trumpet 1" "+ Tuba" "+ Bass Drum" } }
-% after A's second system: play A again (A A ...), a big repeat sign in the watermark grey
-bigRepeat = \markup \with-color \watermarkGrey \concat {
+  \cueRow "A1" \column { "Snares" } \vspace #0.7
+  \cueRow "A2" \column { "+ Trombone" } \vspace #0.7
+  \cueRow "A3" \column { "+ Winds" } \vspace #0.7
+  \cueRow "A4" \column { "+ Trumpet 2" "− Snare" } \vspace #0.7
+  \cueRow "A5" \column { "+ Snare" "+ Trumpet 1" "+ Tuba" "+ Bass Drum" } }
+% after A's second system: A is played five times (a1-a5), a big repeat sign
+% with "5×" over it, in the watermark grey
+bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold "5×" \vspace #0.4 \concat {
   \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t }
   \hspace #1.2 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
-  \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 }
-% after B: "to A" in the watermark grey, under B's last bar
-backToA = \markup \with-color \watermarkGrey \bold \concat { \fontsize #14 "to" \hspace #1.5 \fontsize #19.5 "A" }
+  \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 } }
 spacingSecondLine = #1.9  % tuned by eye against the first line
 repeatSignY = #-17  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
@@ -462,12 +462,7 @@ spencer-form-print-B = {
   \autoLineBreaksOff
   \sectionWatermark "B" #12
   % B: high and low trade blocks, one system each; the first three end in a 3/2 bar (Spencer's half bars joined to the bar before); the last ends on A bar 4's tuba figure
-  s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*3
-  s1
-  % back to A: drawn under the last bar like the section letters, ending at the final bar line
-  \once \override Score.TextMark.layer = #-5 \once \override Score.TextMark.font-size = #2
-  \once \override Score.TextMark.outside-staff-priority = ##f
-  \textEndMark \markup \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(-1 . -15) \general-align #X #RIGHT \backToA
+  s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*4
 }
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
 % with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).

@@ -194,9 +194,9 @@ cut = #(define-music-function (m) (ly:music?)
 % ---- the winds: one source for the short score, the parts and the MIDI ------
 % The short score prints the winds as chords. \windsPlayer takes one player's
 % line out of them, so the parts and the MIDI cannot drift from the page:
-% Ww 1 plays the top note, Ww 3 the bottom, Ww 2 the middle (where a chord has
-% two notes Ww 2 shares the bottom with Ww 3; a single note is everyone's).
-% Trumpet 2's A line is Ww 3's: it joins Ww 3 in a4.
+% numbered low to high: Ww 1 plays the bottom note, Ww 3 the top, Ww 2 the
+% middle (where a chord has two notes Ww 2 shares the bottom with Ww 1; a single
+% note is everyone's). Trumpet 2's A line is Ww 1's: it joins Ww 1 in a4.
 % The body is the 3x repeat (two 6/8 bars); the tail ends the pass on a 3/8 bar.
 winds-body = {
   r8[ <d' f' d''> q] r[ <d' a' d''> <d' bes' d''>] |
@@ -210,13 +210,14 @@ windsTail = {
   r8[ <g' es''> <bes' e''>] |
 }
 % In a3, where the winds join, the times of the 3x repeat each player plays:
-% low to high, Ww 3 alone, then + Ww 2, then + Ww 1. In a4 and a5 all three
-% play every time. The short score's line above the winds is built from this
-% table too (windsEntriesMarkup).
-#(define winds-entries '((1 3) (2 2 3) (3 1 2 3)))
+% low to high, Ww 1 alone, then + Ww 2, then + Ww 3. In a4 and a5 all three
+% play every time. (The short score numbers the note heads of the first chord
+% 1-3, low to high: \numberFirstChord.)
+% (player, the times it plays)
+#(define winds-entries '((1 1 2 3) (2 2 3) (3 3)))
 
 #(define (winds-note-index player n)  ; a chord's notes, sorted low to high
-   (cond ((= player 1) (- n 1)) ((= player 3) 0) ((>= n 3) 1) (else 0)))
+   (cond ((= player 1) 0) ((= player 3) (- n 1)) ((>= n 3) 1) (else 0)))
 windsPlayer = #(define-music-function (player m) (integer? ly:music?)
   (music-map
     (lambda (x)
@@ -236,12 +237,12 @@ windsPlayer = #(define-music-function (player m) (integer? ly:music?)
 % rehearsal marks for the parts only (the scores have their own, in spencer-form)
 partMark = #(define-music-function (txt) (string?) #{ \tag #'part \mark \markup \box \bold #txt #})
 % one A pass for one player, in 6/8 units. a3 is written out: the times a player
-% does not play are rests (tag score) or, in the part, rests under Ww 3's line
+% does not play are rests (tag score) or, in the part, rests under Ww 1's line
 % as cue notes; each time is numbered (1x 2x 3x). a4, a5: the 3x repeat.
 windsPass = #(define-music-function (player pass) (integer? integer?)
   (let ((body (windsPlayer player winds-body))
         (tail (windsPlayer player windsTail))
-        (cue (windsPlayer 3 winds-body))
+        (cue (windsPlayer 1 winds-body))
         (label (format #f "a~a" pass)))
     (if (= pass 3)
         (make-sequential-music
@@ -252,24 +253,42 @@ windsPass = #(define-music-function (player pass) (integer? integer?)
                      (if (memv k (assoc-get player winds-entries))
                          #{ <>-\tag #'part ^\markup \bold #tm $(ly:music-deep-copy body) #}
                          #{ \tag #'score { r2. r2. }
-                            \tag #'part << \new CueVoice { \stemUp <>^\markup { \bold #tm \italic "Ww 3" } $(ly:music-deep-copy cue) }
+                            \tag #'part << \new CueVoice { \stemUp <>^\markup { \bold #tm \italic "Ww 1" } $(ly:music-deep-copy cue) }
                                            { R2.*2 } >> #})))
                  '(1 2 3))
             (list tail)))
         #{ \tag #'part { \time 6/8 \partMark #label } \repeat volta 3 $body $tail #})))
 % an A pass the winds or trumpet 2 sit out, in a 6/8 part
 partTacetSix = { \time 6/8 R2.*7 \time 3/8 R4. }
-% the short score's line above the winds, from winds-entries
-#(define (winds-entry-text)
-   (let loop ((k 1) (acc '()))
-     (if (> k 3) (reverse acc)
-         (let ((new (filter (lambda (p) (= (cadr (assv p winds-entries)) k)) '(1 2 3))))
-           (loop (+ k 1)
-                 (cons (format #f "~a× ~a~a" k (if (= k 1) "" "+ ")
-                               (string-join (map (lambda (p) (format #f "Ww ~a" p)) new) ", "))
-                       acc))))))
-windsEntriesMarkup = #(define-scheme-function () ()
-  (markup #:small (#:line ((#:bold "a3:") (string-join (winds-entry-text) " · ")))))
+% the winds' first chord on the page: each note head is its player's number in
+% a circle, low = 1 (the same numbering as \windsPlayer)
+#(define (circled-head n)
+   (lambda (grob)
+     ;; a black oval the size of a note head, the number in white
+     (let ((digit (ly:stencil-aligned-to
+                    (ly:stencil-aligned-to
+                      (grob-interpret-markup grob (markup #:fontsize -5.5 #:bold (number->string n))) X CENTER) Y CENTER)))
+       (ly:stencil-translate-axis
+         (ly:stencil-add (make-ellipse-stencil 0.72 0.45 0 #t) (stencil-with-color digit white)) 0.72 X))))
+numberFirstChord = #(define-music-function (m) (ly:music?)
+  (let ((done #f))
+    (music-map
+      (lambda (x)
+        (if (and (not done) (music-is-of-type? x 'event-chord))
+            (let ((notes (sort (filter (lambda (e) (music-is-of-type? e 'note-event))
+                                       (ly:music-property x 'elements))
+                               (lambda (a b) (ly:pitch<? (ly:music-property a 'pitch)
+                                                         (ly:music-property b 'pitch))))))
+              (if (>= (length notes) 3)
+                  (begin
+                    (set! done #t)
+                    (for-each (lambda (nt k)
+                                (ly:music-set-property! nt 'tweaks
+                                  (cons (cons 'stencil (circled-head k)) (ly:music-property nt 'tweaks))))
+                              notes (iota (length notes) 1))))
+              x)
+            x))
+      (ly:music-deep-copy #{ \chordRepeats $m #}))))
 % tuba B on the page: printed with the trombone (85-88, 93-96); it plays throughout
 spencer-tuba-B-print = {
   R1 | r2 \time 1/2 r4 \time 2/2 |
@@ -280,7 +299,7 @@ spencer-tuba-B-print = {
   d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % score 96: c4 d8 c c4 d8 c, as A bar 4
 }
 % winds and trumpet 2 on one staff, as chords (short score): trumpet 2 doubles the bottom note
-spencer-winds-tpt-print = { \repeat volta 3 { \once \override TextScript.staff-padding = #4.5 <>^\windsEntriesMarkup \winds-body } \keepWithTag #'score \windsTail }
+spencer-winds-tpt-print = { \repeat volta 3 { \numberFirstChord \winds-body } \keepWithTag #'score \windsTail }
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
 sixBarsOneA = { s1*30 \repeat unfold 3 { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 } }
@@ -321,9 +340,9 @@ throughWinds = #(define-music-function (p) (integer?)
 B-winds = { \cut \spencer-tpt-two-B }
 C-winds = { \cut \tacetC }
 formWinds = #(define-music-function (p) (integer?) #{ \formOf \throughWinds #p \B-winds \C-winds #})
-% trumpet 2 in A: Ww 3's line, a4 and a5
+% trumpet 2 in A: Ww 1's line, a4 and a5
 tptTwoPass = #(define-music-function (pass) (integer?)
-  #{ <>-\tag #'part ^\markup \italic "with Ww 3" \windsPass 3 #pass #})
+  #{ <>-\tag #'part ^\markup \italic "with Ww 1" \windsPass 1 #pass #})
 through-tptTwo = { \cut { \partMark "a1" \tacetA \partMark "a2" \tacetA \partMark "a3" \tacetA }
                    \tptSix { \tptTwoPass 4 \tptTwoPass 5 } }
 B-tptTwo = { \cut \spencer-tpt-one-B }
@@ -375,14 +394,9 @@ spencerScore = <<
 % plays each time (the trombone shows its A2-A4 line; the A5 figure is for the
 % parts), then B. (The MIDI score
 % below plays the passes written out, each with its own players.)
-% Cue box and repeat count after muertos/Style.ily's cueBox and numRepeats.
-cue-pad = #0.5
-cue-offset = #-8
+% Repeat count after muertos/Style.ily's numRepeats.
 numRepeats = #(define-scheme-function (arg) (markup?)
   #{ \textEndMark \markup { #arg } #})
-cueBox = #(define-scheme-function (arg) (markup?)
-  #{ \tweak direction #DOWN \tweak Y-offset #cue-offset
-     \textEndMark \markup \fill-line { \box \pad-markup #cue-pad \column { \small #arg } } #})
 sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
                                       \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % The rehearsal box sits in the indent, as part of the top staff's name.
@@ -401,34 +415,33 @@ sectionWatermark = #(define-music-function (letter indent) (string? number?)
        \translate #(cons (- -16 (/ (- indent 12) watermarkStaffSpaceMm)) -30)
        \with-color #(x11-color 'grey85)
        \fontsize #18 \bold #letter #})
-% Box and staff names share one vocabulary: snare (S.D.), trombone (Tbn),
-% winds (Ww), trumpet 1/2 (Tpt 1/2), tuba (Tba).
-% one row of the cue box: the pass number in a fixed-width column, then its
-% lines (close together); rows are set apart by \vspace
-#(define-markup-command (cueRow layout props num desc) (markup? markup?)
-  (interpret-markup layout props
-    #{ \markup \line { \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num #desc } #}))
+watermarkGrey = #(x11-color 'grey85)
+% A's staves are in the order they come in, top to bottom, and the names say so.
+% after A's second system: play A again (A A ...), a big repeat sign in the watermark grey
+bigRepeat = \markup \with-color \watermarkGrey \concat {
+  \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t }
+  \hspace #1.2 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
+  \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 }
+% after B: back to A, a smaller grey A with an arrow curving up its right side
+backToA = \markup \with-color \watermarkGrey \concat {
+  \fontsize #11 \bold "A"
+  \hspace #0.4
+  \combine
+    \path #0.7 #'((moveto 0 0.6) (curveto 2.2 0.6 3 2.4 3 5.4))
+    \polygon #'((1.9 . 5.2) (4.1 . 5.2) (3 . 7.4)) }
 spacingSecondLine = #1.9  % tuned by eye against the first line
-cueBoxY = #-18.5  % the middle of A's second system, in staff spaces below its top staff
+repeatSignY = #-17  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \sectionWatermark "A" #20 \tempo 2 = 100
+  \sectionWatermark "A" #30 \tempo 2 = 100
   s1*4 \numRepeats "3×" \break
   % the short line spaced out to about the width of the first line's bars
   \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
-  s1*3 \bar "||"  % sections repeat as a rule: the cue box gives the passes
-  % the cue box sits to the right of the short last line, centred on it
-  % vertically; pass numbers and descriptions in two columns
-  \tweak self-alignment-X #LEFT \tweak X-offset #3
-  \tweak outside-staff-priority ##f \tweak Y-offset #cueBoxY
-  \textEndMark \markup \general-align #Y #CENTER \pad-markup #1.5 \small
-    \override #'(baseline-skip . 2.3) \column {
-      \cueRow "a1" \column { "Snare" } \vspace #0.7
-      \cueRow "a2" \column { "+ Trombone" } \vspace #0.7
-      \cueRow "a3" \column { "+ Winds" } \vspace #0.7
-      \cueRow "a4" \column { "+ Trumpet 2" "− Snare" } \vspace #0.7
-      \cueRow "a5" \column { "+ Snare" "+ Bass Drum" "+ Tuba" } }
+  s1*3 \bar "||"
+  \tweak self-alignment-X #LEFT \tweak X-offset #6
+  \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
+  \textEndMark \bigRepeat
 }
 spencer-form-print-B = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
@@ -436,24 +449,33 @@ spencer-form-print-B = {
   \sectionWatermark "B" #12
   % B: high and low trade 4-bar blocks, one system each, the first three ending in a half bar (84, 88, 92); 96 is a full bar on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*4
+  % hangs in the right margin, beside the last system
+  \tweak self-alignment-X #LEFT \tweak X-offset #2
+  \tweak outside-staff-priority ##f \tweak Y-offset #-11
+  \textEndMark \markup \with-dimensions #'(0 . 0) #'(0 . 0) \general-align #Y #CENTER \backToA
 }
-% Printed order: trumpet 1, winds + trumpet 2, trombone, tuba. Trumpet 1 is
-% spencer-tpt-one-*, trumpet 2 (on the winds staff) spencer-tpt-two-*.
-% In A, trumpet 1's half-way bar lines stop at its staff: they would cross
-% the 6/8 staff below; the full 6/8 bar lines cross.
+% Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
+% with trumpet 2 (a4), trumpet 1 and tuba (a5). The snare shows its rhythm on
+% the first system only; on the second it rests and drops out (French score).
+% The 6/8 winds' half-way bar lines are hidden, and the staff above it stops its
+% bar lines there, so none crosses the winds staff.
 % A and B print as two scores, so A's short second line can be ragged.
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
+spencer-snare-print = \cut \spencerDrums { \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | } R1 R2 }
 spencerPrintA = \new StaffGroup <<
-  % drums are not printed (the cue box names them; the MIDI plays them)
-  \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" }
-    << \spencer-form-print-A \midBarsTop { \clef treble \key d \minor \cut \spencer-tpt-one-A } >>
+  \new DrumStaff = "Snare" \with {
+      instrumentName = "Snares start"
+      drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+    { \spencer-snare-print }
+  \new Staff = "Trombone" \with { instrumentName = "add Trombone" shortInstrumentName = "Tbn" }
+    << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
-  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Trumpet 2" }
+  \new Staff = "Winds" \with { instrumentName = \markup \right-column { "add Winds" "add Trumpet 2" }
                                shortInstrumentName = \markup \center-column { "Ww" "Tpt 2" } }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
-  \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
-    { \clef bass \key d \minor \cut \spencer-tbn-A }
-  \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
+  \new Staff = "Trumpet 1" \with { instrumentName = "add Trumpet 1" shortInstrumentName = "Tpt 1" }
+    { \clef treble \key d \minor \cut \spencer-tpt-one-A }
+  \new Staff = "Tuba" \with { instrumentName = "add Tuba" shortInstrumentName = "Tba" }
     { \clef bass \key d \minor \cut \spencer-tuba-A }
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
@@ -494,6 +516,8 @@ spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
     % French score: a staff that rests for a whole system is left out of it
     \context { \Staff \RemoveAllEmptyStaves
       \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 10) (minimum-distance . 9) (padding . 1.5)) }
+    \context { \DrumStaff \RemoveAllEmptyStaves
+      \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 7) (minimum-distance . 6) (padding . 1.5)) }
 }
 % C on the page: Spencer's closing long notes as four held chords on one grand
 % staff, one system, justified: each chord held over two bars in a 2x repeat

@@ -24,7 +24,7 @@
         \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
         \null } }
 }
-\score { \spencerPrintA \layout { \spencerPrintLayout indent = 20\mm ragged-last = ##t short-indent = 12\mm } }  % short names on the 2nd system
+\score { \spencerPrintA \layout { \spencerPrintLayout indent = 30\mm ragged-last = ##t short-indent = 12\mm } }  % short names on the 2nd system
 \score { \spencerPrintB \layout { \spencerPrintLayout } }  % short names on every system
 \score { \spencerPrintC \layout { \spencerPrintLayout ragged-right = ##f } }  % one justified system, named All
 

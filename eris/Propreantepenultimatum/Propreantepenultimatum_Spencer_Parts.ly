@@ -4,11 +4,11 @@
 %
 % What the short score hides and the parts show is kept in the music with tags:
 % \tag #'part (marks a1-a5 / B / C, the winds' written-out a3 with cue notes,
-% "with Ww 3", real 6/8 and 3/8 bars) and \tag #'score (the 2/2 score's version
+% "with Ww 1", real 6/8 and 3/8 bars) and \tag #'score (the 2/2 score's version
 % of the same bars). Each part is \keepWithTag #'part; the scores and the MIDI
 % are \keepWithTag #'score. The winds' lines are taken out of the short score's
 % chords by \windsPlayer, and who plays which time of a3 is the one table
-% winds-entries, so the short score's "a3: 1x Ww 3 ..." line, the parts and the
+% winds-entries, so the short score's numbered note heads, the parts and the
 % MIDI are all read off it.
 %
 % Writes Propreantepenultimatum_Spencer_Parts-<part>.pdf for: Ww-1, Ww-2, Ww-3,
@@ -109,7 +109,7 @@ partWindsB = { \tempo 2 = 100 \partMark "B" \B-winds }
 partWinds = #(define-music-function (p) (integer?)
   #{ \partWindsA #p \partWindsA #p \partWindsB \partWindsA #p \partWindsB
      \tempo 2 = 100 \partMark "C" \C-winds \partWindsA #p \bar "|." #})
-% trumpet 2: A in 6/8 too (it plays Ww 3's line in a4 and a5)
+% trumpet 2: A in 6/8 too (it plays Ww 1's line in a4 and a5)
 partTptTwoA = {
   \tempo \markup { \concat { \general-align #Y #DOWN \note {4.} #UP " = 50" } }
   \partMark "a1" \partTacetSix \partMark "a2" \partTacetSix \partMark "a3" \partTacetSix

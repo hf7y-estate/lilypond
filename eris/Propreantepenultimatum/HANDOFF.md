@@ -13,12 +13,7 @@ Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12
 
 ## Rebuild
 
-```sh
-cd eris/Propreantepenultimatum
-lilypond -I .. Propreantepenultimatum_Spencer.ly          # writes the .pdf and .midi
-fluidsynth -ni -g 0.8 -r 44100 -F /tmp/spencer.wav /usr/share/sounds/sf2/FluidR3_GM.sf2 Propreantepenultimatum_Spencer.midi
-lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
-```
+`./spencer.sh build` (PDFs and MIDI), `./spencer.sh mp3` (adds the audio), `./spencer.sh watch C` (rebuild and replay on save). See `OFFLINE.md`.
 
 `eris/build.sh` builds only `*_Parts.ly`. The Spencer score isn't part of it.
 
@@ -82,6 +77,10 @@ The drums are General MIDI notes:
 - closed hi-hat: F♯2
 
 There's no MusicXML export. LilyPond 2.24 can't write it, and a converter (music21 or python-ly) would be a new dependency.
+
+## Later
+
+- Winds 3, 2, 1 come in low to high. Trumpet 2 joins winds 3 in A4.
 
 ## Open questions
 

@@ -14,6 +14,7 @@
 % Writes Propreantepenultimatum_Spencer_Parts-<part>.pdf for: Ww-1, Ww-2, Ww-3,
 % Tpt-1, Tpt-2, Tbn, Tuba, Perc.
 \include "Propreantepenultimatum_Spencer-music.ily"
+#(set-global-staff-size 20)  % the .ily sets 17 for the short score
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato"
           subtitle = \markup \fontsize #-6 "Form: A B C A B C" }

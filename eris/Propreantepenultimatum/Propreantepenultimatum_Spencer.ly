@@ -2,7 +2,7 @@
 % Propreantepenultimatum_Spencer.ly: short score, MIDI and full score. The music is in
 % Propreantepenultimatum_Spencer-music.ily; the parts are Propreantepenultimatum_Spencer_Parts.ly.
 \include "Propreantepenultimatum_Spencer-music.ily"
-#(set-global-staff-size 17)  % one page, C included
+% staff size 17 is set in the .ily, before the names are measured
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato"
           subtitle = \markup \fontsize #-6 "Form: A B C A B C" }
@@ -24,10 +24,10 @@
         \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
         \null } }
 }
-\score { \spencerPrintA \layout { \spencerPrintLayout ragged-last = ##t short-indent = 0 } }  % names on the first system only
-\score { \spencerPrintB \layout { \spencerPrintLayout } }  % B's systems 1-2, long names
-\score { \spencerPrintBTwo \layout { \spencerPrintLayout indent = 0 short-indent = 0 \context { \Staff \omit InstrumentName } } }  % B's systems 3-4, no names
-\score { \spencerPrintC \layout { \spencerPrintLayout ragged-right = ##f } }  % one justified system, named All
+\score { \spencerPrintA \layout { \spencerPrintLayout indent = #(* indentA mm) ragged-last = ##t short-indent = 2.5\mm } }  % names on the first system only
+\score { \spencerPrintB \layout { \spencerPrintLayout indent = #(* indentB mm) short-indent = #(* shortIndentB mm) } }  % B's systems 1-2, long names
+\score { \spencerPrintBTwo \layout { \spencerPrintLayout indent = 2.5\mm short-indent = 2.5\mm \context { \Staff \omit InstrumentName } } }  % B's systems 3-4, no names
+\score { \spencerPrintC \layout { \spencerPrintLayout indent = #(* indentC mm) ragged-right = ##f } }  % one justified system, named All
 
 \score { \unfoldRepeats \keepWithTag #'score \spencerScore \midi { } }
 

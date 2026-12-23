@@ -467,6 +467,8 @@ spencer-form-print-A = {
   \once \override Score.TextMark.outside-staff-padding = #2.5  % clear of the tempo mark
   \textMark \markup \fontsize #3 \italic "Snares start"
   s1*4 \numRepeats "3×" \break
+  % bar numbers as in the written-out form: the first line is bars 1-4 three times
+  \set Score.currentBarNumber = #13
   % the short line spaced out to about the width of the first line's bars
   \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
   s1*3 \bar "||"
@@ -480,10 +482,11 @@ spencer-form-print-B-one = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
   \sectionWatermark "B" #printIndent
+  \set Score.currentBarNumber = #76  % B's first bar in the form (after A's 75)
   % B: high and low trade blocks, one system each; the first three end in a 3/2 bar (Spencer's half bars joined to the bar before); the last ends on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2
 }
-spencer-form-print-B-two = { \autoLineBreaksOff s1*3 s2 \break s1*4 }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 }
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
 % with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).
 % The 6/8 winds' half-way bar lines are hidden, and the staff above it stops its
@@ -546,6 +549,9 @@ spencerPrintLayout = \layout { indent = #(* printIndent mm) short-indent = #(* p
       \override Flag.whiteout = #3 \override Flag.whiteout-style = #'outline \override Flag.layer = #-1
       \override Tie.whiteout = #3 \override Tie.whiteout-style = #'outline \override Tie.layer = #-1
       \override Slur.whiteout = #3 \override Slur.whiteout-style = #'outline \override Slur.layer = #-1 }
+    % a bar number at the start of every system, bar 1 included
+    \context { \Score \undo \omit BarNumber barNumberVisibility = #all-bar-numbers-visible
+      \override BarNumber.break-visibility = ##(#f #f #t) }
     \context { \Score startRepeatBarType = #".|:" endRepeatBarType = #":|." doubleRepeatBarType = #":|.|:" }  % plain repeats, no flared brackets (Global.ly sets [|: :|] :|][|:)
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
@@ -562,6 +568,7 @@ spencerPrintLayout = \layout { indent = #(* printIndent mm) short-indent = #(* p
 spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
   \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C" #printIndent
+    \set Score.currentBarNumber = #89  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }

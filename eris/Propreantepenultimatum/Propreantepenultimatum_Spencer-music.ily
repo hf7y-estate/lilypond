@@ -426,11 +426,14 @@ watermarkGrey = #(x11-color 'grey85)
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
   (interpret-markup layout props
     #{ \markup \line { \vcenter \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
-cueList = \markup \small \override #'(baseline-skip . 2.3) \column {
-  \cueRow "A1" \column { "Snares" } \vspace #0.7
-  \cueRow "A2" \column { "+ Trombones" } \vspace #0.7
-  \cueRow "A3" \column { "+ Winds" } \vspace #0.7
-  \cueRow "A4" \column { "+ Trumpets 2" "− Snares" } \vspace #0.7
+% rows stacked with an even gap between them, whatever their number of lines
+#(define-markup-command (paddedColumn layout props pad args) (number? markup-list?)
+  (stack-stencils Y DOWN pad (interpret-markup-list layout props args)))
+cueList = \markup \small \override #'(baseline-skip . 2.3) \paddedColumn #3.4 {
+  \cueRow "A1" \column { "Snares" }
+  \cueRow "A2" \column { "+ Trombones" }
+  \cueRow "A3" \column { "+ Winds" }
+  \cueRow "A4" \column { "+ Trumpets 2" "− Snares" }
   \cueRow "A5" \column { "+ Snares" "+ Trumpets 1" "+ Tubas" "+ Bass Drums" } }
 % after A's second system: A is played five times (a1-a5), a big repeat sign
 % with "5×" over it, in the watermark grey
@@ -448,6 +451,7 @@ spencer-form-print-A = {
   \once \override Score.TextMark.break-align-symbols = #'(left-edge)
   \once \override Score.TextMark.self-alignment-X = #LEFT
   \once \override Score.TextMark.outside-staff-priority = #1500
+  \once \override Score.TextMark.outside-staff-padding = #2.5  % clear of the tempo mark
   \textMark \markup \fontsize #3 \italic "Snares start"
   s1*4 \numRepeats "3×" \break
   % the short line spaced out to about the width of the first line's bars
@@ -470,7 +474,8 @@ spencer-form-print-B = {
 % bar lines there, so none crosses the winds staff.
 % A and B print as two scores, so A's short second line can be ragged.
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
-spencerPrintA = \new StaffGroup <<
+% no bracket at the system start: only trumpets 1 and tubas are braced
+spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Tbn" }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
@@ -486,14 +491,16 @@ spencerPrintA = \new StaffGroup <<
   >>
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
-spencerPrintB = \new StaffGroup <<
+spencerPrintB = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new Staff = "High" \with { instrumentName = \markup \center-column { "Tpt" "Ww" }
                               shortInstrumentName = \markup \center-column { "Tpt" "Ww" } }
     << \spencer-form-print-B { \clef treble \key d \minor \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
-  \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
-    { \clef bass \key d \minor \cut \spencer-tbn-B }
-  \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
-    { \clef bass \key d \minor \cut \spencer-tuba-B-print \bar "|." }
+  \new GrandStaff <<  % trombones and tubas braced
+    \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
+      { \clef bass \key d \minor \cut \spencer-tbn-B }
+    \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
+      { \clef bass \key d \minor \cut \spencer-tuba-B-print \bar "|." }
+  >>
 >>
 
 spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm

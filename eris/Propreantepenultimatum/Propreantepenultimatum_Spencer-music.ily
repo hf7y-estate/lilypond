@@ -487,6 +487,28 @@ spencer-form-print-B-one = {
   s1*3 s2 \break s1*3 s2
 }
 spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 }
+% A beam that starts on a rest (the winds' r8[ x x]) gets a short stem
+% hanging from it over the rest, pointing down at it without touching
+#(define (beam-rest-stub grob)
+   ;; a beamed rest has a stem of its own with no note heads: draw it short
+   (let* ((st (ly:beam::print grob))
+          (stems (ly:grob-array->list (ly:grob-object grob 'stems)))
+          (bare (filter (lambda (s) (let ((h (ly:grob-object s 'note-heads)))
+                                     (or (null? h) (null? (ly:grob-array->list h))))) stems)))
+     (if (null? bare) st
+         (let* ((sys (ly:grob-system grob))
+                (bx (ly:grob-relative-coordinate grob sys X))
+                (sx (lambda (s) (- (ly:grob-relative-coordinate s sys X) bx)))
+                (pos (ly:grob-property grob 'positions))
+                (x0 (sx (car stems))) (x1 (sx (last stems)))
+                (slope (if (> x1 x0) (/ (- (cdr pos) (car pos)) (- x1 x0)) 0))
+                (th 0.13))
+           (fold (lambda (s acc)
+                   (let* ((x (+ (sx s) (/ th 2)))
+                          (y (+ (car pos) (* slope (- x x0)))))
+                     (ly:stencil-add acc
+                       (make-filled-box-stencil (cons (- x th) x) (cons (- y 1.3) y)))))
+                 st bare)))))
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
 % with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).
 % The 6/8 winds' half-way bar lines are hidden, and the staff above it stops its
@@ -499,7 +521,7 @@ spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar 
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
   \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Trumpets 2" }
-                               }
+                               \override Beam.stencil = #beam-rest-stub }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
   \new GrandStaff <<
     \new Staff = "Trumpet 1" \with { instrumentName = "Trumpets 1" }

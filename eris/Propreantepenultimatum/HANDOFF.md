@@ -54,7 +54,7 @@ Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A
 - **Staves** (A, top to bottom):
   - Snare, one line, first system only.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
-  - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). Phrase ends tie over.
+  - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). A short stem hangs from the beam over each beamed rest, not touching it (`beam-rest-stub`). Phrase ends tie over.
   - Staff names are short (Tpt 1, Ww / Tpt 2, Tbn, Tba), with a 10 mm indent. Section boxes are smaller and set to the left. Repeats are plain (`.|:`, `:|.`, `:|.|:`), not `Global.ly`'s bracketed `[|:`, `:|]`, `:|][|:`.
   - Trumpet 1.
   - Tuba.

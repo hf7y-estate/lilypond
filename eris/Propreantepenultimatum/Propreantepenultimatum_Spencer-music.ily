@@ -448,6 +448,7 @@ spencer-form-print-A = {
   \once \override Score.TextMark.break-align-symbols = #'(left-edge)
   \once \override Score.TextMark.self-alignment-X = #LEFT
   \once \override Score.TextMark.outside-staff-priority = #1500
+  \once \override Score.TextMark.outside-staff-padding = #2.5  % clear of the tempo mark
   \textMark \markup \fontsize #3 \italic "Snares start"
   s1*4 \numRepeats "3×" \break
   % the short line spaced out to about the width of the first line's bars

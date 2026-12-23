@@ -556,9 +556,11 @@ spencerPrintSnare = << \new DrumStaff = "Snare" \with {
   } {
   \sectionWatermarkRaised "A" #indentA #5
   \cut \spencerDrums { \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | } }
-  \tweak outside-staff-priority ##f \tweak Y-offset #2.2 \numRepeats "4×"
+  % room before the end repeat, so the 4× sits over the bar line alone
+  \once \override Score.BarLine.extra-spacing-width = #'(-5 . 0)
+  \tweak outside-staff-priority ##f \tweak Y-offset #2.6 \numRepeats "4×"
 }
-  \new Lyrics \with { alignAboveContext = "Snare" \override LyricText.font-size = #2
+  \new Lyrics \with { alignAboveContext = "Snare" \override LyricText.font-size = #3.5
     \override VerticalAxisGroup.nonstaff-relatedstaff-spacing = #'((basic-distance . 2) (padding . 0.5)) }
     { \shiftDurations #-1 #0 \spencer-words-print }
 >>

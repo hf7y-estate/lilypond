@@ -417,7 +417,26 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 % not reach above its own first staff: an earlier system would be covered.
 % INDENT is the score's indent in mm: the mark is placed from the staff's left
 % edge, so subtracting the indent lines the letters up on the page.
-printIndent = #26  % mm: the first-system indent of A, B and C, which share it
+#(set-global-staff-size 17)  % the short score's size (the parts file sets its own after the include): fonts for measuring the names
+% Ragged left: each score is indented just enough for its names (and brace).
+% The names are measured here, so the indents follow any change to them.
+nameTbnA = "Trombones"
+nameWwA = \markup \center-column { "Winds" "Trumpets 2" }
+nameTptA = "Trumpets 1"
+nameTbaA = \markup \center-column { "Tubas" "Bass Drums" }
+nameHighB = \markup \center-column { "Trumpets" "Winds" }
+#(define (name-width m)  ; in staff spaces
+   (interval-length
+     (ly:stencil-extent
+       (interpret-markup $defaultpaper
+         (list (ly:output-def-lookup $defaultpaper 'text-font-defaults)) m) X)))
+#(define (names-indent-mm . entries)  ; entries: (markup . room for brace/gap, in staff spaces)
+   (* (apply max (map (lambda (e) (+ (name-width (car e)) (cdr e))) entries))
+      (/ (* 17 1/4 25.4) 72.27)))
+indentA = #(names-indent-mm (cons nameTbnA 1.2) (cons nameWwA 1.2) (cons nameTptA 2.6) (cons nameTbaA 2.6))
+indentB = #(names-indent-mm (cons nameHighB 2))
+shortIndentB = #(names-indent-mm (cons "Tbn" 2.6) (cons "Tba" 2.6))
+indentC = #(names-indent-mm (cons "All" 2.6))
 watermarkStaffSpaceMm = #(/ (* 17 1/4 25.4) 72.27)  % one staff space at staff size 17
 % RAISE lifts the letter (staff spaces), for A over its "Snares start" line
 sectionWatermarkRaised = #(define-music-function (letter indent raise) (string? number? number?)
@@ -459,7 +478,7 @@ repeatSignY = #-20  % the middle of A's second system, in staff spaces below its
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \sectionWatermarkRaised "A" #printIndent #6 \tempo 2 = 100
+  \sectionWatermarkRaised "A" #indentA #6 \tempo 2 = 100
   % a1 is the snare alone: said in words above the first system, inside the A
   \once \override Score.TextMark.break-align-symbols = #'(left-edge)
   \once \override Score.TextMark.self-alignment-X = #LEFT
@@ -481,7 +500,7 @@ spencer-form-print-A = {
 spencer-form-print-B-one = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \sectionWatermark "B" #printIndent
+  \sectionWatermark "B" #indentB
   \set Score.currentBarNumber = #76  % B's first bar in the form (after A's 75)
   % B: high and low trade blocks, one system each; the first three end in a 3/2 bar (Spencer's half bars joined to the bar before); the last ends on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2
@@ -517,16 +536,16 @@ spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #8
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % no bracket at the system start: only trumpets 1 and tubas are braced
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
-  \new Staff = "Trombone" \with { instrumentName = "Trombones" }
+  \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
-  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Trumpets 2" }
+  \new Staff = "Winds" \with { instrumentName = \nameWwA
                                \override Beam.stencil = #beam-rest-stub }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
   \new GrandStaff <<
-    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpets 1" }
+    \new Staff = "Trumpet 1" \with { instrumentName = \nameTptA }
       { \clef treble \key d \minor \cut \spencer-tpt-one-A }
-    \new Staff = "Tuba" \with { instrumentName = \markup \center-column { "Tubas" "Bass Drums" }
+    \new Staff = "Tuba" \with { instrumentName = \nameTbaA
                                 }
       { \clef bass \key d \minor \cut \spencer-tuba-A }
   >>
@@ -534,13 +553,13 @@ spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar 
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
 spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:music? ly:music? ly:music? ly:music? ly:music?)
   #{ \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
-    \new Staff = "High" \with { instrumentName = \markup \center-column { "Trumpets" "Winds" } }
+    \new Staff = "High" \with { instrumentName = \nameHighB }
       << $form { \clef treble \key d \minor \cut \partCombine $tptOne $tptTwo } >>
     \new GrandStaff <<  % trombones and tubas braced
-      % they first show on B's second system, which takes the short name: the long one here
-      \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Trombones" }
+      % they first show on B's second system, which takes the short name
+      \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Tbn" }
         { \clef bass \key d \minor \cut $tbn }
-      \new Staff = "Tuba" \with { instrumentName = "Tubas" shortInstrumentName = "Tubas" }
+      \new Staff = "Tuba" \with { instrumentName = "Tubas" shortInstrumentName = "Tba" }
         { \clef bass \key d \minor \cut $tuba }
     >>
   >> #})
@@ -551,7 +570,7 @@ spencerPrintBTwo = \spencerPrintBStaves { \once \omit Staff.TimeSignature \spenc
   \spencer-tpt-one-B-two \spencer-tpt-two-B-two { \once \omit Staff.TimeSignature \spencer-tbn-B-two }
   { \once \omit Staff.TimeSignature \spencer-tuba-B-print-two \bar "|." }
 
-spencerPrintLayout = \layout { indent = #(* printIndent mm) short-indent = #(* printIndent mm)
+spencerPrintLayout = \layout { indent = 0 short-indent = 0
     % a white outline around braces, clefs, notes and names, so they read over
     % the grey letters. They sit on layer -1: above the letters (-5), below the
     % staff lines (0), so the outline never cuts a staff line.
@@ -589,7 +608,7 @@ spencerPrintLayout = \layout { indent = #(* printIndent mm) short-indent = #(* p
 % (trumpets above, trombone and tuba below); named All
 spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
-  \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C" #printIndent
+  \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C" #indentC
     \set Score.currentBarNumber = #89  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }

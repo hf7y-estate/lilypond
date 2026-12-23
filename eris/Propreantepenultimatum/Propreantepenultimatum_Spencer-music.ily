@@ -405,25 +405,28 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 % not reach above its own first staff: an earlier system would be covered.
 % INDENT is the score's indent in mm: the mark is placed from the staff's left
 % edge, so subtracting the indent lines the letters up on the page.
-watermarkStaffSpaceMm = #(/ (* 16.5 1/4 25.4) 72.27)  % one staff space at staff size 16.5
-sectionWatermark = #(define-music-function (letter indent) (string? number?)
+watermarkStaffSpaceMm = #(/ (* 17 1/4 25.4) 72.27)  % one staff space at staff size 17
+% RAISE lifts the letter (staff spaces), for A over its "Snares start" line
+sectionWatermarkRaised = #(define-music-function (letter indent raise) (string? number? number?)
   #{ \once \override Score.RehearsalMark.layer = #-5
      \once \override Score.RehearsalMark.outside-staff-priority = ##f
      \once \override Score.RehearsalMark.break-align-symbols = #'(left-edge)
      \once \override Score.RehearsalMark.self-alignment-X = #LEFT
      \mark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
-       \translate #(cons (- -16 (/ (- indent 12) watermarkStaffSpaceMm)) -30)
+       \translate #(cons (- -16 (/ (- indent 12) watermarkStaffSpaceMm)) (+ -30 raise))
        \with-color #(x11-color 'grey85)
        \fontsize #18 \bold #letter #})
+sectionWatermark = #(define-music-function (letter indent) (string? number?)
+  #{ \sectionWatermarkRaised #letter #indent #0 #})
 watermarkGrey = #(x11-color 'grey85)
 % A's staves are in the order they come in, top to bottom (trumpet 1 and tuba,
-% both in at a5, share a brace); the cue list beside the second system gives the passes.
+% both in at a5, share a brace). The snare is not printed: "Snares start" above the
+% first system is a1; the cue list beside the second system gives a2-a5.
 % one row of the cue list: the pass in a fixed-width column, then its lines
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
   (interpret-markup layout props
     #{ \markup \line { \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num #desc } #}))
 cueList = \markup \small \override #'(baseline-skip . 2.3) \column {
-  \cueRow "a1" \column { "Snare" } \vspace #0.7
   \cueRow "a2" \column { "+ Trombone" } \vspace #0.7
   \cueRow "a3" \column { "+ Winds" } \vspace #0.7
   \cueRow "a4" \column { "+ Trumpet 2" "− Snare" } \vspace #0.7
@@ -440,7 +443,12 @@ repeatSignY = #-17  % the middle of A's second system, in staff spaces below its
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \sectionWatermark "A" #30 \tempo 2 = 100
+  \sectionWatermarkRaised "A" #30 #6 \tempo 2 = 100
+  % a1 is the snare alone: said in words above the first system, inside the A
+  \once \override Score.TextMark.break-align-symbols = #'(left-edge)
+  \once \override Score.TextMark.self-alignment-X = #LEFT
+  \once \override Score.TextMark.outside-staff-priority = #1500
+  \textMark \markup \italic "Snares start"
   s1*4 \numRepeats "3×" \break
   % the short line spaced out to about the width of the first line's bars
   \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
@@ -468,10 +476,6 @@ spencer-form-print-B = {
 % A and B print as two scores, so A's short second line can be ragged.
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 spencerPrintA = \new StaffGroup <<
-  \new DrumStaff = "Snare" \with {
-      instrumentName = "Snare" shortInstrumentName = "S.D."
-      drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-    { \cut \spencerDrums \spencer-snare-A }
   \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice

@@ -426,11 +426,14 @@ watermarkGrey = #(x11-color 'grey85)
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
   (interpret-markup layout props
     #{ \markup \line { \vcenter \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
-cueList = \markup \small \override #'(baseline-skip . 2.3) \column {
-  \cueRow "A1" \column { "Snares" } \vspace #0.7
-  \cueRow "A2" \column { "+ Trombones" } \vspace #0.7
-  \cueRow "A3" \column { "+ Winds" } \vspace #0.7
-  \cueRow "A4" \column { "+ Trumpets 2" "− Snares" } \vspace #0.7
+% rows stacked with an even gap between them, whatever their number of lines
+#(define-markup-command (paddedColumn layout props pad args) (number? markup-list?)
+  (stack-stencils Y DOWN pad (interpret-markup-list layout props args)))
+cueList = \markup \small \override #'(baseline-skip . 2.3) \paddedColumn #3.4 {
+  \cueRow "A1" \column { "Snares" }
+  \cueRow "A2" \column { "+ Trombones" }
+  \cueRow "A3" \column { "+ Winds" }
+  \cueRow "A4" \column { "+ Trumpets 2" "− Snares" }
   \cueRow "A5" \column { "+ Snares" "+ Trumpets 1" "+ Tubas" "+ Bass Drums" } }
 % after A's second system: A is played five times (a1-a5), a big repeat sign
 % with "5×" over it, in the watermark grey

@@ -369,22 +369,22 @@ spencerScore = <<
       << \sixBars { \clef treble \key d \minor \keepWithTag #'score \formWinds 2 } >>
     \new Staff = "Ww 3" \with { instrumentName = "Winds 3" shortInstrumentName = "Ww 3" midiInstrument = "clarinet" }
       << \sixBars { \clef treble \key d \minor \keepWithTag #'score \formWinds 3 } >>
-    \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
+    \new Staff = "Trumpet 2" \with { instrumentName = "Trumpets 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
       << \sixBarsTpt { \clef treble \key d \minor \keepWithTag #'score \form-tptTwo } >>
-    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
+    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpets 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
       { \clef treble \key d \minor \form-tptOne \bar "|." }
-    \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
+    \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
       { \clef bass \key d \minor \form-tbn }
-    \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
+    \new Staff = "Tuba" \with { instrumentName = "Tubas" shortInstrumentName = "Tba" midiInstrument = "tuba" }
       { \clef bass \key d \minor \form-tuba }
   >>
   \new StaffGroup <<
-    \new DrumStaff = "Cymbal" \with { instrumentName = "Cymbal" shortInstrumentName = "Cym" }
+    \new DrumStaff = "Cymbal" \with { instrumentName = "Cymbals" shortInstrumentName = "Cym" }
       { \form-cym }
-    \new DrumStaff = "Snare" \with { instrumentName = "Snare" shortInstrumentName = "S.D." }
+    \new DrumStaff = "Snare" \with { instrumentName = "Snares" shortInstrumentName = "S.D." }
       << \spencer-form \form-snare >>
     \new Lyrics { \shiftDurations #-1 #0 \spencer-words }
-    \new DrumStaff = "Kick" \with { instrumentName = "Kick / Tom" shortInstrumentName = "B.D." }
+    \new DrumStaff = "Kick" \with { instrumentName = "Bass Drums / Toms" shortInstrumentName = "B.D." }
       { \form-kick }
   >>
 >>
@@ -428,10 +428,10 @@ watermarkGrey = #(x11-color 'grey85)
     #{ \markup \line { \vcenter \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
 cueList = \markup \small \override #'(baseline-skip . 2.3) \column {
   \cueRow "A1" \column { "Snares" } \vspace #0.7
-  \cueRow "A2" \column { "+ Trombone" } \vspace #0.7
+  \cueRow "A2" \column { "+ Trombones" } \vspace #0.7
   \cueRow "A3" \column { "+ Winds" } \vspace #0.7
-  \cueRow "A4" \column { "+ Trumpet 2" "− Snare" } \vspace #0.7
-  \cueRow "A5" \column { "+ Snare" "+ Trumpet 1" "+ Tuba" "+ Bass Drum" } }
+  \cueRow "A4" \column { "+ Trumpets 2" "− Snares" } \vspace #0.7
+  \cueRow "A5" \column { "+ Snares" "+ Trumpets 1" "+ Tubas" "+ Bass Drums" } }
 % after A's second system: A is played five times (a1-a5), a big repeat sign
 % with "5×" over it, in the watermark grey
 bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold "5×" \vspace #0.4 \concat {
@@ -445,10 +445,13 @@ spencer-form-print-A = {
   \autoLineBreaksOff
   \sectionWatermarkRaised "A" #30 #6 \tempo 2 = 100
   % a1 is the snare alone: said in words above the first system, inside the A
+  % "Snares" centred over the column of staff names, "start" right after it
   \once \override Score.TextMark.break-align-symbols = #'(left-edge)
   \once \override Score.TextMark.self-alignment-X = #LEFT
-  \once \override Score.TextMark.outside-staff-priority = #1500
-  \textMark \markup \italic "Snares start"
+  \once \override Score.TextMark.outside-staff-priority = ##f
+  \once \override Score.TextMark.X-offset = #-10.6
+  \once \override Score.TextMark.Y-offset = #5.5  % level with the tempo mark
+  \textMark \markup \concat { \center-align "Snares" " start" }
   s1*4 \numRepeats "3×" \break
   % the short line spaced out to about the width of the first line's bars
   \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
@@ -471,16 +474,16 @@ spencer-form-print-B = {
 % A and B print as two scores, so A's short second line can be ragged.
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 spencerPrintA = \new StaffGroup <<
-  \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
+  \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Tbn" }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
-  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Trumpet 2" }
+  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Trumpets 2" }
                                shortInstrumentName = \markup \center-column { "Ww" "Tpt 2" } }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
   \new GrandStaff <<
-    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" }
+    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpets 1" shortInstrumentName = "Tpt 1" }
       { \clef treble \key d \minor \cut \spencer-tpt-one-A }
-    \new Staff = "Tuba" \with { instrumentName = \markup \center-column { "Tuba" "Bass Drum" }
+    \new Staff = "Tuba" \with { instrumentName = \markup \center-column { "Tubas" "Bass Drums" }
                                 shortInstrumentName = \markup \center-column { "Tba" "BD" } }
       { \clef bass \key d \minor \cut \spencer-tuba-A }
   >>

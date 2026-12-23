@@ -78,6 +78,20 @@ The drums are General MIDI notes:
 
 There's no MusicXML export. LilyPond 2.24 can't write it, and a converter (music21 or python-ly) would be a new dependency.
 
+## C glissandi: integrating `Propreantepenultimatum_CGliss.ly`
+
+`Propreantepenultimatum_CGliss.ly` is a sketch of C with feathered trombone glissandi (issue #40: the research and slide-position numbers are in its report). It came from branch `eris-gliss`, built on the earlier arrangement, and is on master now as a standalone file. It compiles on its own (`lilypond -I .. Propreantepenultimatum_CGliss.ly`, no warnings) and nothing includes it yet.
+
+What it does, per 2-bar unit (B♭3, A3, B♭3, G3 held): Tbn 1 glides from the held note to F3 (6th position) over beats 1–3 and fades; Tbn 2 enters on F3 (1st) on beat 4, glides to C3 (6th) and fades; Tbn 3 (F attachment, optional) carries C3 to B♭2 after bars 20 and 22. Positions 1–6 only; hand-offs on a held F3 and C3, under crossing niente hairpins.
+
+How it maps onto Spencer's C (`spencer-*-C`):
+- The held notes are the same pitches as `spencer-tbn-C` (bes a bes g) and the trumpets match `spencer-tpt-one-C` / `-two-C`, so the sketch's `trumpet` and `baritone` need no change. Its durations are 4/4 at ♩ = 100, the same units as Spencer's: paste them in and `\cut` doubles them like the rest.
+- Decide who holds and who glides. Spencer's score has one trombone. Either the winds (or a baritone) take `spencer-tbn-C`'s held notes and the trombone plays `tbnI`, or two trombones split it. `tbnII` needs a second trombone; `tbnIII` a third with an F attachment, else it is tacet.
+- Note names: the sketch uses `\language "english"` (bf, ef, df); the Spencer file uses Dutch (bes, ees, des). Convert when pasting, or wrap the pasted music in `\language "english" { ... }`.
+- Copy its two helpers, `pos` (position above the note) and `niente`, next to the other functions in the Spencer file.
+- Add the new lines to `form-tbn` (and a new `form-tbn-two` staff in `spencerScore` for a second trombone), and to `spencerPrintC`: the grand staff of chords then needs a trombone staff under it, which may push C off page 1.
+- MIDI: LilyPond's MIDI does not play glissandi (each note sounds at its start pitch), so `spencer.sh play C` will hear the hand-off pitches, not the slides.
+
 ## Later
 
 - Winds 3, 2, 1 come in low to high. Trumpet 2 joins winds 3 in A4.

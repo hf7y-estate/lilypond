@@ -17,7 +17,7 @@
 \include "../Global.ly"
 #(set-global-staff-size 17)  % one page, C included
 
-\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Raw Potato"
+\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato"
           subtitle = \markup \fontsize #-6 "Form: A A B A B C A" }
 
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
@@ -483,7 +483,7 @@ spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 % (Propreantepenultimatum_Spencer-full.pdf)
 \book {
   \bookOutputSuffix "full"
-  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A A B A B C A" composer = "Raw Potato" }
+  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A A B A B C A" composer = "Rapa Tato" }
   \score {
     \unfoldRepeats \spencerScore
     \layout { indent = 20\mm short-indent = 10\mm

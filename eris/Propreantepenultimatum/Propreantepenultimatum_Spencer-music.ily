@@ -470,16 +470,16 @@ smallMarkEnd = #(define-music-function (down lines) (number? markup-list?)
 % one row of the cue list: the pass in a fixed-width column, then its lines
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
   (interpret-markup layout props
-    #{ \markup \line { \vcenter \pad-to-box #'(0 . 6) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
+    #{ \markup \line { \vcenter \pad-to-box #'(0 . 3) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
 % rows stacked with an even gap between them, whatever their number of lines
 #(define-markup-command (paddedColumn layout props pad args) (number? markup-list?)
   (stack-stencils Y DOWN pad (interpret-markup-list layout props args)))
 cueList = \markup \small \override #'(baseline-skip . 2.3) \paddedColumn #3.4 {
-  \cueRow "pro" \column { "Snares" }
-  \cueRow "pre" \column { "+ Trombones" }
-  \cueRow "ante" \column { "+ Winds" }
-  \cueRow "pen" \column { "+ Trumpets 2" "− Snares" }
-  \cueRow "ulti." \column { "+ Snares" "+ Trumpets 1" "+ Tubas" "+ Bass Drums" } }
+  \cueRow "1" \column { "Snares" }
+  \cueRow "2" \column { "+ Trombones" }
+  \cueRow "3" \column { "+ Winds" }
+  \cueRow "4" \column { "+ Trumpets 2" "− Snares" }
+  \cueRow "5" \column { "+ Snares" "+ Trumpets 1" "+ Tubas" "+ Bass Drums" } }
 % after A's second system: A is played five times (a1-a5), a big repeat sign
 % with "5×" over it, in the watermark grey
 bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold "5×" \vspace #0.4 \concat {
@@ -560,7 +560,7 @@ spencerPrintSnare = << \new DrumStaff = "Snare" \with {
   \once \override Score.BarLine.extra-spacing-width = #'(-5 . 0)
   \tweak outside-staff-priority ##f \tweak Y-offset #2.6 \numRepeats "4×"
 }
-  \new Lyrics \with { alignAboveContext = "Snare" \override LyricText.font-size = #3.5
+  \new Lyrics \with { alignAboveContext = "Snare" \override LyricText.font-size = #5
     \override VerticalAxisGroup.nonstaff-relatedstaff-spacing = #'((basic-distance . 2) (padding . 0.5)) }
     { \shiftDurations #-1 #0 \spencer-words-print }
 >>

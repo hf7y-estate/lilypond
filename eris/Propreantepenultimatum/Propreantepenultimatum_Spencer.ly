@@ -4,14 +4,16 @@
 \include "Propreantepenultimatum_Spencer-music.ily"
 % staff size 17 is set in the .ily, before the names are measured
 
-\header { composer = "Rapa Tato"
-          subtitle = \markup \fontsize #-6 "Form: A B C A B C" }
+\header { composer = "Rapa Tato" }
 
 % one page: tighter spacing between systems and between the A and B scores
 \paper {
   system-system-spacing = #'((basic-distance . 14) (minimum-distance . 11) (padding . 3) (stretchability . 4))
   score-system-spacing = #'((basic-distance . 12) (minimum-distance . 10) (padding . 3) (stretchability . 4))
-  markup-system-spacing.padding = #1
+  markup-system-spacing = #'((basic-distance . 1) (minimum-distance . 0) (padding . 0.5))
+  top-margin = 6\mm  bottom-margin = 6\mm
+  % the short score's title block: the composer only, with no empty title lines under it
+  bookTitleMarkup = \markup \fill-line { \null \fromproperty #'header:composer }
   % Global.ly's page headers without its "2026" watermark
   oddHeaderMarkup = \markup {
     \if \should-print-page-number
@@ -37,6 +39,10 @@
 \book {
   \bookOutputSuffix "full"
   \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A B C A B C" composer = "Rapa Tato" }
+  \paper { bookTitleMarkup = \markup \column {
+    \fill-line { \huge \larger \larger \bold \fromproperty #'header:title }
+    \fill-line { \large \bold \fromproperty #'header:subtitle }
+    \fill-line { \null \fromproperty #'header:composer } } }
   \score {
     \unfoldRepeats \keepWithTag #'score \spencerScore
     \layout { indent = 20\mm short-indent = 10\mm

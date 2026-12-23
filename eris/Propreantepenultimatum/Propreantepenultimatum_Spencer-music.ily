@@ -454,6 +454,15 @@ sectionWatermarkRaised = #(define-music-function (letter indent raise) (string? 
 sectionWatermark = #(define-music-function (letter indent) (string? number?)
   #{ \sectionWatermarkRaised #letter #indent #0 #})
 watermarkGrey = #(x11-color 'grey85)
+% small grey letters in the watermark style: where the form goes next
+smallMarkText = #(define-scheme-function (letters) (string?)
+  #{ \markup \with-color \watermarkGrey \bold \fontsize #14 #letters #})
+% drawn under the last bar of a system, ending at its final bar line
+smallMarkEnd = #(define-music-function (letters down) (string? number?)
+  #{ \once \override Score.TextMark.layer = #-5
+     \once \override Score.TextMark.outside-staff-priority = ##f
+     \textEndMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
+       \translate #(cons -1 (- down)) \general-align #X #RIGHT \smallMarkText #letters #})
 % A's staves are in the order they come in, top to bottom (trumpet 1 and tuba,
 % both in at a5, share a brace). The snares' first four bars are a system of
 % their own above (spencerPrintSnare); the cue list beside A's last system gives a1-a5.
@@ -481,6 +490,7 @@ repeatSignY = #-20  % the middle of A's second system, in staff spaces below its
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
+  \tempo 2 = 100
   s1*4 \numRepeats "3×" \break
   % bar numbers as in the written-out form: the first line is bars 1-4 three times
   \set Score.currentBarNumber = #13
@@ -489,7 +499,7 @@ spencer-form-print-A = {
   s1*3 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
-  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \cueList }
+  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \overlay { \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(2 . -24) \smallMarkText "A" \cueList } }
 }
 % B prints as two scores: systems 1-2 with long names, systems 3-4 without
 % names or indent (like A's second system)
@@ -501,7 +511,7 @@ spencer-form-print-B-one = {
   % B: high and low trade blocks, one system each; the first three end in a 3/2 bar (Spencer's half bars joined to the bar before); the last ends on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2
 }
-spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 \smallMarkEnd "A B" #10 }
 % A beam that starts on a rest (the winds' r8[ x x]) gets a short stem
 % hanging from it over the rest, pointing down at it without touching
 #(define (beam-rest-stub grob)
@@ -536,18 +546,20 @@ midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-ba
 % the words on the snare rhythm (as in the full score, without the brackets)
 spencer-words-print = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
-  "matum"1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
+  "matum"1 \skip 4. Pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
 }
-spencerPrintSnare = << \new DrumStaff \with {
+spencerPrintSnare = << \new DrumStaff = "Snare" \with {
     instrumentName = "Snares"
     drumStyleTable = #percussion-style
     \override StaffSymbol.line-count = #1
   } {
-  \sectionWatermarkRaised "A" #indentA #5 \tempo 2 = 100
+  \sectionWatermarkRaised "A" #indentA #5
   \cut \spencerDrums { \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | } }
-  \numRepeats "3×"
+  \tweak outside-staff-priority ##f \tweak Y-offset #2.2 \numRepeats "4×"
 }
-  \new Lyrics { \shiftDurations #-1 #0 \spencer-words-print }
+  \new Lyrics \with { alignAboveContext = "Snare" \override LyricText.font-size = #2
+    \override VerticalAxisGroup.nonstaff-relatedstaff-spacing = #'((basic-distance . 2) (padding . 0.5)) }
+    { \shiftDurations #-1 #0 \spencer-words-print }
 >>
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
@@ -627,7 +639,7 @@ spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }
-    \repeat volta 2 { <es' c''>1~ q1 } }
+    \repeat volta 2 { <es' c''>1~ q1 } \smallMarkEnd "A" #12 }
   \new Staff { \clef bass \key d \minor \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }
     \repeat volta 2 { <d, a>1~ q1 }

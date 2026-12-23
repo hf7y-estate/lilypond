@@ -416,7 +416,8 @@ sectionWatermark = #(define-music-function (letter indent) (string? number?)
        \with-color #(x11-color 'grey85)
        \fontsize #18 \bold #letter #})
 watermarkGrey = #(x11-color 'grey85)
-% A's staves are in the order they come in, top to bottom, and the names say so.
+% A's staves are in the order they come in, top to bottom, numbered 1-5 by
+% the pass they join; trumpet 1 and tuba both join in 5, braced under one number.
 % after A's second system: play A again (A A ...), a big repeat sign in the watermark grey
 bigRepeat = \markup \with-color \watermarkGrey \concat {
   \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t }
@@ -464,19 +465,21 @@ midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-ba
 spencer-snare-print = \cut \spencerDrums { \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | } R1 R2 }
 spencerPrintA = \new StaffGroup <<
   \new DrumStaff = "Snare" \with {
-      instrumentName = "Snares start"
+      instrumentName = \markup { \bold "1" Snares }
       drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
     { \spencer-snare-print }
-  \new Staff = "Trombone" \with { instrumentName = "add Trombone" shortInstrumentName = "Tbn" }
+  \new Staff = "Trombone" \with { instrumentName = \markup { \bold "2" Trombones } shortInstrumentName = "Tbn" }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
-  \new Staff = "Winds" \with { instrumentName = \markup \right-column { "add Winds" "add Trumpet 2" }
+  \new Staff = "Winds" \with { instrumentName = \markup \right-column { \line { \bold "3" Winds } \line { \bold "4" "Trumpet 2" } }
                                shortInstrumentName = \markup \center-column { "Ww" "Tpt 2" } }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
-  \new Staff = "Trumpet 1" \with { instrumentName = "add Trumpet 1" shortInstrumentName = "Tpt 1" }
-    { \clef treble \key d \minor \cut \spencer-tpt-one-A }
-  \new Staff = "Tuba" \with { instrumentName = "add Tuba" shortInstrumentName = "Tba" }
-    { \clef bass \key d \minor \cut \spencer-tuba-A }
+  \new GrandStaff \with { instrumentName = \markup \bold "5" shortInstrumentName = "" } <<
+    \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" }
+      { \clef treble \key d \minor \cut \spencer-tpt-one-A }
+    \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
+      { \clef bass \key d \minor \cut \spencer-tuba-A }
+  >>
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
 spencerPrintB = \new StaffGroup <<

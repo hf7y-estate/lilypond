@@ -233,8 +233,8 @@ tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
 sixBarsOneA = { s1*30 \repeat unfold 3 { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 } }
 sixBarsTptOneA = { s1*45 \repeat unfold 2 { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 } }
-sixBars = { \sixBarsOneA \sixBarsOneA s1*14 s2 \sixBarsOneA \sixBarsOneA s1*14 s2 s1*16 \sixBarsOneA }
-sixBarsTpt = { \sixBarsTptOneA \sixBarsTptOneA s1*14 s2 \sixBarsTptOneA \sixBarsTptOneA s1*14 s2 s1*16 \sixBarsTptOneA }
+sixBars = { \sixBarsOneA \sixBarsOneA s1*14 s2 \sixBarsOneA s1*14 s2 s1*16 \sixBarsOneA }
+sixBarsTpt = { \sixBarsTptOneA \sixBarsTptOneA s1*14 s2 \sixBarsTptOneA s1*14 s2 s1*16 \sixBarsTptOneA }
 tacetA = { \repeat volta 3 { R1*2 } R1 R2 }  % an A, folded: 3x bars 1-4, then 13-15
 tacetB = { \repeat unfold 3 { R1 R2 \time 1/2 R4 \time 2/2 } R1*2 }  % B (81-96), with its half bars 84, 88, 92
 spencer-words = \lyricmode {
@@ -253,42 +253,42 @@ spencer-form-C = { \mark \markup \box \bold "C" \repeat unfold 4 { s1*4 \break }
 spencer-form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff \tempo 2 = 100
-  \spencer-form-A \spencer-form-A \spencer-form-B \spencer-form-A \spencer-form-A \spencer-form-B \spencer-form-C \spencer-form-A
+  \spencer-form-A \spencer-form-A \spencer-form-B \spencer-form-A \spencer-form-B \spencer-form-C \spencer-form-A
 }
 
-% FORM (the MIDI and audit scores): A A B A A B C A, each A its five passes
+% FORM (the MIDI and audit scores): A A B A B C A, each A its five passes
 through-winds = { \cut { \tacetA \tacetA } \repeat unfold 3 { \tptSix \spencer-winds-A-tied-print } }
 B-winds = { \cut \spencer-tpt-two-B }
 C-winds = { \cut \tacetC }
-form-winds = { \through-winds \through-winds \B-winds \through-winds \through-winds \B-winds \C-winds \through-winds }
+form-winds = { \through-winds \through-winds \B-winds \through-winds \B-winds \C-winds \through-winds }
 through-tptTwo = { \cut { \tacetA \tacetA \tacetA } \repeat unfold 2 { \tptSix \spencer-tpt-two-six-A-five } }
 B-tptTwo = { \cut \spencer-tpt-one-B }
 C-tptTwo = { \cut \spencer-tpt-two-C }
-form-tptTwo = { \through-tptTwo \through-tptTwo \B-tptTwo \through-tptTwo \through-tptTwo \B-tptTwo \C-tptTwo \through-tptTwo }
+form-tptTwo = { \through-tptTwo \through-tptTwo \B-tptTwo \through-tptTwo \B-tptTwo \C-tptTwo \through-tptTwo }
 through-tptOne = { \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A } }
 B-tptOne = { \cut \spencer-tpt-one-B }
 C-tptOne = { \cut \spencer-tpt-one-C }
-form-tptOne = { \through-tptOne \through-tptOne \B-tptOne \through-tptOne \through-tptOne \B-tptOne \C-tptOne \through-tptOne }
+form-tptOne = { \through-tptOne \through-tptOne \B-tptOne \through-tptOne \B-tptOne \C-tptOne \through-tptOne }
 through-tbn = { \cut { \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A-five } }
 B-tbn = { \cut \spencer-tbn-B }
 C-tbn = { \cut \spencer-tbn-C }
-form-tbn = { \through-tbn \through-tbn \B-tbn \through-tbn \through-tbn \B-tbn \C-tbn \through-tbn }
+form-tbn = { \through-tbn \through-tbn \B-tbn \through-tbn \B-tbn \C-tbn \through-tbn }
 through-tuba = { \cut { \tacetA \tacetA \tacetA \tacetA \spencer-tuba-A } }
 B-tuba = { \cut \spencer-tuba-B }
 C-tuba = { \cut \spencer-tuba-C }
-form-tuba = { \through-tuba \through-tuba \B-tuba \through-tuba \through-tuba \B-tuba \C-tuba \through-tuba }
+form-tuba = { \through-tuba \through-tuba \B-tuba \through-tuba \B-tuba \C-tuba \through-tuba }
 through-cym = { \cut \spencerDrums { \tacetA \tacetA \tacetA \tacetA \spencer-cym-A } }
 B-cym = { \cut \spencerDrums \spencer-cym-B }
 C-cym = { \cut \spencerDrums \spencer-cym-C }
-form-cym = { \through-cym \through-cym \B-cym \through-cym \through-cym \B-cym \C-cym \through-cym }
+form-cym = { \through-cym \through-cym \B-cym \through-cym \B-cym \C-cym \through-cym }
 through-snare = { \cut \spencerDrums { \spencer-snare-A \spencer-snare-A \spencer-snare-A \tacetA \spencer-snare-A } }
 B-snare = { \cut \spencerDrums \spencer-snare-B }
 C-snare = { \cut \spencerDrums \spencer-snare-C }
-form-snare = { \through-snare \through-snare \B-snare \through-snare \through-snare \B-snare \C-snare \through-snare }
+form-snare = { \through-snare \through-snare \B-snare \through-snare \B-snare \C-snare \through-snare }
 through-kick = { \cut \spencerDrums { \tacetA \tacetA \tacetA \tacetA \spencer-kick-A } }
 B-kick = { \cut \spencerDrums \spencer-kick-B }
 C-kick = { \cut \spencerDrums \spencer-kick-C }
-form-kick = { \through-kick \through-kick \B-kick \through-kick \through-kick \B-kick \C-kick \through-kick }
+form-kick = { \through-kick \through-kick \B-kick \through-kick \B-kick \C-kick \through-kick }
 
 spencerScore = <<
   \new StaffGroup <<
@@ -496,7 +496,7 @@ spencerPrintC = \new PianoStaff
 % (Propreantepenultimatum_Spencer-full.pdf)
 \book {
   \bookOutputSuffix "full"
-  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A A B A A B C A" composer = "raw potato" }
+  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A A B A B C A" composer = "raw potato" }
   \score {
     \unfoldRepeats \spencerScore
     \layout { indent = 20\mm short-indent = 10\mm

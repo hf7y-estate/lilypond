@@ -9,7 +9,7 @@ Status: Spencer's version is cleaned up and in cut time. **It hasn't been sent t
 | `Propreantepenultimatum_Spencer.ly` | Spencer's score: his MusicXML from Logic, cleaned up | yes |
 | `propreantepenultimatum.xml` | Spencer's original MusicXML export | yes |
 | `Propreantepenultimatum.ly`, `_Parts.ly`, `_All.ly` | The earlier arrangement (A1–A5 countdown) with its parts and score | yes |
-| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 1 page; MIDI of the whole form; audio, 8:26 (FluidR3_GM: clarinet for winds, trumpet, trombone, tuba, Standard kit on channel 10) | no (ignored) |
+| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 1 page; MIDI of the whole form; audio, 6:56 (FluidR3_GM: clarinet for winds, trumpet, trombone, tuba, Standard kit on channel 10) | no (ignored) |
 
 ## Rebuild
 
@@ -24,7 +24,7 @@ lame -V2 /tmp/spencer.wav Propreantepenultimatum_Spencer.mp3
 
 ## Form
 
-The whole piece is A A B A A B C A. Each A is its five passes (A1–A5, starting from the snare solo), B is the call-and-response below, and C is Spencer's closing long notes (his bars 17–24). The MIDI and the long score (`Propreantepenultimatum_Spencer-full.pdf`, 56 pages, 423 bars) play and print that whole form, written out. The one-page short score prints each section once.
+The whole piece is A A B A B C A. Each A is its five passes (A1–A5, starting from the snare solo), B is the call-and-response below, and C is Spencer's closing long notes (his bars 17–24). The MIDI and the long score (`Propreantepenultimatum_Spencer-full.pdf`, 46 pages, 348 bars) play and print that whole form, written out. The one-page short score prints each section once.
 
 In A5, the bass drum plays the tuba's rhythm in the tail's first two bars (full score 73–74: bd8 bd4. r2 | bd8 bd4. r4. bd8). In C, it plays bd4 bd bd bd | bd2 r2 | bd4 bd bd bd | bd4 bd bd2, four times, bass drum only.
 

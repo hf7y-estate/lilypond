@@ -7,7 +7,7 @@
 #   ./spencer.sh mp3            build, then write Propreantepenultimatum_Spencer.mp3
 #   ./spencer.sh bars           list the sections with their bars and start times
 #
-# FROM: a section (A1-A5 = the first A's passes, B, A2nd, B2nd, C, Alast),
+# FROM: a section (a1-a5 = the first A's passes, as in the cue list; B, A2nd, B2nd, C, Alast),
 # a full-score bar number (b120), or seconds (95). Default: the start.
 # Audio goes to the default output (the Bluetooth headset when it is connected).
 set -euo pipefail
@@ -74,10 +74,11 @@ def bar_tick(bar):  # full-score bar number -> tick
         tk += length; n += 1
     return tk
 # sections: full-score bar where each starts (form A A B A B C A; each A is 75 bars)
-sections = {'A1': 1, 'A2': 16, 'A3': 31, 'A4': 46, 'A5': 61, 'A': 1,
+sections = {'a1': 1, 'a2': 16, 'a3': 31, 'a4': 46, 'a5': 61, 'A': 1,
             'B': 151, 'A2nd': 167, 'B2nd': 242, 'C': 258, 'Alast': 274}
 if want == 'list':
     for k, b in sections.items(): print(f"{k:6} bar {b:3}  {sec(bar_tick(b)):6.1f}s")
+elif want.lower() in sections and want[:1] in 'aA' and want[1:].isdigit(): print(f"{sec(bar_tick(sections[want.lower()])):.2f}")
 elif want in sections: print(f"{sec(bar_tick(sections[want])):.2f}")
 elif want[:1] in 'bB' and want[1:].isdigit(): print(f"{sec(bar_tick(int(want[1:]))):.2f}")
 else: print(float(want))

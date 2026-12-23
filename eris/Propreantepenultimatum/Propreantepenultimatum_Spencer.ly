@@ -1,7 +1,8 @@
 \version "2.24.0"
 % FORM: A1 snare | A2 + trombone | A3 + winds (one staff, Spencer's trumpet
 % melody in 6/8) | A4 trombone, winds and trumpet 2 (snare out) | A5 tutti:
-% + trumpet 1, tuba, kick, cymbal, snare | B = Spencer's bars 9-24. Each A is
+% + trumpet 1, tuba, kick, cymbal, snare | B = Spencer's bars 9-16 | C = his
+% bars 17-24. Each A is
 % Spencer's bars 1-8; the snare and trombone lines there are rewritten, and the
 % kick follows the tuba and trumpets.
 %
@@ -132,10 +133,11 @@ spencer-snare-B = {
 }
 
 % kick A (A5 only): every third score bar bd4. bd8 r4 bd4, every fourth
-% the tuba's 4 8 8 4 8 8
+% the tuba's 4 8 8 4 8 8; the tail's first two score bars (full score 73-74)
+% are the tuba's bd8 bd4. r2 | bd8 bd4. r4. bd8
 spencer-kick-A = {
   \repeat volta 3 { f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 | f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 | }
-  f,16 f,16 r8 r8. f,16 f,4 r8. f,16 | f,8. f,16 r8 f,8 |
+  f,16 f,8. r4 f,16 f,8. r8. f,16 | f,8. f,16 r8 f,8 |
 }
 
 % kick B (score), with the tuba: bd4 bd bd bd | bd2 bd2 | bd4. bd8 r4 bd4 | bd2 bd2 |,
@@ -158,7 +160,8 @@ spencer-tbn-C = { bes1 ~ | bes1 | a1 ~ | a1 | bes1 ~ | bes1 | g1 ~ | g1 | }
 spencer-tuba-C = { ees,1 ~ | ees,1 | d,1 ~ | d,1 | ees,1 ~ | ees,1 | f,1 ~ | f,1 | }
 spencer-cym-C = { R1 | r2 r4 r8 bes,8 | R1 | r2 r4 bes,8 bes,8 | R1 | r2 r4 r8 bes,8 | R1 | r2 bes,4 bes,4 | }
 spencer-snare-C = { \repeat unfold 4 { r4 e,4 r4 e,4 | r4 e,4 r4 e,8 e,8 | } }
-spencer-kick-C = { \repeat unfold 8 { <f, g,>8 g, g, g, <f, g,> g, g, g, | } }
+% kick C (score): bd4 bd bd bd | bd2 r2 | bd4 bd bd bd | bd4 bd bd2 |, four times
+spencer-kick-C = { \repeat unfold 4 { f,8 f, f, f, f,4 r4 | f,8 f, f, f, f,8 f, f,4 | } }
 tacetC = { R1*8 }
 
 #(define spencer-drum-map

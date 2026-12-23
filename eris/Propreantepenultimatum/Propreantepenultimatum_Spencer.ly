@@ -4,7 +4,7 @@
 \include "Propreantepenultimatum_Spencer-music.ily"
 % staff size 17 is set in the .ily, before the names are measured
 
-\header { composer = "Rapa Tato" }
+\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato" }
 
 % one page: tighter spacing between systems and between the A and B scores
 \paper {
@@ -12,8 +12,9 @@
   score-system-spacing = #'((basic-distance . 12) (minimum-distance . 10) (padding . 3) (stretchability . 4))
   markup-system-spacing = #'((basic-distance . 1) (minimum-distance . 0) (padding . 3))
   top-margin = 6\mm  bottom-margin = 6\mm
-  % the short score's title block: the composer only, with no empty title lines under it
-  bookTitleMarkup = \markup \fill-line { \null \fromproperty #'header:composer }
+  % the short score's title block: title centred, composer on the same line at the right
+  bookTitleMarkup = \markup \fill-line {
+    \null \fontsize #8 \fromproperty #'header:title \fromproperty #'header:composer }
   % Global.ly's page headers without its "2026" watermark
   oddHeaderMarkup = \markup {
     \if \should-print-page-number

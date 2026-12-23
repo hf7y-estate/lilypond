@@ -10,7 +10,7 @@
 \paper {
   system-system-spacing = #'((basic-distance . 14) (minimum-distance . 11) (padding . 3) (stretchability . 4))
   score-system-spacing = #'((basic-distance . 12) (minimum-distance . 10) (padding . 3) (stretchability . 4))
-  markup-system-spacing = #'((basic-distance . 1) (minimum-distance . 0) (padding . 0.5))
+  markup-system-spacing = #'((basic-distance . 1) (minimum-distance . 0) (padding . 3))
   top-margin = 6\mm  bottom-margin = 6\mm
   % the short score's title block: the composer only, with no empty title lines under it
   bookTitleMarkup = \markup \fill-line { \null \fromproperty #'header:composer }

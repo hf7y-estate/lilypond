@@ -405,7 +405,7 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 % not reach above its own first staff: an earlier system would be covered.
 % INDENT is the score's indent in mm: the mark is placed from the staff's left
 % edge, so subtracting the indent lines the letters up on the page.
-watermarkStaffSpaceMm = #(/ (* 17/4 25.4) 72.27)  % one staff space at staff size 17
+watermarkStaffSpaceMm = #(/ (* 16.5 1/4 25.4) 72.27)  % one staff space at staff size 16.5
 sectionWatermark = #(define-music-function (letter indent) (string? number?)
   #{ \once \override Score.RehearsalMark.layer = #-5
      \once \override Score.RehearsalMark.outside-staff-priority = ##f
@@ -427,20 +427,14 @@ cueList = \markup \small \override #'(baseline-skip . 2.3) \column {
   \cueRow "a2" \column { "+ Trombone" } \vspace #0.7
   \cueRow "a3" \column { "+ Winds" } \vspace #0.7
   \cueRow "a4" \column { "+ Trumpet 2" "− Snare" } \vspace #0.7
-  \cueRow "a5" \column { "+ Snare" "+ Bass Drum" "+ Tuba" } }
+  \cueRow "a5" \column { "+ Snare" "+ Trumpet 1" "+ Tuba" "+ Bass Drum" } }
 % after A's second system: play A again (A A ...), a big repeat sign in the watermark grey
 bigRepeat = \markup \with-color \watermarkGrey \concat {
   \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t }
   \hspace #1.2 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
   \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 }
-% after B: back to A, a grey A as tall as the system, under B's last bar, with
-% an arrow curving up its right side
-backToA = \markup \with-color \watermarkGrey \concat {
-  \fontsize #17.4 \bold "A"
-  \hspace #0.6
-  \combine
-    \path #2.2 #'((moveto 0 2) (curveto 6 2 8 8 8 19))
-    \polygon #'((5 . 18.5) (11 . 18.5) (8 . 24.5)) }
+% after B: "to A" in the watermark grey, under B's last bar
+backToA = \markup \with-color \watermarkGrey \bold \concat { \fontsize #14 "to" \hspace #1.5 \fontsize #19.5 "A" }
 spacingSecondLine = #1.9  % tuned by eye against the first line
 repeatSignY = #-17  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
@@ -461,26 +455,23 @@ spencer-form-print-B = {
   \sectionWatermark "B" #12
   % B: high and low trade 4-bar blocks, one system each, the first three ending in a half bar (84, 88, 92); 96 is a full bar on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*3
-  % back to A: drawn under the last bar like the section letters
-  \once \override Score.RehearsalMark.layer = #-5
-  \once \override Score.RehearsalMark.outside-staff-priority = ##f
-  \once \override Score.RehearsalMark.self-alignment-X = #LEFT
-  \mark \markup \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(0 . -19.6) \backToA
   s1
+  % back to A: drawn under the last bar like the section letters, ending at the final bar line
+  \once \override Score.TextMark.layer = #-5 \once \override Score.TextMark.font-size = #2
+  \once \override Score.TextMark.outside-staff-priority = ##f
+  \textEndMark \markup \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(-1 . -15) \general-align #X #RIGHT \backToA
 }
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
-% with trumpet 2 (a4), trumpet 1 and tuba (a5). The snare shows its rhythm on
-% the first system only; on the second it rests and drops out (French score).
+% with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).
 % The 6/8 winds' half-way bar lines are hidden, and the staff above it stops its
 % bar lines there, so none crosses the winds staff.
 % A and B print as two scores, so A's short second line can be ragged.
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
-spencer-snare-print = \cut \spencerDrums { \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | } R1 R2 }
 spencerPrintA = \new StaffGroup <<
   \new DrumStaff = "Snare" \with {
-      instrumentName = "Snare"
+      instrumentName = "Snare" shortInstrumentName = "S.D."
       drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-    { \spencer-snare-print }
+    { \cut \spencerDrums \spencer-snare-A }
   \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
@@ -490,7 +481,8 @@ spencerPrintA = \new StaffGroup <<
   \new GrandStaff <<
     \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" }
       { \clef treble \key d \minor \cut \spencer-tpt-one-A }
-    \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
+    \new Staff = "Tuba" \with { instrumentName = \markup \center-column { "Tuba" "Bass Drum" }
+                                shortInstrumentName = \markup \center-column { "Tba" "BD" } }
       { \clef bass \key d \minor \cut \spencer-tuba-A }
   >>
 >>

@@ -2,7 +2,7 @@
 % Propreantepenultimatum_Spencer.ly: short score, MIDI and full score. The music is in
 % Propreantepenultimatum_Spencer-music.ily; the parts are Propreantepenultimatum_Spencer_Parts.ly.
 \include "Propreantepenultimatum_Spencer-music.ily"
-#(set-global-staff-size 17)  % one page, C included
+#(set-global-staff-size 16.5)  % one page, C included
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato"
           subtitle = \markup \fontsize #-6 "Form: A A B A B C A" }

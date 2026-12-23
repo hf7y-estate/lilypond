@@ -6,3 +6,7 @@
 */*.wav
 *.swp
 *.mp3
+*.swo
+*.swn
+*.sublime-workspace
+*.autosave.h2song

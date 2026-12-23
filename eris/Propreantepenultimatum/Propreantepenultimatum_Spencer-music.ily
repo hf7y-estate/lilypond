@@ -500,7 +500,7 @@ spencer-form-print-A = {
   s1*3 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
-  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \overlay { \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(28 . -34) \general-align #X #RIGHT \general-align #Y #DOWN \smallMarkText \markuplist { "to A" } \cueList } }
+  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \cueList }
 }
 % B prints as two scores: systems 1-2 with long names, systems 3-4 without
 % names or indent (like A's second system)
@@ -512,7 +512,7 @@ spencer-form-print-B-one = {
   % B: high and low trade blocks, one system each; the first three end in a 3/2 bar (Spencer's half bars joined to the bar before); the last ends on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2
 }
-spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 \smallMarkEnd #18 \markuplist { "to A" "then B" } }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 }
 % A beam that starts on a rest (the winds' r8[ x x]) gets a short stem
 % hanging from it over the rest, pointing down at it without touching
 #(define (beam-rest-stub grob)
@@ -544,11 +544,6 @@ midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-ba
 % no bracket at the system start: only trumpets 1 and tubas are braced
 % A's first system: the snares alone (a1), their first four bars, three times;
 % the A watermark and the tempo sit here, and the systems below continue A
-% the words on the snare rhythm (as in the full score, without the brackets)
-spencer-words-print = \lyricmode {
-  \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
-  "matum"1 \skip 4. Pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
-}
 spencerPrintSnare = << \new DrumStaff = "Snare" \with {
     instrumentName = "Snares"
     drumStyleTable = #percussion-style
@@ -560,9 +555,7 @@ spencerPrintSnare = << \new DrumStaff = "Snare" \with {
   \once \override Score.BarLine.extra-spacing-width = #'(-5 . 0)
   \tweak outside-staff-priority ##f \tweak Y-offset #2.6 \numRepeats "4×"
 }
-  \new Lyrics \with { alignAboveContext = "Snare" \override LyricText.font-size = #5
-    \override VerticalAxisGroup.nonstaff-relatedstaff-spacing = #'((basic-distance . 2) (padding . 0.5)) }
-    { \shiftDurations #-1 #0 \spencer-words-print }
+  % (no words in the short score)
 >>
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }

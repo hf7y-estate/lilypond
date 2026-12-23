@@ -42,7 +42,9 @@ In B, the tuba and drums rest for its first four bars. The trombone's first low-
 Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A's short second line can stay ragged):
 - **Snare loop:** a one-line snare system above A shows the 4-bar loop inside a 4× repeat. Bar 4 sits under an ending bracket labelled "1–3 not 4" (`spencerPrintSnare`). The tempo mark goes above this system.
 - **Section letters:** a big grey "A" and "B", drawn as watermarks in the left margin at the top of each section (`sectionWatermark`). They sit behind the notation and take no space; with and without them, the instrument names land in the same places. A letter must not reach above its own section's first staff, because an earlier system would be covered.
-- **Staff size** is 18 (Global.ly's default is 20), to keep one page.
+- **C** prints after B on the same page as one line: a grand staff of four held chords, each tied across 4 bars (trumpets 1 and 2 above, trombone and tuba below).
+- **Staff size** is 17 (Global.ly's default is 20), so A, B and C fit on one page with the snare system kept.
+- **Names:** each section's first system has full instrument names. The names have a white outline where they sit on a grey letter. On notes and clefs the outline cut gaps in the staff lines, so it's on the names only.
 - **A1–A5** share their music, so the page prints them once, on two systems: 4 bars, then 3. The short second line is ragged, with the cue box to its right.
   - bars 1–4 under a 3× repeat, then bars 13–15, then a double bar. Sections repeat as a rule, so there's no repeat sign at the end.
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.

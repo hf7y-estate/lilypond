@@ -14,7 +14,7 @@
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat,
 % F-sharp -> closed hi-hat.
 \include "../Global.ly"
-#(set-global-staff-size 18)  % a little smaller, to keep the score on one page
+#(set-global-staff-size 17)  % smaller, so A, B and C fit on one page
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "raw potato" }
 
@@ -336,7 +336,7 @@ sectionWatermark = #(define-music-function (letter) (string?)
      \once \override Score.RehearsalMark.break-align-symbols = #'(left-edge)
      \once \override Score.RehearsalMark.self-alignment-X = #LEFT
      \mark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
-       \translate #'(-16 . -34)
+       \translate #'(-16 . -30)
        \with-color #(x11-color 'grey85)
        \fontsize #18 \bold #letter #})
 % Box and staff names share one vocabulary: snare (S.D.), trombone (Tbn),
@@ -382,28 +382,32 @@ spencer-form-print-B = {
 midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 spencerPrintA = \new StaffGroup <<
   % drums are not printed (the cue box names them; the MIDI plays them)
-  \new Staff = "Trumpet 1" \with { instrumentName = "Tpt 1" }
+  \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" }
     << \spencer-form-print-A \midBarsTop { \clef treble \key d \minor \cut \spencer-tpt-one-A } >>
   % winds and trumpet 2 on one staff, one voice
-  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Ww" "Tpt 2" } }
+  \new Staff = "Winds" \with { instrumentName = \markup \center-column { "Winds" "Trumpet 2" } }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
-  \new Staff = "Trombone" \with { instrumentName = "Tbn" }
+  \new Staff = "Trombone" \with { instrumentName = "Trombone" }
     { \clef bass \key d \minor \cut \spencer-tbn-A }
-  \new Staff = "Tuba" \with { instrumentName = "Tba" }
+  \new Staff = "Tuba" \with { instrumentName = "Tuba" }
     { \clef bass \key d \minor \cut \spencer-tuba-A }
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
 spencerPrintB = \new StaffGroup <<
-  \new Staff = "High" \with { instrumentName = \markup \center-column { "Tpt" "Ww" }
+  \new Staff = "High" \with { instrumentName = \markup \center-column { "Trumpets" "Winds" }
                               shortInstrumentName = \markup \center-column { "Tpt" "Ww" } }
     << \spencer-form-print-B { \clef treble \key d \minor \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
-  \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
+  \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
     { \clef bass \key d \minor \cut \spencer-tbn-B }
-  \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
+  \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
     { \clef bass \key d \minor \cut \spencer-tuba-B-print \bar "|." }
 >>
 
 spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
+    % a white outline on the instrument names, which sit on the grey letters
+    % (on notes and clefs it cut gaps in the staff lines, so only here)
+    \context { \Score
+      \override InstrumentName.whiteout = #3 \override InstrumentName.whiteout-style = #'outline }
     \context { \Score endRepeatBarType = #":|." }  % no flared bracket (Global.ly sets :|])
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
@@ -430,7 +434,7 @@ spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
         \null } }
 }
 % the snare's loop, on its own line above A: it plays passes 1-3, not the 4th
-spencerPrintSnare = \new DrumStaff \with { instrumentName = "S.D."
+spencerPrintSnare = \new DrumStaff \with { instrumentName = "Snare"
     drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
   { \sectionWatermark "A" \tempo 2 = 100
     \cut \spencerDrums {
@@ -446,8 +450,20 @@ spencerPrintSnare = \new DrumStaff \with { instrumentName = "S.D."
     \numRepeats "4×"
   }
 \score { \spencerPrintSnare \layout { \spencerPrintLayout ragged-last = ##f ragged-right = ##f } }  % justified
-\score { \spencerPrintA \layout { \spencerPrintLayout ragged-last = ##t short-indent = 0 } }
-\score { \spencerPrintB \layout { \spencerPrintLayout } }
+\score { \spencerPrintA \layout { \spencerPrintLayout indent = 20\mm ragged-last = ##t short-indent = 0 } }
+\score { \spencerPrintB \layout { \spencerPrintLayout indent = 20\mm } }
+% C on the page: Spencer's closing long notes as four held chords on one grand
+% staff, one line (trumpets 1 and 2 above, trombone and tuba below)
+spencerPrintC = \new PianoStaff \with { instrumentName = \markup \center-column { "Trumpets 1, 2" "Trombone, Tuba" } }
+<<
+  \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C"
+    <cis' es''>1~ q~ q~ q | <d' d''>1~ q~ q~ q | <cis' es''>1~ q~ q~ q | <es' c''>1~ q~ q~ q \bar "|." }
+  \new Staff { \clef bass \key d \minor \time 2/2
+    <es, bes>1~ q~ q~ q | <d, a>1~ q~ q~ q | <es, bes>1~ q~ q~ q | <f, g>1~ q~ q~ q \bar "|." }
+>>
+\score { \spencerPrintC \layout { \spencerPrintLayout indent = 24\mm
+  \context { \Score \override SpacingSpanner.spacing-increment = #0.6 } } }  % 16 bars on one line
+
 \score { \unfoldRepeats \spencerScore \midi { } }
 
 % ---- the long score: the whole form written out, every part, drums below -----

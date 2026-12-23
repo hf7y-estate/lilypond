@@ -20,7 +20,7 @@ cd ~/Documents/Projects/lilypond/eris/Propreantepenultimatum
 | `./spencer.sh parts` | the parts: `Propreantepenultimatum_Spencer_Parts-*.pdf` (about 9 s) |
 | `./spencer.sh bars` | the sections with their full-score bars and start times |
 
-FROM is a section (`a1`–`a5` for the first A's passes, `B`, `A2nd`, `B2nd`, `C`, `Alast`), a full-score bar (`b120`) or seconds (`95`). The section table in `spencer.sh` assumes the form A A B A B C A; change it there if the form changes.
+FROM is a section (`a1`–`a5` for the first A's passes, `B`, `C`, `A2nd`, `B2nd`, `C2nd`), a full-score bar (`b120`) or seconds (`95`). The section table in `spencer.sh` assumes the form A A B A B C A; change it there if the form changes.
 
 ## Where things are
 

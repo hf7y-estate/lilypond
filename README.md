@@ -13,6 +13,3 @@ muertos/recheck.sh       # compare the notes with the source PDFs, which are not
 muertos/chords.sh        # compare the chords with the same PDFs
 muertos/publish.sh       # both checks, then build, push to the site and read it back
 ```
-
-`bin/tests/ci.sh` runs the songbook's tests. The ones that engrave skip themselves where
-LilyPond is missing.

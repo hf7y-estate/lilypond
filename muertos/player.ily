@@ -70,7 +70,7 @@
 % packs the systems from the top of the card (ragged-bottom). One staff
 % size for every card (Phone.ly's set-global-staff-size).
 %
-% Every run writes <output>-layout.txt for tests/ddlm-player.sh:
+% Every run writes <output>-layout.txt (build.sh reads it):
 %   system <TAB> song <TAB> systems <TAB> staff height in pt (0.01pt)
 %   page <TAB> song <TAB> card <TAB> its first system <TAB> systems <TAB>
 %        its first bar <TAB> mark|rest|none   (one per card after the first)
@@ -103,7 +103,7 @@
 #(define player-card-systems-first 11)
 #(define player-card-systems 11)
 % playerLayout = ##f before the \include: keep the score's own breaks
-% (tests/mellophone.sh's fixture needs its \break)
+% (for a score with its own \break)
 #(define player-layout-on (if (defined? 'playerLayout) playerLayout #t))
 
 %% ---------------------------------------------------------------- music

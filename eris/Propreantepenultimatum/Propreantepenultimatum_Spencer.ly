@@ -394,12 +394,12 @@ spencerPrintA = \new StaffGroup <<
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
 spencerPrintB = \new StaffGroup <<
-  \new Staff = "High" \with {
+  \new Staff = "High" \with { instrumentName = \markup \center-column { "Tpt" "Ww" }
                               shortInstrumentName = \markup \center-column { "Tpt" "Ww" } }
     << \spencer-form-print-B { \clef treble \key d \minor \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
-  \new Staff = "Trombone" \with { shortInstrumentName = "Tbn" }
+  \new Staff = "Trombone" \with { instrumentName = "Tbn" shortInstrumentName = "Tbn" }
     { \clef bass \key d \minor \cut \spencer-tbn-B }
-  \new Staff = "Tuba" \with { shortInstrumentName = "Tba" }
+  \new Staff = "Tuba" \with { instrumentName = "Tba" shortInstrumentName = "Tba" }
     { \clef bass \key d \minor \cut \spencer-tuba-B-print \bar "|." }
 >>
 
@@ -468,7 +468,7 @@ spencerPrintSnare = \new DrumStaff \with { instrumentName = "Snare"
   }
 \score { \spencerPrintSnare \layout { \spencerPrintLayout ragged-last = ##f ragged-right = ##f } }  % justified
 \score { \spencerPrintA \layout { \spencerPrintLayout indent = 20\mm ragged-last = ##t short-indent = 0 } }
-\score { \spencerPrintB \layout { \spencerPrintLayout indent = 0 } }
+\score { \spencerPrintB \layout { \spencerPrintLayout } }  % short names on every system
 % C on the page: Spencer's closing long notes as four held chords on one grand
 % staff, each written once in a 4x repeat, tied over (trumpets above, trombone
 % and tuba below); no names

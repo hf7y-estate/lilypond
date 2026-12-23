@@ -418,6 +418,9 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 % INDENT is the score's indent in mm: the mark is placed from the staff's left
 % edge, so subtracting the indent lines the letters up on the page.
 #(set-global-staff-size 17)  % the short score's size (the parts file sets its own after the include): fonts for measuring the names
+% the two braced staves (A: trumpets 1 + tubas, B: trombones + tubas) sit closer
+% than the other staves, and systems further apart than either
+bracedPairSpacing = #'((basic-distance . 7.5) (minimum-distance . 6.5) (padding . 1))
 % Ragged left: each score is indented just enough for its names (and brace).
 % The names are measured here, so the indents follow any change to them.
 nameTbnA = "Trombones"
@@ -543,7 +546,7 @@ spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar 
                                \override Beam.stencil = #beam-rest-stub }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
   \new GrandStaff <<
-    \new Staff = "Trumpet 1" \with { instrumentName = \nameTptA }
+    \new Staff = "Trumpet 1" \with { instrumentName = \nameTptA \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
       { \clef treble \key d \minor \cut \spencer-tpt-one-A }
     \new Staff = "Tuba" \with { instrumentName = \nameTbaA
                                 }
@@ -557,7 +560,7 @@ spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:
       << $form { \clef treble \key d \minor \cut \partCombine $tptOne $tptTwo } >>
     \new GrandStaff <<  % trombones and tubas braced
       % they first show on B's second system, which takes the short name
-      \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Tbn" }
+      \new Staff = "Trombone" \with { instrumentName = "Trombones" shortInstrumentName = "Tbn" \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
         { \clef bass \key d \minor \cut $tbn }
       \new Staff = "Tuba" \with { instrumentName = "Tubas" shortInstrumentName = "Tba" }
         { \clef bass \key d \minor \cut $tuba }

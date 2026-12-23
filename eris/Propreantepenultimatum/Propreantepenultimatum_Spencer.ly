@@ -9,7 +9,7 @@
 
 % one page: tighter spacing between systems and between the A and B scores
 \paper {
-  system-system-spacing = #'((basic-distance . 11) (minimum-distance . 8) (padding . 2) (stretchability . 4))
+  system-system-spacing = #'((basic-distance . 14) (minimum-distance . 11) (padding . 3) (stretchability . 4))
   score-system-spacing = #'((basic-distance . 12) (minimum-distance . 10) (padding . 3) (stretchability . 4))
   markup-system-spacing.padding = #1
   % Global.ly's page headers without its "2026" watermark

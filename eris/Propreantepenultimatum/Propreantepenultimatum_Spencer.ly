@@ -14,7 +14,7 @@
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat,
 % F-sharp -> closed hi-hat.
 \include "../Global.ly"
-#(set-global-staff-size 17)  % smaller, so A, B and C fit on one page
+#(set-global-staff-size 18)  % C may run onto page 2
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "raw potato" }
 
@@ -394,20 +394,37 @@ spencerPrintA = \new StaffGroup <<
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
 spencerPrintB = \new StaffGroup <<
-  \new Staff = "High" \with { instrumentName = \markup \center-column { "Trumpets" "Winds" }
+  \new Staff = "High" \with {
                               shortInstrumentName = \markup \center-column { "Tpt" "Ww" } }
     << \spencer-form-print-B { \clef treble \key d \minor \cut \partCombine \spencer-tpt-one-B \spencer-tpt-two-B \bar "|." } >>
-  \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" }
+  \new Staff = "Trombone" \with { shortInstrumentName = "Tbn" }
     { \clef bass \key d \minor \cut \spencer-tbn-B }
-  \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
+  \new Staff = "Tuba" \with { shortInstrumentName = "Tba" }
     { \clef bass \key d \minor \cut \spencer-tuba-B-print \bar "|." }
 >>
 
 spencerPrintLayout = \layout { indent = 12\mm short-indent = 12\mm
-    % a white outline on the instrument names, which sit on the grey letters
-    % (on notes and clefs it cut gaps in the staff lines, so only here)
+    % a white outline around braces, clefs, notes and names, so they read over
+    % the grey letters. They sit on layer -1: above the letters (-5), below the
+    % staff lines (0), so the outline never cuts a staff line.
     \context { \Score
-      \override InstrumentName.whiteout = #3 \override InstrumentName.whiteout-style = #'outline }
+      \override InstrumentName.whiteout = #3 \override InstrumentName.whiteout-style = #'outline \override InstrumentName.layer = #-1
+      \override SystemStartBrace.whiteout = #3 \override SystemStartBrace.whiteout-style = #'outline \override SystemStartBrace.layer = #-1
+      \override SystemStartBracket.whiteout = #3 \override SystemStartBracket.whiteout-style = #'outline \override SystemStartBracket.layer = #-1
+      \override SystemStartBar.whiteout = #3 \override SystemStartBar.whiteout-style = #'outline \override SystemStartBar.layer = #-1
+      \override Clef.whiteout = #3 \override Clef.whiteout-style = #'outline \override Clef.layer = #-1
+      \override KeySignature.whiteout = #3 \override KeySignature.whiteout-style = #'outline \override KeySignature.layer = #-1
+      \override TimeSignature.whiteout = #3 \override TimeSignature.whiteout-style = #'outline \override TimeSignature.layer = #-1
+      \override NoteHead.whiteout = #3 \override NoteHead.whiteout-style = #'outline \override NoteHead.layer = #-1
+      \override Accidental.whiteout = #3 \override Accidental.whiteout-style = #'outline \override Accidental.layer = #-1
+      \override Rest.whiteout = #3 \override Rest.whiteout-style = #'outline \override Rest.layer = #-1
+      \override MultiMeasureRest.whiteout = #3 \override MultiMeasureRest.whiteout-style = #'outline \override MultiMeasureRest.layer = #-1
+      \override Dots.whiteout = #3 \override Dots.whiteout-style = #'outline \override Dots.layer = #-1
+      \override Stem.whiteout = #3 \override Stem.whiteout-style = #'outline \override Stem.layer = #-1
+      \override Beam.whiteout = #3 \override Beam.whiteout-style = #'outline \override Beam.layer = #-1
+      \override Flag.whiteout = #3 \override Flag.whiteout-style = #'outline \override Flag.layer = #-1
+      \override Tie.whiteout = #3 \override Tie.whiteout-style = #'outline \override Tie.layer = #-1
+      \override Slur.whiteout = #3 \override Slur.whiteout-style = #'outline \override Slur.layer = #-1 }
     \context { \Score endRepeatBarType = #":|." }  % no flared bracket (Global.ly sets :|])
     % doubled notes and rests are split at the bar lines and tied
     \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
@@ -451,18 +468,24 @@ spencerPrintSnare = \new DrumStaff \with { instrumentName = "Snare"
   }
 \score { \spencerPrintSnare \layout { \spencerPrintLayout ragged-last = ##f ragged-right = ##f } }  % justified
 \score { \spencerPrintA \layout { \spencerPrintLayout indent = 20\mm ragged-last = ##t short-indent = 0 } }
-\score { \spencerPrintB \layout { \spencerPrintLayout indent = 20\mm } }
+\score { \spencerPrintB \layout { \spencerPrintLayout indent = 0 } }
 % C on the page: Spencer's closing long notes as four held chords on one grand
-% staff, one line (trumpets 1 and 2 above, trombone and tuba below)
-spencerPrintC = \new PianoStaff \with { instrumentName = \markup \center-column { "Trumpets 1, 2" "Trombone, Tuba" } }
+% staff, each written once in a 4x repeat, tied over (trumpets above, trombone
+% and tuba below); no names
+spencerPrintC = \new PianoStaff
 <<
   \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C"
-    <cis' es''>1~ q~ q~ q | <d' d''>1~ q~ q~ q | <cis' es''>1~ q~ q~ q | <es' c''>1~ q~ q~ q \bar "|." }
+    \repeat volta 4 { <cis' es''>1\laissezVibrer } \numRepeats "4×"
+    \repeat volta 4 { <d' d''>1\laissezVibrer } \numRepeats "4×"
+    \repeat volta 4 { <cis' es''>1\laissezVibrer } \numRepeats "4×"
+    \repeat volta 4 { <es' c''>1\laissezVibrer } \numRepeats "4×" \bar "|." }
   \new Staff { \clef bass \key d \minor \time 2/2
-    <es, bes>1~ q~ q~ q | <d, a>1~ q~ q~ q | <es, bes>1~ q~ q~ q | <f, g>1~ q~ q~ q \bar "|." }
+    \repeat volta 4 { <es, bes>1\laissezVibrer }
+    \repeat volta 4 { <d, a>1\laissezVibrer }
+    \repeat volta 4 { <es, bes>1\laissezVibrer }
+    \repeat volta 4 { <f, g>1\laissezVibrer } \bar "|." }
 >>
-\score { \spencerPrintC \layout { \spencerPrintLayout indent = 24\mm
-  \context { \Score \override SpacingSpanner.spacing-increment = #0.6 } } }  % 16 bars on one line
+\score { \spencerPrintC \layout { \spencerPrintLayout indent = 0 } }  % each chord held: once, in a 4x repeat
 
 \score { \unfoldRepeats \spencerScore \midi { } }
 

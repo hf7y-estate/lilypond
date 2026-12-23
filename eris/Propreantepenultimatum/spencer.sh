@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# eris/Propreantepenultimatum/spencer.sh -- build and hear Spencer's score, offline.
+#
+#   ./spencer.sh build          engrave: Propreantepenultimatum_Spencer.pdf, -full.pdf, .midi
+#   ./spencer.sh play [FROM]    build, render the MIDI to audio, play it in VLC
+#   ./spencer.sh watch [FROM]   rebuild and replay every time the .ly is saved (Ctrl-C stops)
+#   ./spencer.sh mp3            build, then write Propreantepenultimatum_Spencer.mp3
+#   ./spencer.sh bars           list the sections with their bars and start times
+#
+# FROM: a section (A1-A5 = the first A's passes, B, A2nd, B2nd, C, Alast),
+# a full-score bar number (b120), or seconds (95). Default: the start.
+# Audio goes to the default output (the Bluetooth headset when it is connected).
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+src="$here/Propreantepenultimatum_Spencer.ly"
+midi="$here/Propreantepenultimatum_Spencer.midi"
+sf2=/usr/share/sounds/sf2/FluidR3_GM.sf2
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/eris-render"
+wav="$cache/spencer.wav"
+mkdir -p "$cache"
+
+build() {
+  local log="$cache/lilypond.log"
+  if ! (cd "$here" && lilypond -I .. "$src") >"$log" 2>&1 || grep -q 'error:' "$log"; then
+    grep -E -A3 'error' "$log" >&2 || tail -20 "$log" >&2
+    echo "spencer.sh: LilyPond failed (full log: $log)" >&2
+    return 1
+  fi
+  grep -E 'warning: (barcheck|unterminated|unmapped)|spencerDrums' "$log" >&2 || true
+  echo "built: $(basename "$src" .ly).pdf, -full.pdf, .midi"
+}
+
+render() {  # MIDI -> WAV with FluidSynth and the General MIDI sound font
+  fluidsynth -ni -g 0.8 -r 44100 -F "$wav" "$sf2" "$midi" >/dev/null 2>&1
+}
+
+# start time in seconds for FROM, read off the MIDI's tempo and time signatures
+seconds() {
+  python3 - "$midi" "${1:-0}" <<'EOF'
+import sys, struct
+path, want = sys.argv[1], sys.argv[2]
+d = open(path, 'rb').read()
+tpq = struct.unpack('>H', d[12:14])[0]
+# track 0 holds the tempo and the time signatures
+i = 14; assert d[i:i+4] == b'MTrk'; n = struct.unpack('>I', d[i+4:i+8])[0]; t = d[i+8:i+8+n]
+p = 0; tick = 0; ev = []; run = 0
+def vlq():
+    global p
+    v = 0
+    while True:
+        b = t[p]; p += 1; v = (v << 7) | (b & 127)
+        if b < 128: return v
+while p < len(t):
+    tick += vlq(); b = t[p]
+    if b == 0xFF:
+        typ = t[p+1]; p += 2; ln = vlq(); data = t[p:p+ln]; p += ln
+        if typ == 0x51: ev.append((tick, 'tempo', int.from_bytes(data, 'big')))
+        if typ == 0x58: ev.append((tick, 'ts', data[0] * 4 * tpq // (2 ** data[1])))
+    elif b in (0xF0, 0xF7): p += 1; p += vlq()
+    else:
+        if b & 0x80: run = b; p += 1
+        p += 1 if (run & 0xF0) in (0xC0, 0xD0) else 2
+def sec(tk):  # ticks -> seconds
+    s = 0; last = 0; us = 500000
+    for tt, k, v in ev:
+        if k != 'tempo' or tt > tk: continue
+        s += (tt - last) * us / tpq / 1e6; last = tt; us = v
+    return s + (tk - last) * us / tpq / 1e6
+def bar_tick(bar):  # full-score bar number -> tick
+    tss = sorted((tt, v) for tt, k, v in ev if k == 'ts')
+    tk, n, j, length = 0, 1, 0, tss[0][1]
+    while n < bar:
+        while j < len(tss) and tss[j][0] <= tk: length = tss[j][1]; j += 1
+        tk += length; n += 1
+    return tk
+# sections: full-score bar where each starts (form A A B A B C A; each A is 75 bars)
+sections = {'A1': 1, 'A2': 16, 'A3': 31, 'A4': 46, 'A5': 61, 'A': 1,
+            'B': 151, 'A2nd': 167, 'B2nd': 242, 'C': 258, 'Alast': 274}
+if want == 'list':
+    for k, b in sections.items(): print(f"{k:6} bar {b:3}  {sec(bar_tick(b)):6.1f}s")
+elif want in sections: print(f"{sec(bar_tick(sections[want])):.2f}")
+elif want[:1] in 'bB' and want[1:].isdigit(): print(f"{sec(bar_tick(int(want[1:]))):.2f}")
+else: print(float(want))
+EOF
+}
+
+play() {
+  local start; start=$(seconds "${1:-0}")
+  echo "playing from ${start}s (Ctrl-C stops)"
+  # --playlist-autostart: this machine's vlcrc turns autostart off
+  cvlc --playlist-autostart --play-and-exit --start-time="$start" "$wav" </dev/null >/dev/null 2>&1
+}
+
+case "${1:-play}" in
+  build) build ;;
+  bars) [ -f "$midi" ] || build; seconds list ;;
+  mp3) build && render && lame --quiet -V2 "$wav" "$here/Propreantepenultimatum_Spencer.mp3" && echo "wrote Propreantepenultimatum_Spencer.mp3" ;;
+  play) build && render && play "${2:-0}" ;;
+  watch)
+    from="${2:-0}"; vlc_pid=
+    stop_vlc() { [ -n "$vlc_pid" ] && { pkill -P "$vlc_pid" 2>/dev/null; kill "$vlc_pid" 2>/dev/null; }; vlc_pid=; }
+    trap 'stop_vlc; exit 0' INT TERM
+    last=
+    while true; do
+      now=$(stat -c %Y "$src")
+      if [ "$now" != "$last" ]; then
+        last=$now
+        stop_vlc
+        if build && render; then play "$from" & vlc_pid=$!; fi
+      fi
+      sleep 1
+    done ;;
+  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

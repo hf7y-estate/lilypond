@@ -455,14 +455,15 @@ sectionWatermark = #(define-music-function (letter indent) (string? number?)
   #{ \sectionWatermarkRaised #letter #indent #0 #})
 watermarkGrey = #(x11-color 'grey85)
 % small grey letters in the watermark style: where the form goes next
-smallMarkText = #(define-scheme-function (letters) (string?)
-  #{ \markup \with-color \watermarkGrey \bold \fontsize #14 #letters #})
-% drawn under the last bar of a system, ending at its final bar line
-smallMarkEnd = #(define-music-function (letters down) (string? number?)
+smallMarkText = #(define-scheme-function (lines) (markup-list?)
+  #{ \markup \with-color \watermarkGrey \bold \fontsize #8
+       \override #'(baseline-skip . 4.2) \right-column #lines #})
+% drawn at the lower right of a system, ending at its final bar line
+smallMarkEnd = #(define-music-function (down lines) (number? markup-list?)
   #{ \once \override Score.TextMark.layer = #-5
      \once \override Score.TextMark.outside-staff-priority = ##f
      \textEndMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
-       \translate #(cons -1 (- down)) \general-align #X #RIGHT \smallMarkText #letters #})
+       \translate #(cons 6 (- down)) \general-align #X #RIGHT \general-align #Y #DOWN \smallMarkText #lines #})
 % A's staves are in the order they come in, top to bottom (trumpet 1 and tuba,
 % both in at a5, share a brace). The snares' first four bars are a system of
 % their own above (spencerPrintSnare); the cue list beside A's last system gives a1-a5.
@@ -499,7 +500,7 @@ spencer-form-print-A = {
   s1*3 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
-  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \overlay { \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(2 . -24) \smallMarkText "A" \cueList } }
+  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \overlay { \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(28 . -34) \general-align #X #RIGHT \general-align #Y #DOWN \smallMarkText \markuplist { "to A" } \cueList } }
 }
 % B prints as two scores: systems 1-2 with long names, systems 3-4 without
 % names or indent (like A's second system)
@@ -511,7 +512,7 @@ spencer-form-print-B-one = {
   % B: high and low trade blocks, one system each; the first three end in a 3/2 bar (Spencer's half bars joined to the bar before); the last ends on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2
 }
-spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 \smallMarkEnd "A B" #10 }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 \smallMarkEnd #18 \markuplist { "to A" "then B" } }
 % A beam that starts on a rest (the winds' r8[ x x]) gets a short stem
 % hanging from it over the rest, pointing down at it without touching
 #(define (beam-rest-stub grob)
@@ -639,7 +640,7 @@ spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }
-    \repeat volta 2 { <es' c''>1~ q1 } \smallMarkEnd "A" #12 }
+    \repeat volta 2 { <es' c''>1~ q1 } \smallMarkEnd #18 \markuplist { "to A" "then end" } }
   \new Staff { \clef bass \key d \minor \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }
     \repeat volta 2 { <d, a>1~ q1 }

@@ -4,7 +4,7 @@
 \include "Propreantepenultimatum_Spencer-music.ily"
 % staff size 17 is set in the .ily, before the names are measured
 
-\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato"
+\header { composer = "Rapa Tato"
           subtitle = \markup \fontsize #-6 "Form: A B C A B C" }
 
 % one page: tighter spacing between systems and between the A and B scores

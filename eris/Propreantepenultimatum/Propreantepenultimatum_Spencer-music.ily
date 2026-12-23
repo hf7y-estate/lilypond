@@ -460,16 +460,16 @@ watermarkGrey = #(x11-color 'grey85)
 % one row of the cue list: the pass in a fixed-width column, then its lines
 #(define-markup-command (cueRow layout props num desc) (markup? markup?)
   (interpret-markup layout props
-    #{ \markup \line { \vcenter \pad-to-box #'(0 . 4) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
+    #{ \markup \line { \vcenter \pad-to-box #'(0 . 6) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
 % rows stacked with an even gap between them, whatever their number of lines
 #(define-markup-command (paddedColumn layout props pad args) (number? markup-list?)
   (stack-stencils Y DOWN pad (interpret-markup-list layout props args)))
 cueList = \markup \small \override #'(baseline-skip . 2.3) \paddedColumn #3.4 {
-  \cueRow "A1" \column { "Snares" }
-  \cueRow "A2" \column { "+ Trombones" }
-  \cueRow "A3" \column { "+ Winds" }
-  \cueRow "A4" \column { "+ Trumpets 2" "− Snares" }
-  \cueRow "A5" \column { "+ Snares" "+ Trumpets 1" "+ Tubas" "+ Bass Drums" } }
+  \cueRow "pro" \column { "Snares" }
+  \cueRow "pre" \column { "+ Trombones" }
+  \cueRow "ante" \column { "+ Winds" }
+  \cueRow "pen" \column { "+ Trumpets 2" "− Snares" }
+  \cueRow "ulti." \column { "+ Snares" "+ Trumpets 1" "+ Tubas" "+ Bass Drums" } }
 % after A's second system: A is played five times (a1-a5), a big repeat sign
 % with "5×" over it, in the watermark grey
 bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold "5×" \vspace #0.4 \concat {
@@ -533,7 +533,12 @@ midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-ba
 % no bracket at the system start: only trumpets 1 and tubas are braced
 % A's first system: the snares alone (a1), their first four bars, three times;
 % the A watermark and the tempo sit here, and the systems below continue A
-spencerPrintSnare = \new DrumStaff \with {
+% the words on the snare rhythm (as in the full score, without the brackets)
+spencer-words-print = \lyricmode {
+  \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
+  "matum"1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
+}
+spencerPrintSnare = << \new DrumStaff \with {
     instrumentName = "Snares"
     drumStyleTable = #percussion-style
     \override StaffSymbol.line-count = #1
@@ -542,6 +547,8 @@ spencerPrintSnare = \new DrumStaff \with {
   \cut \spencerDrums { \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | } }
   \numRepeats "3×"
 }
+  \new Lyrics { \shiftDurations #-1 #0 \spencer-words-print }
+>>
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
     << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>

@@ -369,11 +369,11 @@ spencer-form-print-A = {
   \tweak outside-staff-priority ##f \tweak Y-offset #cueBoxY
   \textEndMark \markup \general-align #Y #CENTER \pad-markup #1.5 \small
     \override #'(baseline-skip . 2.3) \column {
-      \cueRow "a1" \column { "snare" } \vspace #0.7
-      \cueRow "a2" \column { "+ trombone" } \vspace #0.7
-      \cueRow "a3" \column { "+ winds" } \vspace #0.7
-      \cueRow "a4" \column { "+ trumpet 2" "− snare" } \vspace #0.7
-      \cueRow "a5" \column { "all" } }
+      \cueRow "a1" \column { "Snare" } \vspace #0.7
+      \cueRow "a2" \column { "+ Trombone" } \vspace #0.7
+      \cueRow "a3" \column { "+ Winds" } \vspace #0.7
+      \cueRow "a4" \column { "+ Trumpet 2" "− Snare" } \vspace #0.7
+      \cueRow "a5" \column { "+ Snare" "+ Bass Drum" "+ Tuba" } }
 }
 spencer-form-print-B = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters

@@ -5,6 +5,7 @@
 #   ./spencer.sh play [FROM]    build, render the MIDI to audio, play it in VLC
 #   ./spencer.sh watch [FROM]   rebuild and replay every time the .ly is saved (Ctrl-C stops)
 #   ./spencer.sh mp3            build, then write Propreantepenultimatum_Spencer.mp3
+#   ./spencer.sh parts          engrave the parts: Propreantepenultimatum_Spencer_Parts-<part>.pdf
 #   ./spencer.sh bars           list the sections with their bars and start times
 #
 # FROM: a section (a1-a5 = the first A's passes, as in the cue list; B, A2nd, B2nd, C, Alast),
@@ -95,6 +96,12 @@ play() {
 case "${1:-play}" in
   build) build ;;
   bars) [ -f "$midi" ] || build; seconds list ;;
+  parts)
+    log="$cache/parts.log"
+    if ! (cd "$here" && lilypond -I .. "$here/Propreantepenultimatum_Spencer_Parts.ly") >"$log" 2>&1 || grep -q 'error:' "$log"; then
+      grep -E -A3 'error' "$log" >&2 || tail -20 "$log" >&2; echo "spencer.sh: parts failed (log: $log)" >&2; exit 1
+    fi
+    ls "$here"/Propreantepenultimatum_Spencer_Parts-*.pdf | xargs -n1 basename ;;
   mp3) build && render && lame --quiet -V2 "$wav" "$here/Propreantepenultimatum_Spencer.mp3" && echo "wrote Propreantepenultimatum_Spencer.mp3" ;;
   play) build && render && play "${2:-0}" ;;
   watch)
@@ -103,7 +110,7 @@ case "${1:-play}" in
     trap 'stop_vlc; exit 0' INT TERM
     last=
     while true; do
-      now=$(stat -c %Y "$src")
+      now=$(stat -c %Y "$src" "$here/Propreantepenultimatum_Spencer-music.ily" | sort -n | tail -1)
       if [ "$now" != "$last" ]; then
         last=$now
         stop_vlc
@@ -111,5 +118,5 @@ case "${1:-play}" in
       fi
       sleep 1
     done ;;
-  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

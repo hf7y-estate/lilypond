@@ -6,10 +6,12 @@ Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12
 
 | File | What | In git |
 |---|---|---|
-| `Propreantepenultimatum_Spencer.ly` | Spencer's score: his MusicXML from Logic, cleaned up | yes |
+| `Propreantepenultimatum_Spencer-music.ily` | The music and print layouts of Spencer's version (from his MusicXML from Logic, cleaned up); prints nothing | yes |
+| `Propreantepenultimatum_Spencer.ly` | Short score, MIDI and full score, from the `.ily` | yes |
+| `Propreantepenultimatum_Spencer_Parts.ly` | The parts, from the same `.ily`: `_Parts-Ww-1/2/3`, `-Tpt-1/2`, `-Tbn`, `-Tuba`, `-Perc.pdf` | yes |
 | `propreantepenultimatum.xml` | Spencer's original MusicXML export | yes |
 | `Propreantepenultimatum.ly`, `_Parts.ly`, `_All.ly` | The earlier arrangement (A1–A5 countdown) with its parts and score | yes |
-| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 1 page; MIDI of the whole form; audio, 6:56 (FluidR3_GM: clarinet for winds, trumpet, trombone, tuba, Standard kit on channel 10) | no (ignored) |
+| `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 1 page; MIDI of the whole form (Ww 1–3 on their own tracks); audio, 6:56 (FluidR3_GM: clarinet for winds, trumpet, trombone, tuba, Standard kit on channel 10) | no (ignored) |
 
 ## Rebuild
 
@@ -50,7 +52,7 @@ Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A
 - **Cue list** (no box): a1 Snare; a2 + Trombone; a3 + Winds; a4 + Trumpet 2 / − Snare; a5 + Snare / + Bass Drum / + Tuba (capitals as in the staff names; + and − are U+002B and U+2212). The subtitle reads "Form: A A B A B C A", small enough that the systems do not move; the composer is "Rapa Tato". It uses the same words as the staff names: snare (S.D.), trombone (Tbn), winds (Ww), trumpet 1/2 (Tpt 1/2), tuba (Tba).
 - **Staves:**
   - Trumpet 1.
-  - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). Phrase ends tie over.
+  - Winds and trumpet 2 ("Ww / Tpt 2") on one staff in 6/8, written as one voice of chords, with the a3 entry line above it. They rest on beats 1 and 2, with the rest beamed in (`r8[ x x]`). Phrase ends tie over.
   - Staff names are short (Tpt 1, Ww / Tpt 2, Tbn, Tba), with a 10 mm indent. Section boxes are smaller and set to the left. Repeats are plain (`.|:`, `:|.`, `:|.|:`), not `Global.ly`'s bracketed `[|:`, `:|]`, `:|][|:`.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).
   - Tuba.
@@ -92,9 +94,21 @@ How it maps onto Spencer's C (`spencer-*-C`):
 - Add the new lines to `form-tbn` (and a new `form-tbn-two` staff in `spencerScore` for a second trombone), and to `spencerPrintC`: the grand staff of chords then needs a trombone staff under it, which may push C off page 1.
 - MIDI: LilyPond's MIDI does not play glissandi (each note sounds at its start pitch), so `spencer.sh play C` will hear the hand-off pitches, not the slides.
 
-## Later
+## Winds and parts
 
-- Winds 3, 2, 1 come in low to high. Trumpet 2 joins winds 3 in A4.
+Three winds. Ww 1 plays the top note of the short score's winds chords, Ww 3 the bottom, Ww 2 the middle (`\windsPlayer` takes each line out of the chords, so a part cannot drift from the page). In a3 they come in low to high over the 3× repeat: 1× Ww 3, 2× + Ww 2, 3× + Ww 1, all from one table, `winds-entries`; a4 and a5 all three every time. Trumpet 2's A line is Ww 3's (it joins Ww 3 in a4); built from it, it is note-for-note the line it replaced (checked in the MIDI). In B all three play the winds' B line; in C they rest.
+
+What the short score hides and the parts show lives in the shared music, tagged:
+- `\tag #'part`: the marks a1–a5 / B / C (`\partMark`), the winds' a3 written out with "1× 2× 3×" over each time and Ww 3's line as cue notes where a player waits, "with Ww 3" in trumpet 2, and real 6/8 and 3/8 bars.
+- `\tag #'score`: the 2/2 score's version of the same bars (6/8 drawn over two 2/2 bars).
+The parts are `\keepWithTag #'part`; the short score, full score and MIDI `\keepWithTag #'score`. The short score's "a3: 1× Ww 3 · 2× + Ww 2 · 3× + Ww 1" line is printed from `winds-entries`.
+
+The parts (`./spencer.sh parts`):
+- **Winds 1–3, Trumpet 2:** A in its own 6/8, ♩. = 50 (one 6/8 bar = two of the band's 2/2 bars); B and C in 2/2, 𝅗𝅥 = 100. Concert pitch for the winds.
+- **Trumpets 1 and 2:** valve numbers only, for B♭ trumpet at written pitch: no note heads, stems, beams, staff lines, clef, key or short rests (an eighth rest reads as a 7). Each number sits half a staff space higher per semitone (written C5 on the middle line). Bar lines, meters and bar-count rests stay; a tied-over note shows nothing.
+- **Trombone, Tuba:** as written; a pass they sit out is one bar-count rest (15).
+- **Percussion:** cymbal, snare and bass drum on three one-line staves, repeats kept so the staves line up.
+- Every repeat ends with its count (3×).
 
 ## Open questions
 

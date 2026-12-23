@@ -17,7 +17,8 @@
 \include "../Global.ly"
 #(set-global-staff-size 17)  % one page, C included
 
-\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "raw potato" }
+\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Raw Potato"
+          subtitle = \markup \fontsize #-6 "Form: A A B A B C A" }
 
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % four times
@@ -366,13 +367,13 @@ spencer-form-print-A = {
   % vertically; pass numbers and descriptions in two columns
   \tweak self-alignment-X #LEFT \tweak X-offset #3
   \tweak outside-staff-priority ##f \tweak Y-offset #cueBoxY
-  \textEndMark \markup \general-align #Y #CENTER \box \pad-markup #1.5 \small
+  \textEndMark \markup \general-align #Y #CENTER \pad-markup #1.5 \small
     \override #'(baseline-skip . 2.3) \column {
-      \cueRow "1st" \column { "snare starts" } \vspace #0.7
-      \cueRow "2nd" \column { "trombone joins" } \vspace #0.7
-      \cueRow "3rd" \column { "winds join" } \vspace #0.7
-      \cueRow "4th" \column { "trumpet 2 joins" "snare drops out" } \vspace #0.7
-      \cueRow "5th" \column { "all" } }
+      \cueRow "A1" \column { "snare starts" } \vspace #0.7
+      \cueRow "A2" \column { "trombone joins" } \vspace #0.7
+      \cueRow "A3" \column { "winds join" } \vspace #0.7
+      \cueRow "A4" \column { "trumpet 2 joins" "snare drops out" } \vspace #0.7
+      \cueRow "A5" \column { "all" } }
 }
 spencer-form-print-B = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
@@ -482,7 +483,7 @@ spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 % (Propreantepenultimatum_Spencer-full.pdf)
 \book {
   \bookOutputSuffix "full"
-  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A A B A B C A" composer = "raw potato" }
+  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A A B A B C A" composer = "Raw Potato" }
   \score {
     \unfoldRepeats \spencerScore
     \layout { indent = 20\mm short-indent = 10\mm

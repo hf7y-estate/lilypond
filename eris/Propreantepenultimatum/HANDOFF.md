@@ -39,7 +39,7 @@ In B, the tuba and drums rest for its first four bars. The trombone's first low-
 | B | 81–96 | Spencer's bars 9–16. High and low trade 4-bar blocks: trumpets (both on one staff) in 81–84 and 89–92, trombone in 85–88 and 93–96. The tuba's ostinato plays throughout and is printed with the trombone (85–88, 93–96). In the high systems the trumpets (both) play the top line and the winds the second; they print on one "Tpt / Ww" staff. Bars 84, 88 and 92 are half bars (1/2); bar 96 is a full bar where tuba and trombone play the tuba's A bar 4 figure, c4 d8 c c4 d8 c (the "pre ante pen ulti" rhythm). Trumpets in 89–91 take the rhythm of 81–83. Spencer's long-note bars 17–24 are dropped. |
 
 Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A's short second line can stay ragged):
-- **Snare on top:** A's staves are in the order they come in: snare (S.D. on the second system), trombone, winds with trumpet 2, then trumpet 1 and "Tuba / Bass Drum" ("Tba / BD") in one brace. Staff size 16.5 keeps it on one page. The tempo mark and the "A" letter sit on the first A system.
+- **No snare staff:** *Snares start* (italic, above the first system) is a1; the big grey A is raised to take it in. Then trombone, winds with trumpet 2, and trumpet 1 with "Tuba / Bass Drum" ("Tba / BD") in one brace. Staff size 17. The tempo mark sits on the first A system.
 - **Section letters:** a big grey "A", "B" and "C", drawn as watermarks in the left margin at the top of each section (`sectionWatermark letter indent`). They sit behind the notation and take no space. Each call passes its score's indent in mm (A 20, B and C 12) so the letters line up vertically on the page. A letter must not reach above its own section's first staff, because an earlier system would be covered.
 - **C** prints after B as one justified system, named "All" with a 12 mm indent: a grand staff of four held chords, each tied over two bars inside a 2× repeat, 8 bars in all, ending on a repeat (trumpets 1 and 2 above, trombone and tuba below).
 - **Staff size** is 17 (Global.ly's default is 20), so the whole short score, C included, fits on page 1.
@@ -49,7 +49,7 @@ Printed layout (1 page; `spencerPrintA` and `spencerPrintB` are two scores, so A
   - Every phrase ends on the "ultimatum" bar: bar 16's figure is now bar 4, and bar 16 is gone.
   - Bars keep their old numbers (1–4, 13–15) in the source, but no numbers are printed.
   - The winds' last 6/8 bar keeps only its first half, marked 3/8.
-- **Cue list** (no box, right of A's second system): a1 Snare; a2 + Trombone; a3 + Winds; a4 + Trumpet 2 / − Snare; a5 + Snare / + Trumpet 1 / + Tuba / + Bass Drum. The winds' first chord has its note heads numbered 1–3 low to high (black heads, white numbers: `\numberFirstChord`).
+- **Cue list** (no box, right of A's second system): a2 + Trombone; a3 + Winds; a4 + Trumpet 2 / − Snare; a5 + Snare / + Trumpet 1 / + Tuba / + Bass Drum. The winds' first chord has its note heads numbered 1–3 low to high (black heads, white numbers: `\numberFirstChord`).
 - **Staves** (A, top to bottom):
   - Snare, one line, first system only.
   - Trombone, printing its A2–A4 line (its A5 figure, `spencer-tbn-A-five`, is for the parts).

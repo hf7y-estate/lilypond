@@ -3,7 +3,7 @@
 % shared by Propreantepenultimatum_Spencer.ly (short score, MIDI, full score) and
 % Propreantepenultimatum_Spencer_Parts.ily (the parts). Defines; prints nothing.
 % FORM: A1 snare | A2 + trombone | A3 + winds (one staff, Spencer's trumpet
-% melody in 6/8) | A4 trombone, winds and trumpet 2 (snare out) | A5 tutti:
+% melody, now in 3/8) | A4 trombone, winds and trumpet 2 (snare out) | A5 tutti:
 % + trumpet 1, tuba, kick, cymbal, snare | B = Spencer's bars 9-16 | C = his
 % bars 17-24. Each A is
 % Spencer's bars 1-8; the snare and trombone lines there are rewritten, and the
@@ -55,8 +55,8 @@ concert = #(define-music-function (m) (ly:music?)
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % three times, then the tail
 spencer-tpt-one-A = \concert {
-  \repeat volta 3 { d''4 r4 ees''4 r4 | cis''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
-  d''8 r8 r4 dis''2( | e''4) r4 |  % score 13-15: d4 r4 r2 | dis1( | e2) r2
+  \repeat volta 3 { d''4 r4 ees''4 r4 | cis''8 r8 r8 d''8 | }
+  d''8 r8 r4 dis''2( | e''4) r4 d''8 ees''16 d'' d''8 ees''16 d''16 |  % score 10-13: d4 r4 r2 | dis1( | e2) r2 | then bar 4
 }
 
 spencer-tpt-one-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
@@ -151,8 +151,8 @@ shortScore = #(define-music-function (m) (ly:music?)
 % out an octave up instead); written only, the MIDI plays the written octave
 tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clear of the 4x
 spencer-tbn-A = \concert {
-  \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r4 fis8 r8 | }
-  g8 r8 r4 a2( | b4) r8 cis'8 |
+  \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) | }
+  g8 r8 r4 a2( | b4) r8 cis'8 r4 fis8 r8 |
 }
 spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)
@@ -189,8 +189,8 @@ octaves = #(define-music-function (m) (ly:music?)
           (make-event-chord (list x hi)))
         x)) m))
 spencer-tuba-A-line = \concert {  % one line (the octaves' lower note); spencer-tuba-A doubles it
-  \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 c,8 des,16 c, c,8 des,16 c,16 | }
-  ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 |
+  \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 | }
+  ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 c,8 des,16 c, c,8 des,16 c,16 |
 }
 spencer-tuba-A = \octaves \spencer-tuba-A-line
 
@@ -209,8 +209,8 @@ spencer-tuba-B = \concert {
 % beat 4 of its third bar, then open on 1 and closed on 3 of its fourth bar
 % (bes = open, fis = closed)
 spencer-cym-A = {
-  \repeat volta 3 { bes8 r8 r4 r2 | r4 r8 fis8 bes8 r8 fis8 r8 | }
-  bes8 r8 r4 r2 | r4 r8 fis8 |
+  \repeat volta 3 { bes8 r8 r4 r2 | r4 r8 fis8 | }
+  bes8 r8 r4 r2 | r4 r8 fis8 bes8 r8 fis8 r8 |
 }
 
 spencer-cym-B = {
@@ -227,8 +227,8 @@ spencer-cym-B = {
 % snare A (score): sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | r4 \tuplet 3/2 { sn8 sn sn } r2 |
 % three times, then sn8 sn r4 sn2 | r2 sn2 | r4. sn8 r4 sn4 | sn4 sn8 sn sn4 sn8 sn8 |
 spencer-snare-A = {
-  \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 | }
-  e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 |
+  \repeat volta 3 { e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 | }
+  e,16 e, r8 e,4 r4 e,4 | r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |
 }
 
 spencer-snare-B = {
@@ -246,8 +246,8 @@ spencer-snare-B = {
 % the tuba's 4 8 8 4 8 8; the tail's first two score bars (full score 73-74)
 % are the tuba's bd8 bd4. r2 | bd8 bd4. r4. bd8
 spencer-kick-A = {
-  \repeat volta 3 { f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 | f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 | }
-  f,16 f,8. r4 f,16 f,8. r8. f,16 | f,8. f,16 r8 f,8 |
+  \repeat volta 3 { f,16 f,16 r8 r4 f,16 f,16 r8 r8. f,16 | f,8. f,16 r8 f,8 | }
+  f,16 f,8. r4 f,16 f,8. r8. f,16 | f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |
 }
 
 % kick B (score), with the tuba: bd4 bd bd bd | bd2 bd2 | bd4. bd8 r4 bd4 | bd2 bd2 |,
@@ -294,8 +294,9 @@ spencerDrums = #(define-music-function (m) (ly:music?)
 cut = #(define-music-function (m) (ly:music?)
   #{ \time 2/2 \shiftDurations #-1 #0 $m #})
 
-% A3: the winds' 6/8 lines. One 6/8 bar lasts two
-% 2/2 bars; its half-way bar line is hidden in the winds staff and does not reach down.
+% FORM OF AN A (Zach, Dec 24): 3x bars 1-3, then a 4-bar phrase, bars 10-13 (the
+% old tail, then the old bar 4, moved out of the repeat). 13 bars a pass.
+% A3: the winds' lines are in 3/8, one 3/8 bar to a 2/2 bar (was 6/8 over two).
 % The lines themselves: winds-body and windsTail, below.
 % ---- who plays which pass of A ------------------------------------------------
 % The one table for A's passes: the short score's names, the MIDI, the scores and the parts
@@ -373,23 +374,21 @@ restsNearNotes = #(define-music-function (m) (ly:music?)
 % numbered low to high: Ww 1 plays the bottom note, Ww 3 the top, Ww 2 the
 % middle (where a chord has two notes Ww 2 shares the bottom with Ww 1; a single
 % note is everyone's). Trumpet 2's A line is Ww 1's: it joins Ww 1 in a4.
-% The body is the 3x repeat (two 6/8 bars); the tail ends the pass on a 3/8 bar.
+% The body is the 3x repeat (three 3/8 bars); the tail is the 4-bar phrase.
 % Zach, Dec 24, in concert A (not \concert: written as sounding). Ww 1 alone:
 %   r8 a a r8 a a | r8 des bes16 a r4.  (the D-flat above the A)
 % Ww 1 + Ww 2: r8 <a d>8 <a c> r8 <a f'>8 <a e'> | r8 <des fis'>8 <bes d>16 <a c> r4.
 % Ww 3 (flute) doubles Ww 2 an octave up. So one body of three-note chords, and
 % winds-entries brings the players in as before. Was, in D:
 %   r8 <d' f' d''> q r <d' a' d''> <d' bes' d''> | r8 <d' bes' d''> <es' g' es''>16 <d' f' d''> r4. |
-winds-body = {
-  r8[ <a d' d''> <a c' c''>] r[ <a f' f''> <a e' e''>] |
-  r8[ <des' fis' fis''> <bes d' d''>16 <a c' c''>] r4. |
+winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
+  r8[ <a d' d''> <a c' c''>] | r[ <a f' f''> <a e' e''>] |
+  r8[ <des' fis' fis''> <bes d' d''>16 <a c' c''>] |
 }
-% the tail's 3/8 bar: in the 2/2 score (tag score) a 3/8 sign over one 2/2 bar,
-% in a part (tag part) a real 3/8 bar
 windsTail = \concert {
-  r8[ <f' g''> <g' a''>] r[ <g' a''> <bes' c'''>] |  % top (Ww 3, flute): above the staff
-  \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
+  r8[ <f' g''> <g' a''>] | r[ <g' a''> <bes' c'''>] |  % top (Ww 3, flute): above the staff
   r8[ <g' a''> <bes' c'''>] |
+  <b' f''>4. |  % bar 13: the winds' old bar 4 was a rest, so Spencer's (his bar 8, beats 3-4: trumpet 2 B, trumpet 1 F, held)
 }
 % In every pass the winds play (a3-a5), the times of the 3x repeat each player
 % plays: low to high, Ww 1 alone, then + Ww 2, then + Ww 3. (The short score numbers the note heads of the first chord
@@ -417,7 +416,7 @@ windsPlayer = #(define-music-function (player m) (integer? ly:music?)
     (ly:music-deep-copy #{ \chordRepeats $m #})))
 % rehearsal marks for the parts only (the scores have their own, in spencer-form)
 partMark = #(define-music-function (txt) (string?) #{ \tag #'part \mark \markup \box \bold #txt #})
-% one A pass for one player, in 6/8 units (score and MIDI), its three times
+% one A pass for one player, in 3/8 units (score and MIDI), its three times
 % written out: the times a player does not play are rests (winds-entries).
 windsPass = #(define-music-function (player pass) (integer? integer?)
   (let ((body (windsPlayer player winds-body))
@@ -427,7 +426,7 @@ windsPass = #(define-music-function (player pass) (integer? integer?)
             (map (lambda (k)
                    (if (memv k (assoc-get player winds-entries))
                        (ly:music-deep-copy body)
-                       #{ r2. r2. #}))
+                       #{ r4. r4. r4. #}))
                  '(1 2 3))
             (list tail)))))
 % the winds' first chord on the page: each note head is its player's number in
@@ -473,29 +472,29 @@ spencer-tuba-B-print-two = \concert {  % B's systems 3-4
 % winds and trumpet 2 on one staff, as chords (short score), stems up: trumpet 2 doubles the bottom note
 spencer-winds-tpt-print = { \stemUp \repeat volta 3 { \numberFirstChord \winds-body } \keepWithTag #'score \windsTail }
 tptSix = #(define-music-function (m) (ly:music?)
-  #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
-% the half-way bar lines of each 6/8 pass hidden, in the passes the table has key play
-sixBarsPass = { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 }
+  #{ \set Staff.timeSignatureFraction = 3/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
+% (6/8 had half-way bar lines to hide; 3/8 has none: these only keep the time)
+sixBarsPass = { s1*13 }
 sixBarsFor = #(define-music-function (key) (symbol?)
-  (make-sequential-music (map (lambda (n) (if (a-plays? key n) (ly:music-deep-copy sixBarsPass) #{ s1*15 #}))
+  (make-sequential-music (map (lambda (n) (if (a-plays? key n) (ly:music-deep-copy sixBarsPass) #{ s1*13 #}))
                               (iota spencer-a-count 1))))
 sixBarsOneA = \sixBarsFor #'winds
 sixBarsTptOneA = \sixBarsFor #'tptTwo
-% one section's worth per section of spencerForm (A: its 6/8 passes; B 14½ bars; C 16)
+% one section's worth per section of spencerForm (A: its 3/8 passes; B 14½ bars; C 16)
 sixBarsForm = #(define-music-function (a) (ly:music?)
   (make-sequential-music (map (lambda (sec) (case sec ((A) (ly:music-deep-copy a)) ((B) #{ s1*14 s2 #}) ((C) #{ s1*16 #})))
                               spencerForm)))
-tacetA = { \repeat volta 3 { R1*2 } R1 R2 }  % an A, folded: 3x bars 1-4, then 13-15
+tacetA = { \repeat volta 3 { R1 R2 } R1*2 }  % an A, folded: 3x bars 1-3, then 10-13
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
   "(matum)"1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
 }
 spencer-form-A = {
-  \mark \markup \box \bold "A1" s1*4 \break s1*4 \break s1*4 \break s1*3 \break
-  \mark \markup \box \bold "A2" s1*4 \break s1*4 \break s1*4 \break s1*3 \break
-  \mark \markup \box \bold "A3" s1*4 \break s1*4 \break s1*4 \break s1*3 \break
-  \mark \markup \box \bold "A4" s1*4 \break s1*4 \break s1*4 \break s1*3 \break
-  \mark \markup \box \bold "A5" s1*4 \break s1*4 \break s1*4 \break s1*3 \break
+  \mark \markup \box \bold "A1" s1*3 \break s1*3 \break s1*3 \break s1*4 \break
+  \mark \markup \box \bold "A2" s1*3 \break s1*3 \break s1*3 \break s1*4 \break
+  \mark \markup \box \bold "A3" s1*3 \break s1*3 \break s1*3 \break s1*4 \break
+  \mark \markup \box \bold "A4" s1*3 \break s1*3 \break s1*3 \break s1*4 \break
+  \mark \markup \box \bold "A5" s1*3 \break s1*3 \break s1*3 \break s1*4 \break
 }
 spencer-form-B = { \mark \markup \box \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*4 \break }
 spencer-form-C = { \mark \markup \box \bold "C" \repeat unfold 4 { s1*4 \break } }
@@ -528,7 +527,7 @@ aPasses = #(define-music-function (key m) (symbol? ly:music?)
             (ly:music-deep-copy (cond ((not (a-plays? key n)) tacetA)
                                       (else m)))))
     (iota spencer-a-count 1))))
-% the winds and trumpet 2: tacet passes in 2/2, the passes they play in 6/8 (tptSix)
+% the winds and trumpet 2: tacet passes in 2/2, the passes they play in 3/8 (tptSix)
 sixPasses = #(define-music-function (key pass) (symbol? procedure?)
   (make-sequential-music (map (lambda (n)
       (if (a-plays? key n)
@@ -543,7 +542,7 @@ formOf = #(define-music-function (a b c) (ly:music? ly:music? ly:music?)
       ((B) #{ \partMark "B" $b #})
       ((C) #{ \partMark "C" $c #})))
     spencerForm)))
-% winds: a1 and a2 tacet, a3-a5 from windsPass; in the 2/2 score each 6/8 bar spans two bars (tptSix)
+% winds: a1 and a2 tacet, a3-a5 from windsPass; in the 2/2 score each 3/8 bar spans one bar (tptSix)
 throughWinds = #(define-music-function (p) (integer?)
   #{ \sixPasses #'winds #(lambda (n) #{ \windsPass #p #n #}) #})
 B-winds = { \cut \spencer-winds-B-played }  % the chords (Winds part)
@@ -560,9 +559,9 @@ formWinds = #(define-music-function (p) (integer?)
 % trumpet 2 plays a4 in Ww 1's octave; a5 its body an octave higher and its
 % own tail (the flute's, an octave down)
 tptTwoTailFive = \concert {
-  r8[ g' a'] r[ a' c''] |
-  \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
+  r8[ g' a'] | r[ a' c''] |
   r8[ a' c''] |
+  b'4. |  % bar 13: Spencer's trumpet 2 (his bar 8, beats 3-4)
 }
 tptTwoFive = { \repeat volta 3 { \transpose c c' \windsPlayer 1 \winds-body } \tptTwoTailFive }
 tptTwoPass = #(define-music-function (pass) (integer?)

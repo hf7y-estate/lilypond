@@ -8,8 +8,6 @@
 % Repeat count after muertos/Style.ily's numRepeats, but at the repeat's start.
 numRepeats = #(define-scheme-function (arg) (markup?)
   #{ \textMark \markup { #arg } #})
-sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
-                                      \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % The rehearsal box sits in the indent, as part of the top staff's name.
 % Section letters as watermarks: big grey letters drawn under the staff
 % lines and notes, at the upper left of the section in the margin, taking no space. It must
@@ -172,11 +170,11 @@ spencer-form-print-A = {
   % the 3x repeat's count at its start, over a start-repeat bar line (forced:
   % LilyPond leaves it out at a line's start)
   \bar ".|:" \numRepeats "3×"
-  % two lines: bars 1-2, then 3-4 (the end of the 3x repeat) and the tail
-  s1*2 \break s1*2
-  % bar numbers as in the written-out form: bars 1-4 three times
-  \set Score.currentBarNumber = #13
-  s1*3 \bar "||"
+  % two lines: the 3x repeat (bars 1-3), then the 4-bar phrase (10-13)
+  s1*3 \break
+  % bar numbers as in the written-out form: bars 1-3 three times
+  \set Score.currentBarNumber = #10
+  s1*4 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
   \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \formMarkA }
@@ -187,28 +185,25 @@ spencer-form-print-B-one = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
   \sectionWatermark "B" #indentB
-  \set Score.currentBarNumber = #76  % B's first bar in the form (after A's 75)
+  \set Score.currentBarNumber = #66  % B's first bar in the form (after A's 65)
   % B: high and low trade blocks, one system each; the first three end in a 2/4 bar (Spencer's half bars); the last ends on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2
 }
-spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #84 s1*3 s2 \break s1*4 \formMarkEnd #'B #18 }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #74 s1*3 s2 \break s1*4 \formMarkEnd #'B #18 }
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
 % with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).
-% The 6/8 winds' half-way bar lines are hidden, and the staff above it stops its
-% bar lines there, so none crosses the winds staff.
 % A and B print as two scores, so A's short second line can be ragged.
-midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % no bracket at the system start: only trumpets 1 and tubas are braced
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new DrumStaff = "Snare" \with { instrumentName = \nameSnA
       drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
     { \sectionWatermark "A" #indentAFirst \cut \spencerDrums \spencer-snare-A }
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
-    << \spencer-form-print-A \midBarsTop { \clef bass \tbnDetailA \cut \spencer-tbn-A } >>
+    << \spencer-form-print-A { \clef bass \tbnDetailA \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
   \new Staff = "Winds" \with { instrumentName = \nameWwA
                                \override Beam.stencil = #beam-rest-stub }
-    << \sixBarsPrint { \clef treble \tptSix \spencer-winds-tpt-print } >>
+    { \clef treble \tptSix \spencer-winds-tpt-print }
   \new GrandStaff \with { instrumentName = \nameBraceA } <<
     \new Staff = "Trumpet 1" \with { instrumentName = \nameTptA \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
       { \clef treble \cut \spencer-tpt-one-A }
@@ -311,7 +306,7 @@ spencerPrintLayout = \layout { indent = 0 short-indent = 0
 spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
   \new Staff \concert { \clef treble \time 2/2 \sectionWatermark "C" #indentC
-    \set Score.currentBarNumber = #92  % C's first bar in the form
+    \set Score.currentBarNumber = #82  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }

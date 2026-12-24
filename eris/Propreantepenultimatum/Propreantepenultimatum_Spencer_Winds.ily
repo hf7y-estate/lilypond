@@ -8,11 +8,11 @@
 wwStaffA = #(define-music-function (p) (integer?)
   (let ((body (windsPlayer p winds-body))
         (tail (windsPlayer p #{ \keepWithTag #'part \windsTail #})))
-    #{ \time 6/8
+    #{ \time 3/8
        \repeat volta #(length (a-passes 'winds)) {
        $(make-sequential-music
           (map (lambda (k)
-                 (let ((m (if (memv k (assoc-get p winds-entries)) (ly:music-deep-copy body) #{ R2.*2 #})))
+                 (let ((m (if (memv k (assoc-get p winds-entries)) (ly:music-deep-copy body) #{ R4.*3 #})))
                    (if (= k 2) #{ $m \break #} m)))  ; two systems: times 1-2, then 3 and the tail
                '(1 2 3)))
        $tail } #}))
@@ -90,7 +90,7 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
         \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
     \layout { \cueLayout } }
 % the trombone lead (Zach, Dec 24; concert A minor as given, printed values):
-% A1's last three bars, R1 | e1 | fis2. gis4, one straight glissando line
+% A1's last phrase, R1 | e1 | fis2. gis4 | f1, one straight glissando line
 % from the E to the G-sharp, "gliss." over its first stretch; the F-sharp sits
 % on the line in its own voice, whited out over it. Layers: the glissando
 % (-2) under the F-sharp's whiteout (-1), the staff lines (0) over both, so
@@ -103,7 +103,9 @@ tbnLead = { R1 |
                         \override Dots.whiteout = #6 \override Dots.layer = #-1
                         \override Accidental.whiteout = ##t \override Accidental.layer = #-1
                         \override Stem.layer = #-1 }
-       { s1 | fis2. s4 | } >> }
+       { s1 | fis2. s4 | } >>
+  f1 |  % bar 13 (Zach, Dec 24): Spencer's trombone there (his bar 8: B-flat, held), moved to A
+}
 % A1 as cueSnare, with the trombone lead under its last three bars at full
 % size, as \cueTromboneLead does for the winds (the trombone part)
 cueSnareLead = \score { \new StaffGroup \with { \omit SystemStartBracket } <<
@@ -111,38 +113,36 @@ cueSnareLead = \score { \new StaffGroup \with { \omit SystemStartBracket } <<
           \override StaffSymbol.line-count = #1
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
         << { \bpm \tempo 2 = 100 \mark \markup \box \bold "A1" \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
-           { \override Staff.BarLine.allow-span-bar = ##f s1*4 \revert Staff.BarLine.allow-span-bar s1*3 } >>
+           { \override Staff.BarLine.allow-span-bar = ##f s1*3 \revert Staff.BarLine.allow-span-bar s1*4 } >>
       \new Staff
-        << { \stopStaff s1*4 \once \override Staff.BarLine.stencil = ##f \startStaff s1*3 }
+        << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
            { \once \omit Staff.Clef \once \omit Staff.TimeSignature
-             \stopStaff s1*4 \startStaff \set Staff.forceClef = ##t
+             \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
              \clef bass <>^\markup \italic "lead" \tbnLead } >>
     >> \layout { \cueLayout } }
 % the wind lead: its own line (concert), in the shape of the winds' tail. Given
 % in B-flat (r8 f' g' r g' b' | r8 dis'' e''); a whole step up here, as asked.
 % dis'' is spelled ees'' so the raised line reads F, not E-sharp (or a double sharp, transposed)
 windsLead = \concert \transpose c d {
-  r8[ f' g'] r[ g' b'] |
-  \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
+  r8[ f' g'] | r[ g' b'] |
   r8[ ees'' e''] |
+  f''4. |  % bar 13 (Zach, Dec 24): Spencer's trumpet 1 there (his bar 8: E-flat E, then F)
 }
-% A2, with the wind lead under the trombone's last three bars,
-% at full size, in 6/8 over the 2/2 bars as in the short score, in the key of
+% A2, with the wind lead under the trombone's last four bars,
+% at full size, in 3/8 over the 2/2 bars as in the short score, in the key of
 % the page (tr: the instrument's written pitch for concert c', as in \transpose).
-% Bar lines run through both staves where the lead plays (not across the
-% lead's hidden half-way line, nor before it starts).
+% Bar lines run through both staves where the lead plays (not before it starts).
 cueTromboneLead = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new StaffGroup \with { \omit SystemStartBracket } <<
       \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone"
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
         << { \clef bass \mark \markup \box \bold "A2" \counted \wholeRestsAsBarRests \cut \spencer-tbn-A \bar "||" }
-           { \override Staff.BarLine.allow-span-bar = ##f s1*5
-             \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s1 s1 } >>
+           { \override Staff.BarLine.allow-span-bar = ##f s1*3
+             \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s1*4 } >>
       \new Staff \with { \override Beam.stencil = #beam-rest-stub printKeyCancellation = ##f }
-        << { \stopStaff s1*4 \once \override Staff.BarLine.stencil = ##f \startStaff
-             s1 \once \override Staff.BarLine.stencil = ##f s1 s1 }
+        << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
            { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
-             \stopStaff s1*4 \startStaff \set Staff.forceClef = ##t
+             \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
              \clef treble <>^\markup \italic "lead"
              \restsNearNotes \transpose #tr c' { \tptSix \keepWithTag #'score \windsLead } } >>
     >> \layout { \cueLayout } } #})
@@ -184,20 +184,20 @@ wwChordsPass = {
                 (if (= k 2) #{ \windsPlayers #ps \winds-body \break #} #{ \windsPlayers #ps \winds-body #})))
             '(1 2 3)))
     \keepWithTag #'part \windsTail }
-wwChordsA = { \time 6/8 \repeat volta #(length (a-passes 'winds)) \wwChordsPass }
+wwChordsA = { \time 3/8 \repeat volta #(length (a-passes 'winds)) \wwChordsPass }
 % A3: the winds' first pass (the times written out, no repeat), at cue size, in
 % the key of the page (tr as for \cueTromboneLead)
 cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Winds" }
       \restsNearNotes \transpose #tr c' { \clef treble \cutToSix \mark \markup \box \bold "A3"
-        \time 6/8 \wwChordsPass \bar "||" }
+        \time 3/8 \wwChordsPass \bar "||" }
     \layout { \cueLayout } } #})
 
 % A4: trumpet 2 alone (Ww 1's line), at cue size, in the key of the page (tr
 % as for \cueTromboneLead): the cue for trumpet 1 and the tuba, who come in at A5
 cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2" }
-      \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 6/8
+      \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 3/8
         \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
     \layout { \cueLayout } } #})
 

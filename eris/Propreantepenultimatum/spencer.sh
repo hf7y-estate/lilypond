@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # eris/Propreantepenultimatum/spencer.sh -- build and hear Spencer's score, offline.
 #
-#   ./spencer.sh build          engrave: Propreantepenultimatum_Spencer.pdf, -full.pdf, .midi
+#   ./spencer.sh build          engrave: Propreantepenultimatum_Spencer.pdf, .midi (about 6 s)
+#   ./spencer.sh full           the long score too: -full.pdf (about 12 s)
 #   ./spencer.sh play [FROM]    build, render the MIDI to audio, play it in VLC
 #   ./spencer.sh watch [FROM]   rebuild and replay every time the .ly is saved (Ctrl-C stops)
 #   ./spencer.sh mp3            build, then write Propreantepenultimatum_Spencer.mp3
@@ -22,15 +23,15 @@ cache="${XDG_CACHE_HOME:-$HOME/.cache}/eris-render"
 wav="$cache/spencer.wav"
 mkdir -p "$cache"
 
-build() {
+build() {  # SPENCER_BOOK=- : the short score and MIDI only; "" : every book
   local log="$cache/lilypond.log"
-  if ! (cd "$here" && lilypond -I .. "$src") >"$log" 2>&1 || grep -q 'error:' "$log"; then
+  if ! (cd "$here" && SPENCER_BOOK="${SPENCER_BOOK--}" lilypond -I .. "$src") >"$log" 2>&1 || grep -q 'error:' "$log"; then
     grep -E -A3 'error' "$log" >&2 || tail -20 "$log" >&2
     echo "spencer.sh: LilyPond failed (full log: $log)" >&2
     return 1
   fi
   grep -E 'warning: (barcheck|unterminated|unmapped)|spencerDrums' "$log" >&2 || true
-  echo "built: $(basename "$src" .ly).pdf, -full.pdf, .midi"
+  echo "built: $(basename "$src" .ly) (.pdf, .midi${SPENCER_BOOK+, -full.pdf})"
 }
 
 render() {  # MIDI -> WAV with FluidSynth and the General MIDI sound font
@@ -97,6 +98,7 @@ play() {
 
 case "${1:-play}" in
   build) build ;;
+  full) SPENCER_BOOK= build ;;
   bars) [ -f "$midi" ] || build; seconds list ;;
   parts)
     log="$cache/parts.log"

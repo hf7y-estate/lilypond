@@ -12,9 +12,9 @@ tubaB = #(let ((bars (source-bars spencer-tuba-B)))
        \volta 3 { \dbl $(list-ref bars 11) } } #})
 % tuba A: a5 only, so A is played once
 \book { \paper { \partPaper } \header { instrument = "Tuba" }
-  \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \markA \counted \cut \spencer-tuba-A \bar "||" }
+  \score { \new Staff { \clef bass \key d \minor \bpm \tempo 2 = 100 \markA \counted \cut \spencer-tuba-A \bar "||" }
     \layout { \partLayoutTied } }
-  \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \markB \tubaB \bar "||" }
+  \score { \new Staff { \clef bass \key d \minor \bpm \tempo 2 = 100 \markB \tubaB \bar "||" }
     \layout { \partLayoutTied } }
   \score { \new Staff { \clef bass \key d \minor \time 2/2 \markC \cFold #(list spencer-tuba-C) \bar "|." }
     \layout { \partLayoutTied } }

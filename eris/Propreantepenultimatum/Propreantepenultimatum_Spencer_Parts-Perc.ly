@@ -32,7 +32,7 @@ percStaff = \with { drumStyleTable = #percussion-style \override StaffSymbol.lin
     >> \layout { \partLayoutTied } }
   % B: the cymbal is out; snare and bass drum come in after trumpet 1's first
   % bars (the cue, with the B box), as the trombone and tuba do
-  \cueTptOneBFlush
+  \cueTptOneB
   \score { \new StaffGroup <<
       \new DrumStaff \with { \percStaff instrumentName = "S.D." }
         { \time 2/2 \dbl \spencerDrums $(make-sequential-music (cdddr (source-bars spencer-snare-B))) \bar "||" }

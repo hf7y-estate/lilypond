@@ -19,7 +19,7 @@ tbnA = {
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
   \cueSnareLead  % A1: the snare, and under its last three bars the trombone's lead
   \score { \new Staff { \clef bass \tbnA \bar "||" } \layout { \partLayoutTied } }
-  \cueTptOneBFlush  % trumpet 1's first B bars, with the B box (as the tuba's)
+  \cueTptOneB  % trumpet 1's first B bars, with the B box (as the tuba's)
   \score { \new Staff { \clef bass \time 2/2
       \dbl $(make-sequential-music (cdddr (source-bars spencer-tbn-B-played))) \bar "||" }
     \layout { \partLayoutTied } }

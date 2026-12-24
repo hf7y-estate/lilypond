@@ -203,10 +203,9 @@ cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
 
 % ---- cue for the trombone and tuba parts ---------------------------------------
 % B's first bars, which they rest (trumpet 1's first three bars), at cue size,
-% flush left with the part's other sections: no
-% staff name ("Cue (Trumpet 1)" written over its first note), the B box
-cueTptOneBFlush = \score { \new Staff \with { \magnifyStaff #(magstep -3) }
-      { \clef treble \time 2/2 \mark \markup \box \bold "B" <>^\markup \italic \left-column { "Cue" "(Trumpet 1)" }
+% named as the A1 cue is ("Cue (Trumpet 1)" as the staff name), with the B box
+cueTptOneB = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 1" }
+      { \clef treble \time 2/2 \mark \markup \box \bold "B"
         \dbl $(let ((bars (source-bars spencer-tpt-one-B-played))) (make-sequential-music (list (car bars) (cadr bars) (caddr bars))))
         \bar "||" }
-    \layout { \partLayoutTied ragged-right = ##f \context { \Score \override TextMark.font-size = #-3 } } }
+    \layout { \cueLayout } }

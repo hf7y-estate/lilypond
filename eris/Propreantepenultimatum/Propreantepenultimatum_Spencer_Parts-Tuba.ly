@@ -3,7 +3,7 @@
 \include "Propreantepenultimatum_Spencer_Parts.ily"
 \include "Propreantepenultimatum_Spencer_Winds.ily"  % the cue scores
 
-% tuba B: after the cue (cueTptOneBFlush, which carries the B box), Spencer's bars 11-16 as a 3x loop (bar 11
+% tuba B: after the cue (cueTptOneB, which carries the B box), Spencer's bars 11-16 as a 3x loop (bar 11
 % and the first half of 12), ending 1-2 the 2/4 bar, ending 3 bar 16's closing figure
 tubaB = #(let ((bars (source-bars spencer-tuba-B)))
   #{ \repeat volta 3 { \dbl { $(list-ref bars 3) $(list-ref bars 4) } }
@@ -15,7 +15,7 @@ tubaB = #(let ((bars (source-bars spencer-tuba-B)))
   \cueTptTwoA c'
   \score { \new Staff { \clef bass \sixToCut \mark \markup \box \bold "A5" \counted \cut \spencer-tuba-A \bar "||" }
     \layout { \partLayoutTied } }
-  \cueTptOneBFlush
+  \cueTptOneB
   \score { \new Staff { \clef bass \time 2/2 \counted \tubaB \bar "||" }
     \layout { \partLayoutTied } }
   \score { \new Staff { \clef bass \time 2/2 \markC \cFold #(list spencer-tuba-C) \bar "|." }

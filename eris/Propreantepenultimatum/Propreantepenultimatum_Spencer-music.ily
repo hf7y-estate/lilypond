@@ -381,8 +381,29 @@ restsNearNotes = #(define-music-function (m) (ly:music?)
 % Ww 3 (flute) doubles Ww 2 an octave up. So one body of three-note chords, and
 % winds-entries brings the players in as before. Was, in D:
 %   r8 <d' f' d''> q r <d' a' d''> <d' bes' d''> | r8 <d' bes' d''> <es' g' es''>16 <d' f' d''> r4. |
+% \wwOnly n note: a chord's note only player n plays (the others rest there)
+#(set-object-property! 'ww-only 'music-type? integer?)
+#(set-object-property! 'ww-only 'music-doc "The only wind player who plays this note.")
+wwOnly = #(define-music-function (n m) (integer? ly:music?)
+  (for-each (lambda (e) (ly:music-set-property! e 'ww-only n)) (extract-typed-music m 'note-event)) m)
+% a chord for players PS: its \wwOnly notes kept only for those players; #f where
+% that leaves a chord of only \wwOnly notes with none of theirs (they rest there)
+#(define (ww-only-filter ps notes)
+   (let* ((only? (lambda (e) (integer? (ly:music-property e 'ww-only #f))))
+          (kept (filter (lambda (e) (or (not (only? e)) (memv (ly:music-property e 'ww-only) ps))) notes)))
+     (cond ((not (any only? notes)) notes)  ; no \wwOnly note: the chord as it is
+           ((null? kept) #f)
+           ((any only? kept) (filter only? kept))  ; a player's own note: the chord is its alone
+           (else kept))))
+#(define (ww-rest-for chord rest-els)
+   (let ((d (ly:music-property (car (filter (lambda (e) (music-is-of-type? e 'note-event))
+                                            (ly:music-property chord 'elements))) 'duration)))
+     (make-music 'RestEvent 'duration d 'articulations rest-els)))
+% Zach, Dec 24 (later): Ww 2 r8 c c | f8 e f | r8 fis d16 c; the flute keeps
+% its line (d c | f e | fis d c, an octave up). Ww 2's f on bar 2's downbeat,
+% where the others rest, is \wwOnly 2: the others' lines rest there.
 winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
-  r8[ <a d' d''> <a c' c''>] | r[ <a f' f''> <a e' e''>] |
+  r8[ <a c' d''> <a c' c''>] | <\wwOnly 2 f'>8[ <a e' f''> <a f' e''>] |
   r8[ <des' fis' fis''> <bes d' d''>16 <a c' c''>] |
 }
 windsTail = \concert {
@@ -408,10 +429,12 @@ windsPlayer = #(define-music-function (player m) (integer? ly:music?)
                                                         (ly:music-property b 'pitch)))))
                  (rest (filter (lambda (e) (not (music-is-of-type? e 'note-event))) els)))
             (if (null? notes) x
-                (begin
-                  (ly:music-set-property! x 'elements
-                    (cons (list-ref notes (winds-note-index player (length notes))) rest))
-                  x)))
+                (let ((own (ww-only-filter (list player) notes)))
+                  (cond ((not own) (ww-rest-for x rest))
+                        ((not (eq? own notes)) (ly:music-set-property! x 'elements (append own rest)) x)
+                        (else (ly:music-set-property! x 'elements
+                                (cons (list-ref notes (winds-note-index player (length notes))) rest))
+                              x)))))
           x))
     (ly:music-deep-copy #{ \chordRepeats $m #})))
 % rehearsal marks for the parts only (the scores have their own, in spencer-form)

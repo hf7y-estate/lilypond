@@ -170,9 +170,13 @@ windsPlayers = #(define-music-function (ps m) (list? ly:music?)
                               (lambda (a b) (ly:pitch<? (ly:music-property a 'pitch) (ly:music-property b 'pitch)))))
                  (rest (filter (lambda (e) (not (music-is-of-type? e 'note-event))) els)))
             (if (null? notes) x
-                (let* ((ix (sort (delete-duplicates (map (lambda (p) (winds-note-index p (length notes))) ps)) <)))
-                  (ly:music-set-property! x 'elements (append (map (lambda (i) (list-ref notes i)) ix) rest))
-                  x)))
+                (let ((own (ww-only-filter ps notes)))
+                  (cond ((not own) (ww-rest-for x rest))
+                        ((not (eq? own notes)) (ly:music-set-property! x 'elements (append own rest)) x)
+                        (else
+                          (let ((ix (sort (delete-duplicates (map (lambda (p) (winds-note-index p (length notes))) ps)) <)))
+                            (ly:music-set-property! x 'elements (append (map (lambda (i) (list-ref notes i)) ix) rest))
+                            x))))))
           x))
     (ly:music-deep-copy #{ \chordRepeats $m #})))
 % A3-5 as chords on one staff: each of the three times with the players who

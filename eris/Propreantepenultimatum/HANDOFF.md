@@ -30,7 +30,7 @@
 
 - **Form:** `spencerForm` (A B C A B C).
 - **Who plays which pass of A:** the table `spencer-a-plays`. The cue list, the MIDI, the hidden 6/8 bar lines and the parts all read from it.
-- **Who plays which time of A's 3× repeat (winds):** `winds-entries`. The staggered entry happens on every pass the winds play. The MIDI still has it on their first pass only.
+- **Who plays which time of the winds' A:** `winds-entries` (Ww 1, + Ww 2, + Ww 3). The staggered entry happens on every pass the winds play; the Winds part prints it once, no repeat. The MIDI still has it on their first pass only.
 - **Music values:** written in Spencer's 4/4 note values. `\cut` doubles them into 2/2.
 - **B's low blocks:** the trumpets and winds hold Spencer's notes from his bars 11–12 and 15–16 (`spencer-*-B-fill-*`).
 

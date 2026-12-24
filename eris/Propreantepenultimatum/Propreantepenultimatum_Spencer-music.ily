@@ -239,8 +239,8 @@ cut = #(define-music-function (m) (ly:music?)
 % sixteenth pair on the group's third eighth; the last bar (score 47-48,
 % 63-64, 79-80) ties it over: c8 es e16 f~ f4.
 % ---- who plays which pass of A ------------------------------------------------
-% The one table for A's passes: the cue list, the MIDI, the scores and the parts
-% are all read off it. (key, name in the cue list or #f, the passes it plays)
+% The one table for A's passes: the short score's names, the MIDI, the scores and the parts
+% are all read off it. (key, its name or #f, the passes it plays)
 #(define spencer-a-count 5)
 #(define spencer-a-plays
    '((snare "Snare" (1 2 3 5))
@@ -253,16 +253,6 @@ cut = #(define-music-function (m) (ly:music?)
      (cym #f (5))))
 #(define (a-passes key) (caddr (assq key spencer-a-plays)))
 #(define (a-plays? key n) (and (memv n (a-passes key)) #t))
-% the cue list's lines for pass n: who comes in (+), then who drops out (-)
-#(define (a-cue-lines n)
-   (let ((named (filter cadr spencer-a-plays)))
-     (if (= n 1)
-         (map cadr (filter (lambda (r) (memv 1 (caddr r))) named))
-         (append
-           (map (lambda (r) (string-append "+ " (cadr r)))
-                (filter (lambda (r) (and (memv n (caddr r)) (not (memv (- n 1) (caddr r))))) named))
-           (map (lambda (r) (string-append "− " (cadr r)))
-                (filter (lambda (r) (and (memv (- n 1) (caddr r)) (not (memv n (caddr r))))) named))))))
 
 % ---- the winds: one source for the short score, the parts and the MIDI ------
 % The short score prints the winds as chords. \windsPlayer takes one player's

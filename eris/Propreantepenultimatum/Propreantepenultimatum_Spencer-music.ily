@@ -162,7 +162,7 @@ spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
 }
 spencer-tbn-B-two-low = \concert {  % source bars 15-16
   c'8 c' c' c' bes4 a8 g8 |  % 15 (first bar: four quarters, as bar 11)
-  f8. ees16 r8 f8 c8 d16 c c8 d16 c16 |  % 16 (bar 91: c4 d8 c c4 d8 c, the tuba's A bar 4)
+  f8. ees16 r8 des8 d8 ees16 d d'8 ees'16 d'16 |  % 16 (Zach, Dec 24, concert: c4. bes8 r4 aes4 | a4 bes8 a a'4 bes8 a; was f4. es8 r4 f4 | c4 d8 c c4 d8 c in D)
 }
 spencer-tbn-B-two = {  % B's systems 3-4 (source bars 13-16)
   R1 |  % 13 (high block)

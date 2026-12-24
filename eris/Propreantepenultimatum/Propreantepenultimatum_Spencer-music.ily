@@ -62,9 +62,9 @@ spencer-tpt-two-B-two = {  % B's systems 3-4 (source bars 13-16)
 % The trumpets and the winds play them; the short score's B still prints the
 % high blocks only (spencer-tpt-*-B-one/-two).
 spencer-tpt-one-B-fill-one = { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
-spencer-tpt-one-B-fill-two = { ees''1~ | ees''2 d''2 | }
+spencer-tpt-one-B-fill-two = { ees''2~ ees''2~ | ees''4 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
 spencer-tpt-two-B-fill-one = { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
-spencer-tpt-two-B-fill-two = { fis'1~ | fis'2 g'2 | }
+spencer-tpt-two-B-fill-two = { fis'2~ fis'2~ | fis'4 r8 g'8 g'8 g'16 g' g'8 g'16 g'16 | }  % trumpet 1's rhythm
 % a B line with its low-block rests replaced by fill (high: B-one or B-two, whose last two bars are the rests)
 #(define (drop-last-two m)  ; the B halves' first two bars (bar 1, then the 3/2 bar with its meter changes)
    (let* ((els (ly:music-property m 'elements))
@@ -87,7 +87,7 @@ spencer-tpt-two-B-played = \withFill \spencer-tpt-one-B-one \spencer-tpt-two-B-f
 spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
   { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
   \spencer-tpt-two-B-two
-  { <fis' ees''>1~ | q2 <g' d''>2 | }
+  { <fis' ees''>2~ q2~ | q4 r8 <g' d''>8 q8 <g' ees''>16 <g' d''> q8 <g' ees''>16 <g' d''>16 | }
 
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
 % g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)

@@ -32,7 +32,7 @@
 ## Where things are
 
 - **Form:** `spencerForm` (A B C).
-- **Winds 2 and 3 in A (Dec 24):** Ww 2 r8 c c | r8 e f | r8 fis d16 c; the flute r8 g g | r8 gis a | r8 a b16 cis (g', in the staff). `\wwOnly n` (a chord note one player plays alone, the others rest) is kept but unused.
+- **Winds 2 and 3 in A (Dec 24):** Ww 2 r8 c c | r8 e f | r8 fis d16 c; the flute r8 g g | r8 gis a | r8 a b16 cis (g', in the staff). Bars 10-13 (`windsTail`): Zach's line r8 d e | r8 e fis | r8 fis a16 gis~ | gis4. in octaves (Ww 1 d', flute d''), Ww 2 Spencer's descending trumpet 1 line from his bars 7-8 (bes a g | a g f | g bes b | c, concert). Each tail note names its player (`\wa \wb \wc` = `\wwOnly 1/2/3`); a player with no note in a chord rests. Trumpet 2's A4 and A5 tails are Ww 1's.
 - **Form of an A (Dec 24):** 13 bars: 3x bars 1-3, then a 4-bar phrase (10-13: the old tail, then the old bar 4 moved out of the repeat). Where a line's old bar 4 was empty (the winds, trumpet 2's A5 tail, both leads) bar 13 is Spencer's bar 8 beats 3-4, moved to A. The winds and trumpet 2 play A in 3/8, one 3/8 bar to a 2/2 bar (was 6/8 over two, with hidden half-way bar lines). A is 65 bars; B starts at 66, C at 82.
 - **Who plays which pass of A:** the table `spencer-a-plays`. The short score's A names (the bold pass numbers), the MIDI, the hidden 6/8 bar lines and the parts all read from it.
 - **Who plays which time of the winds' A:** `winds-entries` (Ww 1, + Ww 2, + Ww 3). The staggered entry happens on every pass the winds play; the parts print it written out under the 3× pass repeat. The MIDI plays it on every pass too.

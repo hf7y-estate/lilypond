@@ -333,18 +333,33 @@ spencer-form-A = {
 }
 spencer-form-B = { \mark \markup \box \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*4 \break }
 spencer-form-C = { \mark \markup \box \bold "C" \repeat unfold 4 { s1*4 \break } }
+% spencerForm is the order the sections are played in. Change it here and the
+% MIDI, the full score, the parts and the short score's form marks follow.
+spencerForm = #'(A B C A B C)
+% The short score prints each section once, in this order.
+spencerPrintOrder = #'(A B C)
+% Form marks: small grey words at the end of a printed section, saying where
+% the form goes next ("to A", "then end"). Shown only where the form does not
+% simply read on to the next printed section. ##t to show them.
+showFormMarks = ##f
 spencer-form = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff \tempo 2 = 100
-  \spencer-form-A \spencer-form-B \spencer-form-C \spencer-form-A \spencer-form-B \spencer-form-C
+  #(make-sequential-music (map (lambda (sec)
+       (ly:music-deep-copy (case sec ((A) spencer-form-A) ((B) spencer-form-B) ((C) spencer-form-C))))
+     spencerForm))
 }
 
-% FORM (the MIDI, the scores and the parts): A B C A B C, each A its five passes.
+% FORM (the MIDI, the scores and the parts): each A its five passes.
 % \passes puts the part-only marks a1-a5 before the five passes of an A.
 passes = #(define-music-function (a b c d e) (ly:music? ly:music? ly:music? ly:music? ly:music?)
   #{ \partMark "a1" $a \partMark "a2" $b \partMark "a3" $c \partMark "a4" $d \partMark "a5" $e #})
 formOf = #(define-music-function (a b c) (ly:music? ly:music? ly:music?)
-  #{ $a \partMark "B" $b \partMark "C" $c $a \partMark "B" $b \partMark "C" $c #})
+  (make-sequential-music (map (lambda (sec) (case sec
+      ((A) (ly:music-deep-copy a))
+      ((B) #{ \partMark "B" $b #})
+      ((C) #{ \partMark "C" $c #})))
+    spencerForm)))
 % winds: a1 and a2 tacet, a3-a5 from windsPass; in the 2/2 score each 6/8 bar spans two bars (tptSix)
 throughWinds = #(define-music-function (p) (integer?)
   #{ \cut { \partMark "a1" \tacetA \partMark "a2" \tacetA }
@@ -465,6 +480,36 @@ smallMarkEnd = #(define-music-function (down lines) (number? markup-list?)
      \once \override Score.TextMark.outside-staff-priority = ##f
      \textEndMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
        \translate #(cons 6 (- down)) \general-align #X #RIGHT \general-align #Y #DOWN \smallMarkText #lines #})
+% the form mark for the end of printed section SEC: where the form goes after
+% each time SEC is played ("to A", "then end"), or none when it always reads on
+#(define (form-mark-lines sec)
+   (let* ((exits (let loop ((f spencerForm) (acc '()))
+                   (cond ((null? f) (reverse acc))
+                         ((eq? (car f) sec)
+                          (loop (cdr f) (cons (if (null? (cdr f)) 'end (cadr f)) acc)))
+                         (else (loop (cdr f) acc)))))
+          (m (memq sec spencerPrintOrder))
+          (next (if (and m (pair? (cdr m))) (cadr m) 'end))
+          (name (lambda (e) (if (eq? e 'end) "end" (symbol->string e))))
+          ;; the same exit twice in a row is said once
+          (exits (let loop ((l exits) (acc '()))
+                   (cond ((null? l) (reverse acc))
+                         ((and (pair? acc) (eq? (car acc) (car l))) (loop (cdr l) acc))
+                         (else (loop (cdr l) (cons (car l) acc)))))))
+     (if (or (not showFormMarks) (null? exits) (every (lambda (e) (eq? e next)) exits))
+         '()
+         (cons (string-append "to " (name (car exits)))
+               (map (lambda (e) (string-append "then " (name e))) (cdr exits))))))
+% at the end of a section's last system (DOWN: staff spaces below its top staff)
+formMarkEnd = #(define-music-function (sec down) (symbol? number?)
+  (let ((lines (form-mark-lines sec)))
+    (if (null? lines) (make-music 'SequentialMusic)
+        #{ \smallMarkEnd #down #lines #})))
+% A's mark, drawn with the cue list, hanging from just below it
+formMarkA = #(let ((lines (form-mark-lines 'A)))
+  (if (null? lines) (markup #:null)
+      #{ \markup \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(28 . -31)
+           \general-align #X #RIGHT \general-align #Y #UP \smallMarkText #lines #}))
 % A's staves are in the order they come in, top to bottom (trumpet 1 and tuba,
 % both in at a5, share a brace). The snare is the top line of both systems;
 % the cue list beside A's last system gives a1-a5.
@@ -501,7 +546,7 @@ spencer-form-print-A = {
   s1*3 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
-  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \cueList }
+  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \overlay { \formMarkA \cueList } }
 }
 % B prints as two scores: systems 1-2 with long names, systems 3-4 without
 % names or indent (like A's second system)
@@ -513,7 +558,7 @@ spencer-form-print-B-one = {
   % B: high and low trade blocks, one system each; the first three end in a 3/2 bar (Spencer's half bars joined to the bar before); the last ends on A bar 4's tuba figure
   s1*3 s2 \break s1*3 s2
 }
-spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #82 s1*3 s2 \break s1*4 \formMarkEnd #'B #18 }
 % A beam that starts on a rest (the winds' r8[ x x]) gets a short stem
 % hanging from it over the rest, pointing down at it without touching
 #(define (beam-rest-stub grob)
@@ -624,7 +669,7 @@ spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }
-    \repeat volta 2 { <es' c''>1~ q1 } \smallMarkEnd #18 \markuplist { "to A" "then end" } }
+    \repeat volta 2 { <es' c''>1~ q1 } \formMarkEnd #'C #18 }
   \new Staff { \clef bass \key d \minor \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }
     \repeat volta 2 { <d, a>1~ q1 }

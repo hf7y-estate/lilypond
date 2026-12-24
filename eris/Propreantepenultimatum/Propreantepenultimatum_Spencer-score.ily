@@ -1,6 +1,6 @@
 \version "2.24.0"
 % Propreantepenultimatum_Spencer-score.ily: the short score's print layout (grey letters,
-% outlines, cue list, indents). Included by Propreantepenultimatum_Spencer.ly after the music.
+% outlines, names, indents). Included by Propreantepenultimatum_Spencer.ly after the music.
 % ---- the printed score -------------------------------------------------------
 % A1-A5 share their music, so the page prints them once, with a cue box for who
 % plays each time (the trombone shows its A2-A4 line; the A5 figure is for the
@@ -31,11 +31,25 @@ toplevel-book-handler = #(lambda (book)
 bracedPairSpacing = #'((basic-distance . 7.5) (minimum-distance . 6.5) (padding . 1))
 % Ragged left: each score is indented just enough for its names (and brace).
 % The names are measured here, so the indents follow any change to them.
-nameSnA = "Snare"
-nameTbnA = "Trombone"
-nameWwA = \markup \center-column { "Winds" "Trumpet 2" }
-nameTptA = "Trumpet 1"
-nameTbaA = \markup \center-column { "Tuba" "Bass Drum" }
+% A's names carry the pass each comes in on (spencer-a-plays), in bold; pass 5's
+% number stands by the brace round trumpet 1 and the tuba
+#(define (entry key) (number->string (car (a-passes key))))
+#(define-markup-command (passName layout props n text) (markup? markup?)
+  (interpret-markup layout props #{ \markup \concat { \bold #n \hspace #1 #text } #}))
+nameSnA = \markup \passName #(entry 'snare) "Snare"
+nameTbnA = \markup \passName #(entry 'tbn) "Trombone"
+% a line with no number of its own, under the number column
+#(define-markup-command (passNameOff layout props text) (markup?)
+  (interpret-markup layout props #{ \markup \concat { \transparent \bold "5" \hspace #1 #text } #}))
+nameWwA = \markup \left-column {
+  \passName #(entry 'winds) "Winds"
+  \passName #(entry 'tptTwo) "Trumpet 2"
+  \passNameOff "sans Snare" }
+nameTptA = \markup \passNameOff "Trumpet 1"
+nameTbaA = \markup \left-column { \passNameOff "Tuba" \passNameOff "Drums" }
+% names left-aligned (the A score's layout), so the numbers make a column; the
+% brace's 5 sits in it
+nameBraceA = \markup \bold #(entry 'tptOne)
 nameHighB = \markup \center-column { "Trumpet" "Winds" }
 #(define (name-width m)  ; in staff spaces
    (interval-length
@@ -47,7 +61,7 @@ nameHighB = \markup \center-column { "Trumpet" "Winds" }
       (/ (* 17 1/4 25.4) 72.27)))
 % A's first system has the big opening repeat sign between its names and staves
 repeatOpenRoom = #8  % staff spaces after A's time signatures: the opening sign and a gap either side
-indentA = #(names-indent-mm (cons nameWwA 2.6))  % the widest name; 2.6: the brace and a gap
+indentA = #(names-indent-mm (cons nameWwA 1.2) (cons nameTptA 2.6))  % the widest name; room for the brace and a gap
 indentB = #(names-indent-mm (cons nameHighB 2))
 shortIndentB = #(names-indent-mm (cons "Tbn" 2.6) (cons "Tba" 2.6))
 indentC = #(names-indent-mm (cons "All" 2.6))
@@ -100,25 +114,13 @@ formMarkEnd = #(define-music-function (sec down) (symbol? number?)
   (let ((lines (form-mark-lines sec)))
     (if (null? lines) (make-music 'SequentialMusic)
         #{ \smallMarkEnd #down #lines #})))
-% A's mark, drawn with the cue list, hanging from just below it
+% A's mark, hanging below the 5× sign
 formMarkA = #(let ((lines (form-mark-lines 'A)))
   (if (null? lines) (markup #:null)
       #{ \markup \with-dimensions #'(0 . 0) #'(0 . 0) \translate #'(28 . -31)
            \general-align #X #RIGHT \general-align #Y #UP \smallMarkText #lines #}))
 % A's staves are in the order they come in, top to bottom (trumpet 1 and tuba,
-% both in at a5, share a brace). The snare is the top line of both systems;
-% the cue list beside A's last system gives a1-a5.
-% one row of the cue list: the pass in a fixed-width column, then its lines
-#(define-markup-command (cueRow layout props num desc) (markup? markup?)
-  (interpret-markup layout props
-    #{ \markup \line { \vcenter \pad-to-box #'(0 . 3) #'(0 . 0) \bold #num \vcenter #desc } #}))  % the pass centred on its lines
-% rows stacked with an even gap between them, whatever their number of lines
-#(define-markup-command (paddedColumn layout props pad args) (number? markup-list?)
-  (stack-stencils Y DOWN pad (interpret-markup-list layout props args)))
-cueList = #(markup #:small #:override '(baseline-skip . 2.3)
-  (make-paddedColumn-markup 3.4
-    (map (lambda (n) (make-cueRow-markup (number->string n) (make-column-markup (a-cue-lines n))))
-         (iota spencer-a-count 1))))
+% both in at a5, share a brace). The names carry the pass numbers (nameSnA...).
 % after A's second system: A is played five times (a1-a5), a big repeat sign
 % with "5×" over it, in the watermark grey
 bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold #(format #f "~a×" spencer-a-count) \vspace #0.4 \concat {
@@ -153,7 +155,7 @@ spencer-form-print-A = {
   s1*3 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
-  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \overlay { \formMarkA \cueList } }
+  \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \formMarkA }
 }
 % B prints as two scores: systems 1-2 with long names, systems 3-4 without
 % names or indent (like A's second system)
@@ -205,7 +207,7 @@ spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar 
   \new Staff = "Winds" \with { instrumentName = \nameWwA
                                \override Beam.stencil = #beam-rest-stub }
     << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
-  \new GrandStaff <<
+  \new GrandStaff \with { instrumentName = \nameBraceA } <<
     \new Staff = "Trumpet 1" \with { instrumentName = \nameTptA \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
       { \clef treble \key d \minor \cut \spencer-tpt-one-A }
     \new Staff = "Tuba" \with { instrumentName = \nameTbaA

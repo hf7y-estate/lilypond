@@ -11,7 +11,7 @@
 #   ./spencer.sh book           short score + every part in one PDF: Propreantepenultimatum_Spencer_Book.pdf
 #                               (only the files changed since the last book, in parallel, stitched with pdfunite)
 #
-# FROM: a section (a1-a5 = the first A's passes, as in the cue list; B, C, A2nd, B2nd, C2nd),
+# FROM: a section (a1-a5 = the first A's passes; B, C, A2nd, B2nd, C2nd),
 # a full-score bar number (b120), or seconds (95). Default: the start.
 # Audio goes to the default output (the Bluetooth headset when it is connected).
 set -euo pipefail

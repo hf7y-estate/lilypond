@@ -108,13 +108,21 @@ spencer-tbn-B-one = {  % B's systems 1-2 (source bars 9-12)
   d8 d d d ees4 ees8 ees8 |  % 11 (first bar: four quarters, the bass drum's rhythm)
   \time 3/2 f8. g16 r8 gis8 b4 \time 2/2 |  % 12 (score 87: f4. g8 r4 gis4; 88: a 3/2 bar with the bar before)
 }
-spencer-tbn-B-two = {  % B's systems 3-4 (source bars 13-16)
-  R1 |  % 13 (high block)
-  \time 3/2 R2. \time 2/2 |  % 14 (high block; score 91-92: a 3/2 bar with the bar before)
+spencer-tbn-B-two-low = {  % source bars 15-16
   c'8 c' c' c' bes4 a8 g8 |  % 15 (first bar: four quarters, as bar 11)
   f8. ees16 r8 f8 c8 d16 c c8 d16 c16 |  % 16 (score 96: c4 d8 c c4 d8 c, the tuba's A bar 4)
 }
+spencer-tbn-B-two = {  % B's systems 3-4 (source bars 13-16)
+  R1 |  % 13 (high block)
+  \time 3/2 R2. \time 2/2 |  % 14 (high block; score 91-92: a 3/2 bar with the bar before)
+  \spencer-tbn-B-two-low
+}
 spencer-tbn-B = { \spencer-tbn-B-one \spencer-tbn-B-two }
+% Spencer's trombone in his bars 13-14 (d2 f2 | g2 gis4 a4), fitted to the cut
+% bar 14 (3/4 here) as the trumpets' fill is: played in the parts and the MIDI;
+% the short score's B still prints the rests (spencer-tbn-B-two)
+spencer-tbn-B-fill = { d2 f2 | \time 3/2 g4 gis4 a4 \time 2/2 | }
+spencer-tbn-B-played = { \spencer-tbn-B-one \spencer-tbn-B-fill \spencer-tbn-B-two-low }
 
 % tuba A (score): es8 d4. r2 | es8 d4. r4. d8 | des2 r4 c4 | c4 d8 c c4 d8 c |
 % (no slurs, no tie)
@@ -444,7 +452,7 @@ form-tptTwo = \formOf \through-tptTwo \B-tptTwo \C-tptTwo
 through-tptOne = \cut \aPasses #'tptOne \spencer-tpt-one-A
 form-tptOne = \formOf \through-tptOne \cut \spencer-tpt-one-B-played \cut \spencer-tpt-one-C
 through-tbn = \cut \aPassesFive #'tbn \spencer-tbn-A \spencer-tbn-A-five
-form-tbn = \formOf \through-tbn \cut \spencer-tbn-B \cut \spencer-tbn-C
+form-tbn = \formOf \through-tbn \cut \spencer-tbn-B-played \cut \spencer-tbn-C
 through-tuba = \cut \aPasses #'tuba \spencer-tuba-A
 form-tuba = \formOf \through-tuba \cut \spencer-tuba-B \cut \spencer-tuba-C
 through-cym = \cut \spencerDrums \aPasses #'cym \spencer-cym-A

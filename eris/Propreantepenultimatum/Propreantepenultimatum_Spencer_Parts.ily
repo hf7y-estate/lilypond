@@ -74,6 +74,25 @@ partPaper = \paper { #(set-paper-size "letter") ragged-bottom = ##t ragged-last-
      (string-join (map (lambda (n) (number->string (+ 1 (list-index (lambda (x) (= x n)) all)))) some) ", ")
      "."))
 dbl = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 $m #})
+#(define (source-bars m)  ; a line's bars, split at its bar checks
+   (let loop ((els (flatten-seq (ly:music-deep-copy m))) (bar '()) (acc '()))
+     (cond ((null? els) (reverse (if (null? bar) acc (cons (make-sequential-music (reverse bar)) acc))))
+           ((music-is-of-type? (car els) 'bar-check)
+            (loop (cdr els) '() (cons (make-sequential-music (reverse bar)) acc)))
+           (else (loop (cdr els) (cons (car els) bar) acc)))))
+#(define (flatten-seq m)
+   (cond ((music-is-of-type? m 'sequential-music)
+          (append-map flatten-seq (ly:music-property m 'elements)))
+         ((music-is-of-type? m 'repeated-music)  ; written out (snare and kick C are unfolds)
+          (append-map flatten-seq (map (lambda (i) (ly:music-deep-copy (ly:music-property m 'element)))
+                                       (iota (ly:music-property m 'repeat-count)))))
+         (else (list m))))
+% B's first two bars (Spencer's 9-10, the trumpets' high block): the low
+% instruments rest there, with trumpet 1 as cue notes
+\addQuote "tptB" { \cut \spencer-tpt-one-B-played }
+cueTptB = #(define-music-function (line) (ly:music?)
+  (let ((bars (source-bars line)))
+    #{ \cueDuringWithClef "tptB" #UP "treble" { \time 2/2 \dbl { $(car bars) $(cadr bars) } } #}))
 passBracket = #(define-music-function (label m) (string? ly:music?)
   #{ \override TextSpanner.direction = #UP
      \override TextSpanner.style = #'line

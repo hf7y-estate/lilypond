@@ -90,11 +90,12 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
         \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
     \layout { \cueLayout } }
 % the trombone lead (Zach, Dec 24; concert A minor as given, printed values):
-% A1's last three bars, R1 | e1 | fis2. gis4, one zigzag glissando straight
+% A1's last three bars, R1 | e1 | fis2. gis4, one straight glissando line
 % from the E to the G-sharp; the F-sharp sits on the line in its own voice,
 % whited out above it (NoteHead/Dots whiteout, layer over the Glissando)
 tbnLead = { R1 |
-  << { \override Glissando.style = #'zigzag e1\glissando | s2. gis4 | }
+  << { \override Glissando.thickness = #2  % as the piece's trombone glissandi sketch (archive/.../Propreantepenultimatum_CGliss.ly)
+       e1\glissando | s2. gis4 | }
      \new Voice \with { \override NoteHead.whiteout = ##t \override NoteHead.layer = #3
                         \override Dots.whiteout = ##t \override Dots.layer = #3
                         \override Accidental.whiteout = ##t \override Accidental.layer = #3

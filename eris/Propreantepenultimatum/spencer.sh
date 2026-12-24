@@ -22,7 +22,7 @@ sf2=/usr/share/sounds/sf2/FluidR3_GM.sf2
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/eris-render"
 wav="$cache/spencer.wav"
 mkdir -p "$cache"
-parts=(Ww Tpt Tbn Tuba Perc)
+parts=(Ww Fl Cl ASx Tpt Tpt1 Tpt2 Tbn Tuba Perc)
 
 build() {  # SPENCER_BOOK=- : the short score and MIDI only; "" : every book
   local log="$cache/lilypond.log"
@@ -125,7 +125,7 @@ case "${1:-play}" in
     fi
     for p in "${parts[@]}"; do
       f="$here/Propreantepenultimatum_Spencer_Parts-$p.ly"
-      if stale "$out/parts-$p.pdf" "$f" "$here/Propreantepenultimatum_Spencer_Parts.ily" "${music[@]}"; then
+      if stale "$out/parts-$p.pdf" "$f" "$here/Propreantepenultimatum_Spencer_Parts.ily" "$here"/Propreantepenultimatum_Spencer_Winds*.ily "$here"/Propreantepenultimatum_Spencer_Trumpets*.ily "${music[@]}"; then
         (cd "$here" && lilypond -I .. -o "$out/parts-$p" "$f") >"$out/$p.log" 2>&1 &
         pids+=($!); names+=("$p"); pdf_of+=("$out/parts-$p.pdf")
       fi

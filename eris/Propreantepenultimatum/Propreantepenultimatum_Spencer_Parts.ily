@@ -21,14 +21,18 @@
         \null } }
 }
 
-% each 3x (or 2x) repeat with its count at the end
+% each 3x (or 2x) repeat with its count at its start, and a start-repeat bar
+% line there even at a line's start, where LilyPond would leave it out: the
+% count needs its sign
 counted = #(define-music-function (m) (ly:music?)
   (music-map
     (lambda (x)
       (if (and (music-is-of-type? x 'volta-repeated-music) (> (ly:music-property x 'repeat-count) 1))
           (make-sequential-music
-            (list x (make-music 'TextMarkEvent 'horizontal-direction LEFT
-                      'text (format #f "~a×" (ly:music-property x 'repeat-count)))))
+            (list (make-music 'BarEvent 'bar-type ".|:")
+                  (make-music 'TextMarkEvent
+                    'text (format #f "~a×" (ly:music-property x 'repeat-count)))
+                  x))
           x))
     m))
 % a text span from the first note of m to its last
@@ -78,7 +82,7 @@ dbl = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 $m #})
 %   showBPM: the metronome marks (dotted quarter = 50 in 6/8, half = 100 in 2/2)
 %   showModulation: where a part goes from 6/8 to 2/2, the relation of the beats
 %   (a dotted quarter lasts two half notes), shown in place of the BPM there
-showBPM = ##t
+showBPM = ##f
 showModulation = ##t
 #(define (switch name) (ly:parser-lookup name))
 bpmSix = \markup { \concat { \general-align #Y #DOWN \note {4.} #UP " = 50" } }
@@ -113,11 +117,6 @@ sixToCut = #(define-music-function () ()
                                        (iota (ly:music-property m 'repeat-count)))))
          (else (list m))))
 % B's first bars (Spencer's 9-10: a 2/2 bar, then a 2/2 and a 2/4: the trumpets' high block): the low
-% instruments rest there, with trumpet 1 as cue notes
-\addQuote "tptB" { \cut \spencer-tpt-one-B-played }
-cueTptB = #(define-music-function (line) (ly:music?)
-  (let ((bars (source-bars line)))
-    #{ \cueDuringWithClef "tptB" #UP "treble" { \time 2/2 \dbl { $(car bars) $(cadr bars) $(caddr bars) } } #}))
 passBracket = #(define-music-function (label m) (string? ly:music?)
   #{ \override TextSpanner.direction = #UP
      \override TextSpanner.style = #'line

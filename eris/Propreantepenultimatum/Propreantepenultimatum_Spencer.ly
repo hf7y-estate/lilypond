@@ -28,8 +28,11 @@
         \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
         \null } }
 }
-\score { \spencerPrintA \layout { \spencerPrintLayout indent = #(* indentA mm) ragged-last = ##t short-indent = 2.5\mm
-    \context { \Score \override InstrumentName.self-alignment-X = #LEFT } } }  % the pass numbers in a column
+\score { \spencerPrintA \layout { \spencerPrintLayout indent = #(* indentAFirst mm) ragged-last = ##t short-indent = 2.5\mm
+    \context { \Score \override InstrumentName.self-alignment-X = #LEFT  % the pass numbers in a column
+      \override InstrumentName.extra-offset = #(cons (- (/ indentAExtra watermarkStaffSpaceMm) repeatOpenRoom) 0)
+      % A's staves start clear of its watermark: no white outline round the notes
+      \revert Accidental.after-line-breaking \revert Rest.after-line-breaking \revert MultiMeasureRest.after-line-breaking \revert NoteHead.after-line-breaking \revert Dots.after-line-breaking \revert Beam.after-line-breaking \revert Flag.after-line-breaking \revert Tie.after-line-breaking \revert Slur.after-line-breaking } } }
 \score { \spencerPrintB \layout { \spencerPrintLayout indent = #(* indentB mm) short-indent = #(* shortIndentB mm) } }  % B's systems 1-2, long names
 \score { \spencerPrintBTwo \layout { \spencerPrintLayout indent = 2.5\mm short-indent = 2.5\mm \context { \Staff \omit InstrumentName } } }  % B's systems 3-4, no names
 \score { \spencerPrintC \layout { \spencerPrintLayout indent = #(* indentC mm) ragged-right = ##f } }  % one justified system, named All

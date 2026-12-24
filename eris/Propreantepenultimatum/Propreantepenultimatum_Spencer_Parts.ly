@@ -1,7 +1,7 @@
 \version "2.24.0"
 % Propreantepenultimatum_Spencer_Parts.ly: the parts, from the same music as the
 % short score. Writes Propreantepenultimatum_Spencer_Parts-<part>.pdf for: Ww,
-% Tpt, Tbn, Tuba, Perc. Tbn, Tuba, Perc are \keepWithTag #'part (marks a1-a5 / B / C).
+% Tpt, Tbn, Tuba, Perc.
 \include "Propreantepenultimatum_Spencer-music.ily"
 #(set-global-staff-size 20)  % the .ily sets 17 for the short score
 
@@ -19,73 +19,6 @@
       \fill-line { \fromproperty #'page:page-number-string
         \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
         \null } }
-}
-
-% ---- shared part layout ------------------------------------------------------
-% a pass the player sits out folds to one multi-bar rest: a repeat with no notes
-% in it is written out, so its rests join the ones around it
-#(define (has-notes? m) (pair? (extract-typed-music m 'note-event)))
-foldTacets = #(define-music-function (m) (ly:music?)
-  (music-map
-    (lambda (x)
-      (if (and (music-is-of-type? x 'volta-repeated-music) (not (has-notes? x)))
-          (make-sequential-music
-            (map (lambda (i) (ly:music-deep-copy (ly:music-property x 'element)))
-                 (iota (ly:music-property x 'repeat-count))))
-          x))
-    m))
-% each 3x (or 2x) repeat gets its count at the end
-#(define (count-repeats m)
-   (music-map
-     (lambda (x)
-       (if (and (music-is-of-type? x 'volta-repeated-music) (> (ly:music-property x 'repeat-count) 1))
-           (make-sequential-music
-             (list x (make-music 'TextMarkEvent 'horizontal-direction RIGHT
-                       'text (format #f "~a×" (ly:music-property x 'repeat-count)))))
-           x))
-     m))
-% rests side by side become one multi-bar rest (a rehearsal mark or a meter
-% change between them keeps them apart)
-#(define (flatten-seq m)
-   (if (music-is-of-type? m 'sequential-music)
-       (append-map flatten-seq (ly:music-property m 'elements))
-       (list m)))
-#(define (merge-rests m)
-   (music-map
-     (lambda (x)
-       (if (music-is-of-type? x 'sequential-music)
-           (let loop ((els (flatten-seq x)) (acc '()))
-             (cond ((null? els) (ly:music-set-property! x 'elements (reverse acc)) x)
-                   ((and (pair? acc)
-                         (music-is-of-type? (car els) 'multi-measure-rest)
-                         (music-is-of-type? (car acc) 'multi-measure-rest))
-                    (let ((len (ly:moment-add (ly:music-length (car acc)) (ly:music-length (car els)))))
-                      (loop (cdr els)
-                            (cons (make-music 'MultiMeasureRestMusic
-                                    'duration (ly:make-duration 0 0 (ly:moment-main len)))
-                                  (cdr acc)))))
-                   (else (loop (cdr els) (cons (car els) acc)))))
-           x))
-     m))
-part = #(define-music-function (m) (ly:music?)
-  #{ \compressMMRests $(merge-rests (count-repeats #{ \foldTacets \keepWithTag #'part $m #})) #})
-% several staves in one part share their repeats, so nothing is unfolded
-partKeepRepeats = #(define-music-function (m) (ly:music?)
-  #{ \compressMMRests $(merge-rests (count-repeats #{ \keepWithTag #'part $m #})) #})
-% the marks print once, on the top staff of a part with several
-noMarks = #(define-music-function (m) (ly:music?)
-  (music-filter (lambda (x) (not (or (music-is-of-type? x 'mark-event)
-                                      (music-is-of-type? x 'text-mark-event)))) m))
-partLayout = \layout {
-  indent = 0
-  \context { \Score
-    \override RehearsalMark.self-alignment-X = #LEFT
-    \override RehearsalMark.font-size = #2
-    \override MultiMeasureRest.expand-limit = #1
-    endRepeatBarType = #":|." startRepeatBarType = #".|:" doubleRepeatBarType = #":|.|:" }
-  % long notes are split at the bar lines and tied
-  \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
-    \remove Rest_engraver \consists Completion_rest_engraver }
 }
 
 % ---- Winds: one part for all three players --------------------------------
@@ -251,18 +184,107 @@ tptSixBars = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
     >> \layout { \partLayoutTied } }
 }
 
-% ---- the books -------------------------------------------------------------------
-\book { \bookOutputSuffix "Tbn" \header { instrument = "Trombone" }
-  \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \part \form-tbn \bar "|." } \layout { \partLayout } } }
-\book { \bookOutputSuffix "Tuba" \header { instrument = "Tuba" }
-  \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \part \form-tuba \bar "|." } \layout { \partLayout } } }
-\book { \bookOutputSuffix "Perc" \header { instrument = "Percussion" }
+% ---- Trombone, Tuba, Percussion: A, B, C each printed once ------------------
+% A's passes as repeats (spencer-a-plays): the outer repeat is the passes the
+% part plays; where a line plays only some of them, a bracket over it names
+% those times, as on trumpet 1.
+% an A line: its 3x repeat, and the tail after it
+#(define (a-body m) (ly:music-deep-copy (car (ly:music-property m 'elements))))
+#(define (a-tail m) (make-sequential-music (map ly:music-deep-copy (cdr (ly:music-property m 'elements)))))
+% "1, 2, 3." : the times of SOME within the passes ALL
+#(define (times-label all some)
+   (string-append
+     (string-join (map (lambda (n) (number->string (+ 1 (list-index (lambda (x) (= x n)) all)))) some) ", ")
+     "."))
+dbl = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 $m #})
+passBracket = #(define-music-function (label m) (string? ly:music?)
+  #{ \override TextSpanner.direction = #UP
+     \override TextSpanner.style = #'line
+     \override TextSpanner.bound-details.left.text = \markup \bold #label
+     \override TextSpanner.bound-details.left.attach-dir = #LEFT
+     \override TextSpanner.bound-details.left-broken.text = ##f
+     \override TextSpanner.bound-details.left.stencil-offset = #'(0 . -2)
+     \override TextSpanner.bound-details.right.text = \markup \draw-line #'(0 . -2)
+     \override TextSpanner.bound-details.right.attach-dir = #RIGHT
+     \override TextSpanner.outside-staff-priority = #100
+     \spanAll $(ly:music-deep-copy m) #})
+markA = \mark \markup \box \bold "A"
+markB = \mark \markup \box \bold "B"
+markC = \mark \markup \box \bold "C"
+
+% trombone A: passes 2-5; its first three passes one line, its last (a5) another
+#(define tbn-passes (a-passes 'tbn))
+#(define tbn-early (filter (lambda (n) (< n spencer-a-count)) tbn-passes))
+tbnA = {
+  \time 2/2 \tempo 2 = 100 \markA
+  \counted \repeat volta #(length tbn-passes) {
+    \passBracket #(times-label tbn-passes tbn-early) \dbl $(a-body spencer-tbn-A)
+    \passBracket #(times-label tbn-passes (list spencer-a-count)) \dbl $(a-body spencer-tbn-A-five)
+    \dbl $(a-tail spencer-tbn-A) }
+}
+\book { \paper { \partPaper } \bookOutputSuffix "Tbn" \header { instrument = "Trombone" }
+  \score { \new Staff { \clef bass \key d \minor \tbnA \bar "||" } \layout { \partLayoutTied } }
+  \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \markB \cut \spencer-tbn-B \bar "||" }
+    \layout { \partLayoutTied } }
+  \score { \new Staff { \clef bass \key d \minor \time 2/2 \markC \cFold #(list spencer-tbn-C) \bar "|." }
+    \layout { \partLayoutTied } }
+}
+
+% tuba A: a5 only, so A is played once
+\book { \paper { \partPaper } \bookOutputSuffix "Tuba" \header { instrument = "Tuba" }
+  \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \markA \counted \cut \spencer-tuba-A \bar "||" }
+    \layout { \partLayoutTied } }
+  \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \markB \cut \spencer-tuba-B \bar "||" }
+    \layout { \partLayoutTied } }
+  \score { \new Staff { \clef bass \key d \minor \time 2/2 \markC \cFold #(list spencer-tuba-C) \bar "|." }
+    \layout { \partLayoutTied } }
+}
+
+% percussion A: the five passes under one repeat, each line bracketed with the times it plays
+#(define perc-passes (iota spencer-a-count 1))
+percA = #(define-music-function (key m) (symbol? ly:music?)
+  #{ \time 2/2 \repeat volta #spencer-a-count {
+       \passBracket #(times-label perc-passes (a-passes key)) \dbl \spencerDrums $m } #})
+% percussion C: four times two of Spencer's bars (one held chord of the short
+% score's C), the second bar in alternatives where the cymbal's pickup changes
+#(define (source-bars m)  ; a line's bars, split at its bar checks
+   (let loop ((els (flatten-seq (ly:music-deep-copy m))) (bar '()) (acc '()))
+     (cond ((null? els) (reverse (if (null? bar) acc (cons (make-sequential-music (reverse bar)) acc))))
+           ((music-is-of-type? (car els) 'bar-check)
+            (loop (cdr els) '() (cons (make-sequential-music (reverse bar)) acc)))
+           (else (loop (cdr els) (cons (car els) bar) acc)))))
+#(define (flatten-seq m)
+   (cond ((music-is-of-type? m 'sequential-music)
+          (append-map flatten-seq (ly:music-property m 'elements)))
+         ((music-is-of-type? m 'repeated-music)  ; written out (snare and kick C are unfolds)
+          (append-map flatten-seq (map (lambda (i) (ly:music-deep-copy (ly:music-property m 'element)))
+                                       (iota (ly:music-property m 'repeat-count)))))
+         (else (list m))))
+percC = #(define-music-function (m) (ly:music?)
+  (let* ((bars (source-bars m))
+         (second (lambda (i) (list-ref bars (+ 1 (* 2 (- i 1)))))))
+    #{ \time 2/2 \repeat volta 4 { \dbl \spencerDrums $(car bars) }
+       \alternative {
+         \volta 1,3 { \once \override Score.VoltaBracket.text = \markup \number "1., 3." \dbl \spencerDrums $(second 1) }
+         \volta 2 { \dbl \spencerDrums $(second 2) }
+         \volta 4 { \dbl \spencerDrums $(second 4) } } #}))
+percStaff = \with { drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+\book { \paper { \partPaper } \bookOutputSuffix "Perc" \header { instrument = "Percussion" }
   \score { \new StaffGroup <<
-      \new DrumStaff \with { instrumentName = "Cym" drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-        { \tempo 2 = 100 \partKeepRepeats \form-cym }
-      \new DrumStaff \with { instrumentName = "S.D." drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-        { \noMarks \partKeepRepeats \form-snare }
-      \new DrumStaff \with { instrumentName = "B.D." drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-        { \noMarks \partKeepRepeats \form-kick \bar "|." }
-    >>
-    \layout { \partLayout indent = 12\mm } } }
+      \new DrumStaff \with { \percStaff instrumentName = "Cym" }
+        { \tempo 2 = 100 \markA \counted \percA #'cym \spencer-cym-A \bar "||" }
+      \new DrumStaff \with { \percStaff instrumentName = "S.D." } { \percA #'snare \spencer-snare-A }
+      \new DrumStaff \with { \percStaff instrumentName = "B.D." } { \percA #'kick \spencer-kick-A }
+    >> \layout { \partLayoutTied } }
+  % the cymbal is out in B
+  \score { \new StaffGroup <<
+      \new DrumStaff \with { \percStaff instrumentName = "S.D." }
+        { \tempo 2 = 100 \markB \cut \spencerDrums \spencer-snare-B \bar "||" }
+      \new DrumStaff \with { \percStaff instrumentName = "B.D." } { \cut \spencerDrums \spencer-kick-B }
+    >> \layout { \partLayoutTied } }
+  \score { \new StaffGroup <<
+      \new DrumStaff \with { \percStaff instrumentName = "Cym" } { \markC \percC \spencer-cym-C \bar "|." }
+      \new DrumStaff \with { \percStaff instrumentName = "S.D." } { \percC \spencer-snare-C }
+      \new DrumStaff \with { \percStaff instrumentName = "B.D." } { \percC \spencer-kick-C }
+    >> \layout { \partLayoutTied } }
+}

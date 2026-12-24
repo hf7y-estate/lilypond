@@ -41,11 +41,11 @@
 - No explanatory text of any kind: no legends, no cue lists, no pass numbers, no "1×/2×" entry labels, no "Form:" line. Repeat counts (3×) are fine.
 - No cue staves. In particular, never rewrite a drum part into 6/8 rhythm with its note heads unchanged.
 - C prints with the short score's repeats.
+- A part that plays only some passes of a repeat gets a volta-style bracket over that line with the times it plays ("1, 2, 3.", "5."), as on trumpet 1.
 
 ## Open ends
 
 - The short score's B doesn't show the low-block notes yet.
-- Trombone, Tuba and Percussion still use the old part style: counted rests and the whole form written out.
 - Spencer has only the score from before PR #91.
 - The audio-link buttons and clips date from the PR #90 layout. Re-place the buttons and re-cut the clips. Their timings were never checked by ear.
 - Short score page 1 is compressed. The opening repeat sign overlaps the grey A; nudge it with `repeatOpenRoom`.

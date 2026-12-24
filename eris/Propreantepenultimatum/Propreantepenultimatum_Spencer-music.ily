@@ -626,6 +626,32 @@ spencerPrintBTwo = \spencerPrintBStaves { \once \omit Staff.TimeSignature \spenc
   \spencer-tpt-one-B-two \spencer-tpt-two-B-two { \once \omit Staff.TimeSignature \spencer-tbn-B-two }
   { \once \omit Staff.TimeSignature \spencer-tuba-B-print-two \bar "|." }
 
+% white outlines only in the first bar of each system, where the grey letters
+% are: the grob's bar (its column's rhythmic-location) against the system's first
+#(define (grob-column grob)
+   (ly:item-get-column (if (ly:spanner? grob) (ly:spanner-bound grob LEFT) grob)))
+#(define (column-bar col)
+   (let ((loc (and (ly:grob? col) (ly:grob-property col 'rhythmic-location #f))))
+     (and (pair? loc) (car loc))))
+#(define (first-bar-whiteout grob)
+   (let* ((sys (ly:grob-system grob))
+          (cols (if (ly:grob? sys) (ly:grob-array->list (ly:grob-object sys 'columns)) '()))
+          (bars (filter-map column-bar cols))
+          (col (grob-column grob))
+          (mine (column-bar col)))
+     ;; the clef, key and time at the line start sit in its first column
+     (if (or (and (pair? cols) (eq? col (car cols)))
+             (and mine (pair? bars) (= mine (apply min bars))))
+         3 #f)))
+% set after line breaking, on each system's own copy (a callback on whiteout
+% itself can be read, and cached, before the line breaks are known). Clefs,
+% keys and time signatures keep a plain outline: their stencils are fixed before
+% the breaks, and the ones at a line start are in its first bar anyway.
+#(define (first-bar-outline name)
+   (let ((orig (assoc-get 'after-line-breaking (assoc-get name all-grob-descriptions) #f)))
+     (lambda (g)
+       (if (procedure? orig) (orig g))
+       (ly:grob-set-property! g 'whiteout (first-bar-whiteout g)))))
 spencerPrintLayout = \layout { indent = 0 short-indent = 0
     % a white outline around braces, clefs, notes and names, so they read over
     % the grey letters. They sit on layer -1: above the letters (-5), below the
@@ -638,14 +664,15 @@ spencerPrintLayout = \layout { indent = 0 short-indent = 0
       \override Clef.whiteout = #3 \override Clef.whiteout-style = #'outline \override Clef.layer = #-1
       \override KeySignature.whiteout = #3 \override KeySignature.whiteout-style = #'outline \override KeySignature.layer = #-1
       \override TimeSignature.whiteout = #3 \override TimeSignature.whiteout-style = #'outline \override TimeSignature.layer = #-1
-      \override Accidental.whiteout = #3 \override Accidental.whiteout-style = #'outline \override Accidental.layer = #-1
-      \override Rest.whiteout = #3 \override Rest.whiteout-style = #'outline \override Rest.layer = #-1
-      \override MultiMeasureRest.whiteout = #3 \override MultiMeasureRest.whiteout-style = #'outline \override MultiMeasureRest.layer = #-1
-      \override Dots.whiteout = #3 \override Dots.whiteout-style = #'outline \override Dots.layer = #-1
-      \override Beam.whiteout = #3 \override Beam.whiteout-style = #'outline \override Beam.layer = #-1
-      \override Flag.whiteout = #3 \override Flag.whiteout-style = #'outline \override Flag.layer = #-1
-      \override Tie.whiteout = #3 \override Tie.whiteout-style = #'outline \override Tie.layer = #-1
-      \override Slur.whiteout = #3 \override Slur.whiteout-style = #'outline \override Slur.layer = #-1 }
+      \override Accidental.after-line-breaking = #(first-bar-outline 'Accidental) \override Accidental.whiteout-style = #'outline \override Accidental.layer = #-1
+      \override Rest.after-line-breaking = #(first-bar-outline 'Rest) \override Rest.whiteout-style = #'outline \override Rest.layer = #-1
+      \override MultiMeasureRest.after-line-breaking = #(first-bar-outline 'MultiMeasureRest) \override MultiMeasureRest.whiteout-style = #'outline \override MultiMeasureRest.layer = #-1
+      \override NoteHead.after-line-breaking = #(first-bar-outline 'NoteHead) \override NoteHead.whiteout-style = #'outline \override NoteHead.layer = #-1
+      \override Dots.after-line-breaking = #(first-bar-outline 'Dots) \override Dots.whiteout-style = #'outline \override Dots.layer = #-1
+      \override Beam.after-line-breaking = #(first-bar-outline 'Beam) \override Beam.whiteout-style = #'outline \override Beam.layer = #-1
+      \override Flag.after-line-breaking = #(first-bar-outline 'Flag) \override Flag.whiteout-style = #'outline \override Flag.layer = #-1
+      \override Tie.after-line-breaking = #(first-bar-outline 'Tie) \override Tie.whiteout-style = #'outline \override Tie.layer = #-1
+      \override Slur.after-line-breaking = #(first-bar-outline 'Slur) \override Slur.whiteout-style = #'outline \override Slur.layer = #-1 }
     % a bar number at the start of every system, bar 1 included
     \context { \Score \undo \omit BarNumber barNumberVisibility = #all-bar-numbers-visible
       \override BarNumber.break-visibility = ##(#f #f #t) }

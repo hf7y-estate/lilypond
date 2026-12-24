@@ -43,7 +43,7 @@
 % (Propreantepenultimatum_Spencer-full.pdf)
 \book {
   \bookOutputSuffix "full"
-  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A B C A B C" composer = "Rapa Tato" }
+  \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A B C" composer = "Rapa Tato" }
   \paper { bookTitleMarkup = \markup \column {
     \fill-line { \huge \larger \larger \bold \fromproperty #'header:title }
     \fill-line { \large \bold \fromproperty #'header:subtitle }

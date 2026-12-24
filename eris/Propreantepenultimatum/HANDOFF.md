@@ -12,14 +12,14 @@
 | `Propreantepenultimatum_Spencer_Winds.ily` | What the winds and trumpet pages share: the cue scores, `ww-instruments`, `ww-ranges` and the range colouring, the wind lead (`windsLead`). |
 | `Propreantepenultimatum_Spencer_Winds-part.ily`, `_Trumpets-part.ily` | The one-player page layouts (Fl/Cl/ASx; Tpt1/Tpt2). |
 | `propreantepenultimatum.xml` | Spencer's original. |
-| `audio-clips.sh`, `audio-links.py` | The short score with play buttons that link to the clips in Drive. Button positions were placed by hand. |
+| `audio-clips.sh`, `audio-links.py` | The clips (times from the MIDI) and the short score with play buttons linking to the clips in Drive (positions and durations read off the score and clips). |
 | `archive/eris-propreantepenultimatum-2025/` (repo root) | The earlier arrangement and the C glissando sketch (issue #40). |
 
 ## Commands
 
 | Command | Does |
 |---|---|
-| `./spencer.sh book` | Short score plus every part, in `_Book.pdf`; rebuilds only the PDFs whose sources changed. Run it after every change: Zach reads this file in evince. |
+| `./spencer.sh book` | Short score plus every part, in `_Book.pdf`; rebuilds only the PDFs whose sources changed. Run it after every change: Zach reads this file in evince. Ends with `archive`. |
 | `./spencer.sh build` | Short score and MIDI. |
 | `./spencer.sh full` | Adds the long score. |
 | `./spencer.sh parts` | The parts. |
@@ -27,23 +27,24 @@
 | `./spencer.sh watch [FROM]` | Rebuild and replay on every save. |
 | `./spencer.sh mp3` | The audio file. |
 | `./spencer.sh bars` | Each section's bars and start time. |
+| `./spencer.sh archive` | The copy in `Project Archive/Brass Charts/penultimatum`: short score, audio-links PDF, mp3, clips. Re-renders the audio only when the MIDI changed. |
 
 ## Where things are
 
-- **Form:** `spencerForm` (A B C A B C).
+- **Form:** `spencerForm` (A B C).
 - **Who plays which pass of A:** the table `spencer-a-plays`. The short score's A names (the bold pass numbers), the MIDI, the hidden 6/8 bar lines and the parts all read from it.
-- **Who plays which time of the winds' A:** `winds-entries` (Ww 1, + Ww 2, + Ww 3). The staggered entry happens on every pass the winds play; the parts print it written out under the 3× pass repeat. The MIDI still has it on their first pass only.
+- **Who plays which time of the winds' A:** `winds-entries` (Ww 1, + Ww 2, + Ww 3). The staggered entry happens on every pass the winds play; the parts print it written out under the 3× pass repeat. The MIDI plays it on every pass too.
 - **Wind instruments:** Ww 1 alto sax in E♭, Ww 2 clarinet in B♭, Ww 3 flute (`ww-instruments`). The flute part plays B an octave up (`ww-octave-B`, part only).
 - **Ranges:** `ww-ranges`, written pitch, read off Alfred's grade chart (images.alfred.com/submissions/band-guidelines.pdf): comfortable = grade 2–2½, extended = grade 3–3½. Notes past comfortable print orange, past extended red. The grade-3 flute G6 and alto C6 tops were hard to read.
-- **Trumpet 2:** A4 in Ww 1's octave; A5 its body an octave up and its own tail (`tptTwoTailFive`). MIDI follows. Its B has its own notes in bars 81 and 91 (`spencer-tpt-two-B-high-*`).
+- **Trumpet 2:** A4 in Ww 1's octave; A5 its body an octave up and its own tail (`tptTwoTailFive`). MIDI follows. Its B has its own notes in printed bars 76 and 86–87 (`spencer-tpt-two-B-high-*`).
 - **Key:** no `\key` anywhere; every accidental is written.
 - **Tempo marks:** `showBPM = ##f` (no metronome marks), `showModulation = ##t` (the half + half = dotted quarter marks), in `_Parts.ily`.
 - **Repeat counts:** at a repeat's start, over a forced start-repeat bar line (`counted`, `numRepeats`).
 - **Music values:** written in Spencer's 4/4 note values. `\cut` doubles them into 2/2.
 - **B's short bars:** Spencer's half bars (10, 12, 14) are a 2/2 bar and a 2/4 bar, not 3/2. Tuba bar 12 plays F where Spencer has G, so the tuba part's loop shares one ending for its first two times.
 - **Trumpets part:** regular notation, B♭ written pitch. The earlier valve-number version is the repo-root utility `trumpet-valves.ily` (example: `trumpet-valves-example.ly`).
-- **Leads (Zach, new):** each section has a lead, one player whose solo line signals the section's entry in A. So far only the winds: `windsLead` (Zach's figure, given in B♭, raised a whole step at his word), printed full size under the trombone's last three bars in the winds pages' A2, in each page's key. Not in the MIDI.
-- **Cues (Zach):** each page cues only who plays just before it, on small staves of their own: winds pages the trombone (A2, with the lead); trumpet pages the winds (A3), Trumpet 1 also trumpet 2's A4; trombone and tuba trumpet 1's first bars of B (`cueTptOneB`, the tuba's flush left under the B box).
+- **Leads (Zach, new):** each section has a lead, one player whose solo line signals the section's entry in A. So far only the winds: `windsLead` (Zach's figure, given in B♭, raised a whole step at his word), printed full size under the trombone's last three bars in the winds pages' A2, in each page's key, on every wind page: who plays it (one or several) the group decides, and nothing on the page says. Not in the MIDI.
+- **Cues (Zach):** each page cues only who plays just before it, on small staves of their own: winds pages the trombone (A2, with the lead); trumpet pages the winds (A3), Trumpet 1 also trumpet 2's A4; trombone and tuba trumpet 1's first bars of B (`cueTptOneBFlush`, flush left under the B box).
 - **B's low blocks:** the trumpets and winds hold Spencer's notes from his bars 11–12 and 15–16 (`spencer-*-B-fill-*`).
 
 ## Rules for the parts (Zach)
@@ -62,7 +63,6 @@
 
 - The short score's B doesn't show the low-block notes yet (trumpets, winds, trombone bars 13-14).
 - Spencer has only the score from before PR #91.
-- The audio-link buttons and clips date from the PR #90 layout. Re-place the buttons and re-cut the clips. Their timings were never checked by ear.
+- The Drive copies of the clips (the links' targets, shared with Spencer) are the Dec 23 cut: upload the archive's clips over them. Clip timings were never checked by ear.
 - Short score page 1 is compressed. A's first system is indented an extra inch (`indentAExtra`); the big opening repeat sign (with its 5×) sits in it, left of the staves; `repeatOpenRoom` keeps the names clear of it.
-- Open question: the MIDI plays the winds' staggered entry only on their first pass.
-- The trombone part still marks its B as B1 (cue) / B2; the tuba's is one B.
+- Alto sax B bar 76 is written D6 (red, past its C6 top). On hold: Zach may transpose the whole score (to B-flat); recheck the range colours after.

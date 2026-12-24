@@ -3,8 +3,7 @@
 % outlines, names, indents). Included by Propreantepenultimatum_Spencer.ly after the music.
 % ---- the printed score -------------------------------------------------------
 % A1-A5 share their music, so the page prints them once, with a cue box for who
-% plays each time (the trombone shows its A2-A4 line; the A5 figure is for the
-% parts), then B. (The MIDI score
+% plays each time, then B. (The MIDI score
 % below plays the passes written out, each with its own players.)
 % Repeat count after muertos/Style.ily's numRepeats, but at the repeat's start.
 numRepeats = #(define-scheme-function (arg) (markup?)
@@ -231,11 +230,19 @@ spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:
         { \clef bass \cut $tuba }
     >>
   >> #})
+% the High staff's lower voice: trumpet 2's own notes, and in bar 87 (2/4) the
+% winds' d'' with its bes' (the winds there play neither trumpet's note)
+spencer-tpt-two-B-print-two = {
+  d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
+  c''8. bes'16 r8 bes'8 | \time 2/4 <bes' d''>8 q8 \time 2/2 |  % 14
+  R1 |  % 15
+  R1 |  % 16
+}
 spencerPrintB = \spencerPrintBStaves \spencer-form-print-B-one
-  \spencer-tpt-one-B-one \spencer-tpt-two-B-one \spencer-tbn-B-one \spencer-tuba-B-print-one
+  \spencer-tpt-one-B-one \spencer-tpt-two-B-high-one \spencer-tbn-B-one \spencer-tuba-B-print-one
 % the continuation starts mid-B: no meter, and the double bar at the end
 spencerPrintBTwo = \spencerPrintBStaves { \once \omit Staff.TimeSignature \spencer-form-print-B-two }
-  \spencer-tpt-one-B-two \spencer-tpt-two-B-two { \once \omit Staff.TimeSignature \spencer-tbn-B-two }
+  \spencer-tpt-one-B-two \spencer-tpt-two-B-print-two { \once \omit Staff.TimeSignature \spencer-tbn-B-two }
   { \once \omit Staff.TimeSignature \spencer-tuba-B-print-two \bar "|." }
 
 % white outlines only in the first bar of each system, where the grey letters

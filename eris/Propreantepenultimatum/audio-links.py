@@ -1,9 +1,12 @@
 # Stamp play buttons with links to the Drive audio clips onto the short score.
-# usage: python3 audio-links.py IN.pdf OUT.pdf   (needs pypdf and reportlab, e.g. in a venv)
+# usage: python3 audio-links.py IN.pdf OUT.pdf CLIPS_DIR FULL.mp3
+#   (needs pypdf and reportlab: spencer.sh archive uses ~/.cache/eris-render/venv)
 # The Drive file ids below are the clips from audio-clips.sh, uploaded to the Drive
 # folder "Propreantepenultimatum audio" (shared with Spencer, view only).
-# Badge positions are hand-placed against the short score layout: re-check after layout changes.
-import sys, io
+# Badge positions are read off the short score itself (pdftotext -bbox): the pass
+# numbers 1-5 in A's names, the A watermark, and B's and C's first bar numbers
+# (76, 92; the B and C letters are not in the text layer). Durations from the clips.
+import sys, io, re, subprocess
 from pypdf import PdfReader, PdfWriter
 from pypdf.annotations import Link
 from pypdf.generic import ArrayObject, FloatObject, NumberObject, DictionaryObject, NameObject, TextStringObject
@@ -24,17 +27,38 @@ url = {
 }
 H = 841.89
 blue = Color(0.12, 0.38, 0.78)
+src, dst, clips, full = sys.argv[1:5]
+
+def words():  # (text, xMin, yMin, xMax, yMax), y from the top; the white outlines repeat words, keep the first
+    out = subprocess.run(["pdftotext", "-bbox", "-f", "1", "-l", "1", src, "-"], capture_output=True, text=True, check=True).stdout
+    for m in re.finditer(r'xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<', out):
+        yield (m.group(5),) + tuple(float(v) for v in m.group(1, 2, 3, 4))
+def first(pred):
+    for w in words():
+        if pred(w): return w
+    sys.exit("audio-links.py: anchor not found on the short score")
+def secs(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                capture_output=True, text=True, check=True).stdout)
+def mmss(path):
+    s = round(secs(path)); return "%d:%02d" % (s // 60, s % 60)
+clip = lambda n: "%s/Propreantepenultimatum-%s.mp3" % (clips, n)
+
+wA = first(lambda w: w[0] == "A" and w[3] - w[1] > 50)          # the A watermark
+num = [first(lambda w, n=n: w[0] == str(n) and w[1] < 100 and w[2] < wA[4] + 60) for n in range(1, 6)]
+drums = first(lambda w: w[0] == "Drums")
+b76 = first(lambda w: w[0] == "76"); b92 = first(lambda w: w[0] == "92")
 # (clip, x, y-from-top of badge centre, label, extra link rect (x0, top0, x1, top1) or None)
 badges = [
-    ("full", 24, 22, "play the whole piece (4:17)", None),
-    ("A", 24, 50, "A (1:30)", (16, 60, 52, 186)),
-    ("A1", 457, 289.8, None, (450, 283, 545, 296)),
-    ("A2", 457, 310.5, None, (450, 304, 545, 317)),
-    ("A3", 457, 331.0, None, (450, 324, 545, 338)),
-    ("A4", 457, 356.5, None, (450, 345, 545, 368)),
-    ("A5", 457, 396.5, None, (450, 375, 545, 418)),
-    ("B", 24, 461, "B (0:17)", (16, 470, 52, 596)),
-    ("C", 24, 751, "C (0:19)", (16, 760, 52, 835)),
+    ("full", 24, 22, "play the whole piece (%s)" % mmss(full), None),
+    ("A", 24, wA[2] - 4, "A (%s)" % mmss(clip("A")), (wA[1], wA[2] + 6, wA[1] + 36, wA[4] + 6)),
+]
+for k, w in enumerate(num):   # A1-A5: left of each pass number; the link spans its names
+    bottom = num[k + 1][2] - 3 if k < 4 else drums[4] + 3
+    badges.append(("A%d" % (k + 1), w[1] - 9, (w[2] + w[4]) / 2, None, (w[1] - 14, w[2] - 3, 160, bottom)))
+badges += [
+    ("B", 24, b76[2] + 4, "B (%s)" % mmss(clip("B")), (16, b76[2] + 14, 52, b76[2] + 140)),
+    ("C", 24, b92[2] + 4, "C (%s)" % mmss(clip("C")), (16, b92[2] + 14, 52, H - 8)),
 ]
 
 def badge(c, x, y, label):
@@ -50,7 +74,7 @@ def badge(c, x, y, label):
         w += 2.5 + c.stringWidth(label, "Helvetica-Bold", 7.5)
     return (x - r - 1, y - r - 1, x - r + w + 1, y + r + 1)
 
-w = PdfWriter(clone_from=sys.argv[1]); page = w.pages[0]
+w = PdfWriter(clone_from=src); page = w.pages[0]
 buf = io.BytesIO(); c = canvas.Canvas(buf, pagesize=(595.28, H))
 rects = []
 for clip, x, top, label, extra in badges:
@@ -65,5 +89,5 @@ for clip, r in rects:
     a[NameObject("/Border")] = ArrayObject([NumberObject(0), NumberObject(0), NumberObject(0)])
     w.add_annotation(page_number=0, annotation=a)
 w.add_metadata({"/Title": "Propreantepenultimatum (with audio links)"})
-w.write(sys.argv[2])
+w.write(dst)
 print(len(rects), "links")

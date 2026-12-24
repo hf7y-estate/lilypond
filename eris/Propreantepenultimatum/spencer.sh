@@ -9,9 +9,12 @@
 #   ./spencer.sh parts          engrave the parts: Propreantepenultimatum_Spencer_Parts-<part>.ly -> .pdf
 #   ./spencer.sh bars           list the sections with their bars and start times
 #   ./spencer.sh book           short score + every part in one PDF: Propreantepenultimatum_Spencer_Book.pdf
-#                               (only the files changed since the last book, in parallel, stitched with pdfunite)
+#                               (only the files changed since the last book, in parallel, stitched with pdfunite),
+#                               then the archive
+#   ./spencer.sh archive        refresh the Project Archive copy: short score, audio-links PDF, mp3, clips
+#                               (re-renders the audio only when the MIDI changed)
 #
-# FROM: a section (a1-a5 = the first A's passes; B, C, A2nd, B2nd, C2nd),
+# FROM: a section (a1-a5 = the first A's passes; B, C),
 # a full-score bar number (b120), or seconds (95). Default: the start.
 # Audio goes to the default output (the Bluetooth headset when it is connected).
 set -euo pipefail
@@ -78,9 +81,9 @@ def bar_tick(bar):  # full-score bar number -> tick
         while j < len(tss) and tss[j][0] <= tk: length = tss[j][1]; j += 1
         tk += length; n += 1
     return tk
-# sections: full-score bar where each starts (form A B C A B C; A 75 bars, B 16, C 16)
+# sections: full-score bar where each starts (form A B C; A 75 bars, B 16, C 16)
 sections = {'a1': 1, 'a2': 16, 'a3': 31, 'a4': 46, 'a5': 61, 'A': 1,
-            'B': 76, 'C': 92, 'A2nd': 108, 'B2nd': 183, 'C2nd': 199}
+            'B': 76, 'C': 92}
 if want == 'list':
     for k, b in sections.items(): print(f"{k:6} bar {b:3}  {sec(bar_tick(b)):6.1f}s")
 elif want.lower() in sections and want[:1] in 'aA' and want[1:].isdigit(): print(f"{sec(bar_tick(sections[want.lower()])):.2f}")
@@ -95,6 +98,22 @@ play() {
   echo "playing from ${start}s (Ctrl-C stops)"
   # --playlist-autostart: this machine's vlcrc turns autostart off
   cvlc --playlist-autostart --play-and-exit --start-time="$start" "$wav" </dev/null >/dev/null 2>&1
+}
+
+archive_dir="/home/zach/Documents/Project Archive/Brass Charts/penultimatum"
+venv="$cache/venv"
+archive() {  # the copy in Project Archive: re-render the audio only when the MIDI changed
+  build >/dev/null || return 1
+  local mp3="$here/Propreantepenultimatum_Spencer.mp3"
+  if [ ! -f "$mp3" ] || [ ! -f "$wav" ] || ! cmp -s "$midi" "$cache/archived.midi"; then
+    render && lame --quiet -V2 "$wav" "$mp3" && bash "$here/audio-clips.sh" "$archive_dir/clips" >/dev/null || return 1
+    cp "$midi" "$cache/archived.midi"
+  fi
+  [ -x "$venv/bin/python" ] || { python3 -m venv "$venv" && "$venv/bin/pip" -q install pypdf reportlab; } || return 1
+  "$venv/bin/python" "$here/audio-links.py" "$here/Propreantepenultimatum_Spencer.pdf" \
+    "$archive_dir/Propreantepenultimatum_Spencer_audio-links.pdf" "$archive_dir/clips" "$mp3" >/dev/null || return 1
+  cp "$here/Propreantepenultimatum_Spencer.pdf" "$mp3" "$archive_dir/"
+  echo "archive: $archive_dir"
 }
 
 case "${1:-play}" in
@@ -142,7 +161,9 @@ case "${1:-play}" in
     pdfs=("$out/score.pdf"); for p in "${parts[@]}"; do pdfs+=("$out/parts-$p.pdf"); done
     pdfunite "${pdfs[@]}" "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp"
     mv "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp" "$here/Propreantepenultimatum_Spencer_Book.pdf"
-    echo "wrote Propreantepenultimatum_Spencer_Book.pdf (rebuilt: ${names[*]:-nothing})" ;;
+    echo "wrote Propreantepenultimatum_Spencer_Book.pdf (rebuilt: ${names[*]:-nothing})"
+    archive || echo "spencer.sh: archive failed (the book is written)" >&2 ;;
+  archive) archive ;;
   mp3) build && render && lame --quiet -V2 "$wav" "$here/Propreantepenultimatum_Spencer.mp3" && echo "wrote Propreantepenultimatum_Spencer.mp3" ;;
   play) build && render && play "${2:-0}" ;;
   watch)
@@ -159,5 +180,5 @@ case "${1:-play}" in
       fi
       sleep 1
     done ;;
-  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

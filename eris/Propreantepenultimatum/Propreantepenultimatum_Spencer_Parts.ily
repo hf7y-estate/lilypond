@@ -116,6 +116,8 @@ sixToCut = #(define-music-function () ()
           (append-map flatten-seq (map (lambda (i) (ly:music-deep-copy (ly:music-property m 'element)))
                                        (iota (ly:music-property m 'repeat-count)))))
          (else (list m))))
+% a repeat written out as plain music (each time its own copy), so one bracket can span it all
+writtenOut = #(define-music-function (m) (ly:music?) (make-sequential-music (flatten-seq m)))
 % B's first bars (Spencer's 9-10: a 2/2 bar, then a 2/2 and a 2/4: the trumpets' high block): the low
 passBracket = #(define-music-function (label m) (string? ly:music?)
   #{ \override TextSpanner.direction = #UP

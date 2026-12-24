@@ -10,9 +10,10 @@ tubaB = #(let ((bars (source-bars spencer-tuba-B)))
      \alternative {
        \volta 1,2 { \once \override Score.VoltaBracket.text = \markup \number "1.–2." \dbl $(list-ref bars 5) }
        \volta 3 { \dbl $(list-ref bars 11) } } #})
-% tuba A: a5 only, so A is played once
+% tuba A: a5 only, so A is played once, after a cue of trumpet 2's A4
 \book { \paper { \partPaper } \header { instrument = "Tuba" }
-  \score { \new Staff { \clef bass \bpm \tempo 2 = 100 \markA \counted \cut \spencer-tuba-A \bar "||" }
+  \cueTptTwoA c'
+  \score { \new Staff { \clef bass \sixToCut \mark \markup \box \bold "A5" \counted \cut \spencer-tuba-A \bar "||" }
     \layout { \partLayoutTied } }
   \cueTptOneBFlush
   \score { \new Staff { \clef bass \time 2/2 \counted \tubaB \bar "||" }

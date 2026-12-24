@@ -37,10 +37,7 @@ cueLayout = \layout { \namedLayout ragged-right = ##f
    `((1 "Alto Sax in E♭" ,(ly:make-pitch -1 2 -1/2))    ; written a major sixth up
      (2 "Clarinet in B♭" ,(ly:make-pitch -1 6 -1/2))    ; written a major second up
      (3 "Flute" ,(ly:make-pitch 0 0 0))))
-% the octave a player's part takes B in (the part only: the Winds page, the
-% short score and the MIDI keep the written octave): the flute an octave up.
-% For \transpose c: c' is an octave up, c no change.
-#(define (ww-octave-B p) (if (= p 3) (ly:make-pitch 0 0 0) (ly:make-pitch -1 0 0)))
+% ww-octave-B (the flute's B an octave up) is in the music file
 % middle-school ranges, WRITTEN, as semitones from middle C (C4 = 0), read off
 % Alfred's grade guidelines (images.alfred.com/submissions/band-guidelines.pdf):
 % comfortable = grade 2-2.5 (Belwin Young Band, 1st part), extended = grade 3-3.5
@@ -90,11 +87,12 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
         \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
     \layout { \cueLayout } }
 % the wind lead: its own line (concert), in the shape of the winds' tail. Given
-% in B-flat (r8 f' g' r g' b' | r8 dis'' e''); a whole step up here, as asked
+% in B-flat (r8 f' g' r g' b' | r8 dis'' e''); a whole step up here, as asked.
+% dis'' is spelled ees'' so the raised line reads F, not E-sharp (or a double sharp, transposed)
 windsLead = \transpose c d {
   r8[ f' g'] r[ g' b'] |
   \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
-  r8[ dis'' e''] |
+  r8[ ees'' e''] |
 }
 % A2, with the wind lead under the trombone's last three bars,
 % at full size, in 6/8 over the 2/2 bars as in the short score, in the key of
@@ -163,15 +161,17 @@ cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
         \time 6/8 \wwChordsPass \bar "||" }
     \layout { \cueLayout } } #})
 
+% A4: trumpet 2 alone (Ww 1's line), at cue size, in the key of the page (tr
+% as for \cueTromboneLead): the cue for trumpet 1 and the tuba, who come in at A5
+cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
+  \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Trumpet 2" }
+      \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 6/8
+        \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
+    \layout { \cueLayout } } #})
+
 % ---- cue for the trombone and tuba parts ---------------------------------------
-% B1: the bars they rest at B's start (trumpet 1's first three bars), on a
-% cue-size staff of its own; their B then starts as B2
-cueTptOneB = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Trumpet 1" }
-      { \clef treble \time 2/2 \mark \markup \box \bold "B1"
-        \dbl $(let ((bars (source-bars spencer-tpt-one-B-played))) (make-sequential-music (list (car bars) (cadr bars) (caddr bars))))
-        \bar "||" }
-    \layout { \cueLayout } }
-% the same cue as B itself, flush left with the part's other sections: no
+% B's first bars, which they rest (trumpet 1's first three bars), at cue size,
+% flush left with the part's other sections: no
 % staff name (the cue's instrument written over its first note), the B box
 cueTptOneBFlush = \score { \new Staff \with { \magnifyStaff #(magstep -3) }
       { \clef treble \time 2/2 \mark \markup \box \bold "B" <>^\markup \italic "Trumpet 1"

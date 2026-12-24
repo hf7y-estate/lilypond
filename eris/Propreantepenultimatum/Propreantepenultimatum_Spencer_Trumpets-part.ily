@@ -22,9 +22,7 @@ tptA = #(if (= tptPlayer 1)
    #{ \time 6/8 \mark \markup \box \bold "A4" \tptTwoAPass \bar "||"
       \break \mark \markup \box \bold "A5" \counted \keepWithTag #'part \tptTwoFive #})
 % trumpet 1's cue of trumpet 2's a4, after the winds' (A3)
-cueTptTwo = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Trumpet 2" }
-      \restsNearNotes \transpose #tpt-bes c' { \clef treble \mark \markup \box \bold "A4" \time 6/8 \tptTwoAPass \bar "||" }
-    \layout { \cueLayout } }
+cueTptTwo = \cueTptTwoA #tpt-bes
 tptB = #(if (= tptPlayer 1) #{ \cut \spencer-tpt-one-B-played #} #{ \B-tptTwo #})
 tptC = #(if (= tptPlayer 1) #{ \cFold #(list spencer-tpt-one-C) #} #{ \cFold #(list spencer-tpt-two-C) #})
 \book { \paper { \partPaper

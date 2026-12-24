@@ -11,7 +11,6 @@
 % the 6/8 staff's half-way bar lines hidden (one 6/8 bar = two 2/2 bars):
 % the 3x body (two 6/8 bars), then the tail (6/8 + 3/8)
 tptSixBars = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f s1 } s1 }
-tptTwoA = { \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'score \windsPlayer 1 \windsTail }
 tptOneStaff = \with { instrumentName = "Tpt 1"
   \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 12) (padding . 4)) }
 \book { \paper { \partPaper

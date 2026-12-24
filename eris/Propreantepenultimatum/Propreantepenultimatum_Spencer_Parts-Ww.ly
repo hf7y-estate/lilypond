@@ -3,20 +3,20 @@
 \include "Propreantepenultimatum_Spencer_Parts.ily"
 
 % ---- Winds: one part for all three players --------------------------------
-% A in 6/8 on three staves (Ww 3 top, Ww 1 bottom: the chord's notes), its entry
-% pass written out from winds-entries, then the later passes as a repeat. B and C
-% as chords on one staff, C folded into the short score's repeats.
-#(define winds-later-passes (cdr (a-passes 'winds)))
-% Ww 3's repeat counts are added by \counted round it
+% A in 6/8 on three staves (Ww 3 top, Ww 1 bottom: the chord's notes), printed
+% once under a repeat for the passes the winds play: each pass is the staggered
+% entry (winds-entries), written out. B and C as chords on one staff, C folded
+% into the short score's repeats.
+% Ww 3's repeat count is added by \counted round it
 wwStaffA = #(define-music-function (p) (integer?)
   (let ((body (windsPlayer p winds-body))
         (tail (windsPlayer p #{ \keepWithTag #'part \windsTail #})))
     #{ \time 6/8
-       $(make-sequential-music
-          (map (lambda (k) (if (memv k (assoc-get p winds-entries)) (ly:music-deep-copy body) #{ R2.*2 #}))
-               '(1 2 3)))
-       $(ly:music-deep-copy tail) \bar "||" \time 6/8
-       \repeat volta #(length winds-later-passes) { \repeat volta 3 $body $tail } #}))
+       \repeat volta #(length (a-passes 'winds)) {
+         $(make-sequential-music
+            (map (lambda (k) (if (memv k (assoc-get p winds-entries)) (ly:music-deep-copy body) #{ R2.*2 #}))
+                 '(1 2 3)))
+         $tail } #}))
 \book { \paper { \partPaper } \header { instrument = "Winds" }
   \score { <<
       \new Staff \with { instrumentName = "Ww 3" }

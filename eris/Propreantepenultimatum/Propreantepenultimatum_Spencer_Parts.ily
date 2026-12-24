@@ -117,6 +117,22 @@ sixToCut = #(define-music-function () ()
           (append-map flatten-seq (map (lambda (i) (ly:music-deep-copy (ly:music-property m 'element)))
                                        (iota (ly:music-property m 'repeat-count)))))
          (else (list m))))
+% line breaks at phrase seams: BARS (from source-bars) as one line of music
+% that may break only after a bar holding a 2/4 time (where Spencer's phrases
+% end): \noBreak at every other bar line; LilyPond picks which seams to use
+% (Zach, Dec 24; first on the trombone's B)
+#(define (has-two-four? m)
+   (let ((found #f))
+     (for-some-music
+       (lambda (x)
+         (if (and (music-is-of-type? x 'time-signature-music)
+                  (equal? (cons (ly:music-property x 'numerator) (ly:music-property x 'denominator)) '(2 . 4)))
+             (begin (set! found #t) #t) #f))
+       m)
+     found))
+#(define (seam-breaks bars)
+   (make-sequential-music
+     (append-map (lambda (b) (if (has-two-four? b) (list b) (list b #{ \noBreak #}))) bars)))
 % a repeat written out as plain music (each time its own copy), so one bracket can span it all
 writtenOut = #(define-music-function (m) (ly:music?) (make-sequential-music (flatten-seq m)))
 % B's first bars (Spencer's 9-10: a 2/2 bar, then a 2/2 and a 2/4: the trumpets' high block): the low

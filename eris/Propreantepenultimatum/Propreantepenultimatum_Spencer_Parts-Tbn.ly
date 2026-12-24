@@ -21,7 +21,7 @@ tbnA = {
   \score { \new Staff { \clef bass \tbnA \bar "||" } \layout { \partLayoutTied } }
   \cueTptOneB  % trumpet 1's first B bars, with the B box (as the tuba's)
   \score { \new Staff { \clef bass \time 2/2
-      \dbl $(make-sequential-music (cdddr (source-bars spencer-tbn-B-played))) \bar "||" }
+      \dbl $(seam-breaks (cdddr (source-bars spencer-tbn-B-played))) \bar "||" }
     \layout { \partLayoutTied } }
   \score { \new Staff { \clef bass \time 2/2 \markC \cFold #(list spencer-tbn-C) \bar "|." }
     \layout { \partLayoutTied } }

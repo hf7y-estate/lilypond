@@ -9,7 +9,6 @@ glissandos, time signatures). `archive/` is older work.
 
 ```bash
 muertos/build.sh OUT     # engrave the cards into the folder OUT (LilyPond 2.24 and gs)
-muertos/recheck.sh       # compare the notes with the source PDFs, which are not in this repo
-muertos/chords.sh        # compare the chords with the same PDFs
-muertos/publish.sh       # both checks, then build, push to the site and read it back
+muertos/chords.sh        # read the chords off the source PDFs (not in this repo)
+muertos/publish.sh       # build and push to the site
 ```

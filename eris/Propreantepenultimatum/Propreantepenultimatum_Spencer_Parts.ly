@@ -1,18 +1,7 @@
 \version "2.24.0"
-% Propreantepenultimatum_Spencer_Parts.ly: one part per player, from the same
-% music as the short score (Propreantepenultimatum_Spencer-music.ily).
-%
-% What the short score hides and the parts show is kept in the music with tags:
-% \tag #'part (marks a1-a5 / B / C, the winds' written-out a3 with cue notes,
-% "with Ww 1", real 6/8 and 3/8 bars) and \tag #'score (the 2/2 score's version
-% of the same bars). Each part is \keepWithTag #'part; the scores and the MIDI
-% are \keepWithTag #'score. The winds' lines are taken out of the short score's
-% chords by \windsPlayer, and who plays which time of a3 is the one table
-% winds-entries, so the short score's numbered note heads, the parts and the
-% MIDI are all read off it.
-%
-% Writes Propreantepenultimatum_Spencer_Parts-<part>.pdf for: Ww-1, Ww-2, Ww-3,
-% Tpt-1, Tpt-2, Tbn, Tuba, Perc.
+% Propreantepenultimatum_Spencer_Parts.ly: the parts, from the same music as the
+% short score. Writes Propreantepenultimatum_Spencer_Parts-<part>.pdf for: Ww,
+% Tpt, Tbn, Tuba, Perc. Tbn, Tuba, Perc are \keepWithTag #'part (marks a1-a5 / B / C).
 \include "Propreantepenultimatum_Spencer-music.ily"
 #(set-global-staff-size 20)  % the .ily sets 17 for the short score
 
@@ -78,7 +67,6 @@ foldTacets = #(define-music-function (m) (ly:music?)
                    (else (loop (cdr els) (cons (car els) acc)))))
            x))
      m))
-mergeRests = #(define-music-function (m) (ly:music?) (merge-rests m))
 part = #(define-music-function (m) (ly:music?)
   #{ \compressMMRests $(merge-rests (count-repeats #{ \foldTacets \keepWithTag #'part $m #})) #})
 % several staves in one part share their repeats, so nothing is unfolded

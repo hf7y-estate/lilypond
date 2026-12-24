@@ -40,7 +40,6 @@ spencer-tpt-one-B-two = {  % B's systems 3-4 (source bars 13-16)
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
-spencer-tpt-one-B = { \spencer-tpt-one-B-one \spencer-tpt-one-B-two }
 
 
 spencer-tpt-two-B-one = {  % B's systems 1-2 (source bars 9-12)
@@ -57,7 +56,6 @@ spencer-tpt-two-B-two = {  % B's systems 3-4 (source bars 13-16)
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
-spencer-tpt-two-B = { \spencer-tpt-two-B-one \spencer-tpt-two-B-two }
 
 % B's low blocks: Spencer's trumpets hold notes under the trombone (his bars
 % 11-12, 15-16), fitted to the truncated bars (bar 12 is 3/4 here: d2 fis4).
@@ -303,30 +301,22 @@ windsPlayer = #(define-music-function (player m) (integer? ly:music?)
     (ly:music-deep-copy #{ \chordRepeats $m #})))
 % rehearsal marks for the parts only (the scores have their own, in spencer-form)
 partMark = #(define-music-function (txt) (string?) #{ \tag #'part \mark \markup \box \bold #txt #})
-% one A pass for one player, in 6/8 units. a3 is written out: the times a player
-% does not play are rests (tag score) or, in the part, rests under Ww 1's line
-% as cue notes; each time is numbered (1x 2x 3x). a4, a5: the 3x repeat.
+% one A pass for one player, in 6/8 units (score and MIDI). The entry pass is
+% written out: the times a player does not play are rests (winds-entries);
+% the later passes are the 3x repeat.
 windsPass = #(define-music-function (player pass) (integer? integer?)
   (let ((body (windsPlayer player winds-body))
-        (tail (windsPlayer player windsTail))
-        (cue (windsPlayer 1 winds-body))
-        (label (format #f "a~a" pass)))
+        (tail (windsPlayer player windsTail)))
     (if (= pass (car (a-passes 'winds)))
         (make-sequential-music
           (append
-            (list #{ \tag #'part { \time 6/8 \partMark #label } #})
             (map (lambda (k)
-                   (let ((tm (format #f "~a×" k)))
-                     (if (memv k (assoc-get player winds-entries))
-                         #{ $(ly:music-deep-copy body) #}
-                         #{ \tag #'score { r2. r2. }
-                            \tag #'part << \new CueVoice { \stemUp $(ly:music-deep-copy cue) }
-                                           { R2.*2 } >> #})))
+                   (if (memv k (assoc-get player winds-entries))
+                       (ly:music-deep-copy body)
+                       #{ r2. r2. #}))
                  '(1 2 3))
             (list tail)))
-        #{ \tag #'part { \time 6/8 \partMark #label } \repeat volta 3 $body $tail #})))
-% an A pass the winds or trumpet 2 sit out, in a 6/8 part
-partTacetSix = { \time 6/8 R2.*7 \time 3/8 R4. }
+        #{ \repeat volta 3 $body $tail #})))
 % the winds' first chord on the page: each note head is its player's number in
 % a circle, low = 1 (the same numbering as \windsPlayer)
 #(define (circled-head n)
@@ -367,7 +357,6 @@ spencer-tuba-B-print-two = {  % B's systems 3-4
   d,4 r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % score 96: c4 d8 c c4 d8 c, as A bar 4
 }
-spencer-tuba-B-print = { \spencer-tuba-B-print-one \spencer-tuba-B-print-two }
 % winds and trumpet 2 on one staff, as chords (short score), stems up: trumpet 2 doubles the bottom note
 spencer-winds-tpt-print = { \stemUp \repeat volta 3 { \numberFirstChord \winds-body } \keepWithTag #'score \windsTail }
 tptSix = #(define-music-function (m) (ly:music?)
@@ -382,7 +371,6 @@ sixBarsTptOneA = \sixBarsFor #'tptTwo
 sixBars = { \repeat unfold 2 { \sixBarsOneA s1*14 s2 s1*16 } }
 sixBarsTpt = { \repeat unfold 2 { \sixBarsTptOneA s1*14 s2 s1*16 } }
 tacetA = { \repeat volta 3 { R1*2 } R1 R2 }  % an A, folded: 3x bars 1-4, then 13-15
-tacetB = { \repeat unfold 3 { R1 \time 3/2 R2. \time 2/2 } R1*2 }  % B: three times 2/2 + 3/2, then two 2/2
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
   "(matum)"1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
@@ -448,8 +436,7 @@ bWinds = #(define-music-function (p) (integer?) #{ \windsPlayer #p \B-winds #}) 
 C-winds = { \cut \tacetC }
 formWinds = #(define-music-function (p) (integer?) #{ \formOf \throughWinds #p \bWinds #p \C-winds #})
 % trumpet 2 in A: Ww 1's line, a4 and a5
-tptTwoPass = #(define-music-function (pass) (integer?)
-  #{ <>-\tag #'part ^\markup \italic "with Ww 1" \windsPass 1 #pass #})
+tptTwoPass = #(define-music-function (pass) (integer?) #{ \windsPass 1 #pass #})
 through-tptTwo = \sixPasses #'tptTwo #(lambda (n) #{ \tptTwoPass #n #})
 B-tptTwo = { \cut \spencer-tpt-two-B-played }
 C-tptTwo = { \cut \spencer-tpt-two-C }
@@ -518,7 +505,7 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 toplevel-book-handler = #(lambda (book)
   (let ((only (getenv "SPENCER_BOOK"))
         (sfx (ly:output-def-lookup (ly:book-paper book) 'output-suffix #f)))
-    (if (or (not only) (equal? only (or sfx "-"))) (spencer-print-book book))))
+    (if (or (not only) (string-null? only) (equal? only (or sfx "-"))) (spencer-print-book book))))
 #(set-global-staff-size 17)  % the short score's size (the parts file sets its own after the include): fonts for measuring the names
 % the two braced staves (A: trumpets 1 + tubas, B: trombones + tubas) sit closer
 % than the other staves, and systems further apart than either

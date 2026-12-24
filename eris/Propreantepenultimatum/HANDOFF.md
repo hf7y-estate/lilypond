@@ -50,4 +50,4 @@
 - The short score's B doesn't show the low-block notes yet.
 - Spencer has only the score from before PR #91.
 - The audio-link buttons and clips date from the PR #90 layout. Re-place the buttons and re-cut the clips. Their timings were never checked by ear.
-- Short score page 1 is compressed. The opening repeat sign overlaps the grey A; nudge it with `repeatOpenRoom`.
+- Short score page 1 is compressed. The opening repeat sign sits after A's time signatures; `repeatOpenRoom` sets the room.

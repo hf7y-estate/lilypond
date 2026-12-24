@@ -46,8 +46,8 @@ nameHighB = \markup \center-column { "Trumpet" "Winds" }
    (* (apply max (map (lambda (e) (+ (name-width (car e)) (cdr e))) entries))
       (/ (* 17 1/4 25.4) 72.27)))
 % A's first system has the big opening repeat sign between its names and staves
-repeatOpenRoom = #8  % staff spaces: the sign and the gaps either side of it
-indentA = #(names-indent-mm (cons nameWwA (+ 2.6 repeatOpenRoom)))  % the widest name; 2.6: the brace and a gap
+repeatOpenRoom = #8  % staff spaces after A's time signatures: the opening sign and a gap either side
+indentA = #(names-indent-mm (cons nameWwA 2.6))  % the widest name; 2.6: the brace and a gap
 indentB = #(names-indent-mm (cons nameHighB 2))
 shortIndentB = #(names-indent-mm (cons "Tbn" 2.6) (cons "Tba" 2.6))
 indentC = #(names-indent-mm (cons "All" 2.6))
@@ -136,12 +136,15 @@ spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
   \tempo 2 = 100
-  \once \override Score.TextMark.break-align-symbols = #'(left-edge)
+  % the opening sign sits after the time signatures, in room made for it there
+  \once \override Score.TimeSignature.space-alist.first-note = #`(extra-space . ,repeatOpenRoom)
+  \once \override Score.TextMark.break-align-symbols = #'(time-signature)
+  \once \override Score.TextMark.break-align-anchor-alignment = #RIGHT
   \once \override Score.TextMark.outside-staff-priority = ##f
   \once \override Score.TextMark.layer = #-5
-  % no size, so it takes no room: its right edge 1.6 staff spaces before the staves
-  \tweak X-offset #0 \tweak Y-offset #repeatSignY \textMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
-    \translate #'(-1.6 . 0) \general-align #X #RIGHT \bigRepeatOpen
+  % no size, so it takes no room: its left edge just after the time signatures
+  \tweak Y-offset #repeatSignY \textMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
+    \translate #'(3 . 0) \general-align #X #LEFT \bigRepeatOpen
   s1*4 \numRepeats "3×" \break
   % bar numbers as in the written-out form: the first line is bars 1-4 three times
   \set Score.currentBarNumber = #13

@@ -214,7 +214,7 @@ spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar 
       { \clef treble \cut \spencer-tpt-one-A }
     \new Staff = "Tuba" \with { instrumentName = \nameTbaA
                                 }
-      { \clef bass \cut \spencer-tuba-A }
+      { \clef bass \cut \transpose c c' \spencer-tuba-A-line }  % the octaves' upper note only
   >>
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba

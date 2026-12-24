@@ -178,10 +178,11 @@ octaves = #(define-music-function (m) (ly:music?)
           (ly:music-set-property! hi 'pitch (ly:pitch-transpose (ly:music-property x 'pitch) (ly:make-pitch 1 0 0)))
           (make-event-chord (list x hi)))
         x)) m))
-spencer-tuba-A = \octaves \concert {
+spencer-tuba-A-line = \concert {  % one line (the octaves' lower note); spencer-tuba-A doubles it
   \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 c,8 des,16 c, c,8 des,16 c,16 | }
   ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 |
 }
+spencer-tuba-A = \octaves \spencer-tuba-A-line
 
 spencer-tuba-B = \concert {
   R1 |  % 9 (B's first four bars: tuba tacet)

@@ -25,6 +25,9 @@ wholeRestsAsBarRests = #(define-music-function (m) (ly:music?)
             (make-music 'MultiMeasureRestMusic 'duration d)
             x)))
     m))
+% a cue staff's name: "Cue" over who it cues, in parentheses
+#(define-markup-command (cueName layout props who) (markup?)
+  (interpret-markup layout props #{ \markup \center-column { "Cue" \concat { "(" #who ")" } } #}))
 % the cue scores: repeat counts at cue size
 % named staves: LilyPond's default indent for the names (partLayoutTied has none)
 namedLayout = \layout { \partLayoutTied indent = 15\mm }
@@ -81,7 +84,7 @@ wwLayout = \layout { \partLayoutTied indent = 22\mm
 
 % A1 and A2 at cue size; a whole rest there (r1) is a bar rest (R1)
 % A: who plays before the winds, one pass each (a1 snare, a2 trombone), in 2/2 as written
-cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Snare" drumStyleTable = #percussion-style
+cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Snare" drumStyleTable = #percussion-style
                                    \override StaffSymbol.line-count = #1 }
       { \bpm \tempo 2 = 100 \mark \markup \box \bold "A1"
         \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
@@ -101,7 +104,7 @@ windsLead = \transpose c d {
 % lead's hidden half-way line, nor before it starts).
 cueTromboneLead = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new StaffGroup \with { \omit SystemStartBracket } <<
-      \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Trombone"
+      \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone"
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
         << { \clef bass \mark \markup \box \bold "A2" \counted \wholeRestsAsBarRests \cut \spencer-tbn-A \bar "||" }
            { \override Staff.BarLine.allow-span-bar = ##f s1*5
@@ -125,7 +128,7 @@ wwAMark = \markup \box \bold #(let ((ps (a-passes 'winds))) (format #f "A~a–~a
 
 % ---- cues for the trumpet parts ----------------------------------------------
 % A2 without the wind lead
-cueTrombone = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Trombone" }
+cueTrombone = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone" }
       { \clef bass \mark \markup \box \bold "A2" \counted \wholeRestsAsBarRests \cut \spencer-tbn-A \bar "||" }
     \layout { \cueLayout } }
 % the chords' notes of the players PS (low to high, as \windsPlayer)
@@ -156,7 +159,7 @@ wwChordsA = { \time 6/8 \repeat volta #(length (a-passes 'winds)) \wwChordsPass 
 % A3: the winds' first pass (the times written out, no repeat), at cue size, in
 % the key of the page (tr as for \cueTromboneLead)
 cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
-  \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Winds" }
+  \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Winds" }
       \restsNearNotes \transpose #tr c' { \clef treble \cutToSix \mark \markup \box \bold "A3"
         \time 6/8 \wwChordsPass \bar "||" }
     \layout { \cueLayout } } #})
@@ -164,7 +167,7 @@ cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
 % A4: trumpet 2 alone (Ww 1's line), at cue size, in the key of the page (tr
 % as for \cueTromboneLead): the cue for trumpet 1 and the tuba, who come in at A5
 cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
-  \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Trumpet 2" }
+  \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2" }
       \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 6/8
         \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
     \layout { \cueLayout } } #})
@@ -172,9 +175,9 @@ cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
 % ---- cue for the trombone and tuba parts ---------------------------------------
 % B's first bars, which they rest (trumpet 1's first three bars), at cue size,
 % flush left with the part's other sections: no
-% staff name (the cue's instrument written over its first note), the B box
+% staff name ("Cue (Trumpet 1)" written over its first note), the B box
 cueTptOneBFlush = \score { \new Staff \with { \magnifyStaff #(magstep -3) }
-      { \clef treble \time 2/2 \mark \markup \box \bold "B" <>^\markup \italic "Trumpet 1"
+      { \clef treble \time 2/2 \mark \markup \box \bold "B" <>^\markup \italic \left-column { "Cue" "(Trumpet 1)" }
         \dbl $(let ((bars (source-bars spencer-tpt-one-B-played))) (make-sequential-music (list (car bars) (cadr bars) (caddr bars))))
         \bar "||" }
     \layout { \partLayoutTied ragged-right = ##f \context { \Score \override TextMark.font-size = #-3 } } }

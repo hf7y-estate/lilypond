@@ -15,8 +15,8 @@ tptTwoA = { \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'score 
 tptOneStaff = \with { instrumentName = "Tpt 1"
   \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 12) (padding . 4)) }
 \book { \paper { \partPaper
-    system-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1))
-    score-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1)) }
+    system-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 3) (stretchability . 1))
+    score-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 3) (stretchability . 1)) }
   \header { instrument = "Trumpets (B♭)" }
   % cue: the winds (A3), who play just before the trumpets come in
   \cueWinds #(ly:make-pitch -1 6 -1/2)

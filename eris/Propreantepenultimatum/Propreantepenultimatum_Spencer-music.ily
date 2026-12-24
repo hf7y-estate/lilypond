@@ -375,14 +375,14 @@ restsNearNotes = #(define-music-function (m) (ly:music?)
 % note is everyone's). Trumpet 2's A line is Ww 1's: it joins Ww 1 in a4.
 % The body is the 3x repeat (two 6/8 bars); the tail ends the pass on a 3/8 bar.
 % Zach, Dec 24, in concert A (not \concert: written as sounding):
-%   r8 a a r8 a a | r8 a bes16 a16 r4. | r8 <a d>8 <a c> r8 <a f'>8 <a e'> | r8 <a fis'>8 <bes d>16 <a c> |
+%   r8 a a r8 a a | r8 des bes16 a16 r4. | (the D-flat above the A) r8 <a d>8 <a c> r8 <a f'>8 <a e'> | r8 <a fis'>8 <bes d>16 <a c> |
 % (bar 3 asked with r4; r8 makes it a 6/8 bar). Upper notes
 % above the A (as \relative reads them). Was, in D:
 %   r8 <d' f' d''> q r <d' a' d''> <d' bes' d''> | r8 <d' bes' d''> <es' g' es''>16 <d' f' d''> r4. |
 %   r8 <f' g''> <g' a''> r <g' a''> <bes' c'''> | r8 <g' a''> <bes' c'''> |
 winds-body = {
   r8[ a a] r[ a a] |
-  r8[ a bes16 a] r4. |
+  r8[ des' bes16 a] r4. |
 }
 % the tail's 3/8 bar: in the 2/2 score (tag score) a 3/8 sign over one 2/2 bar,
 % in a part (tag part) a real 3/8 bar

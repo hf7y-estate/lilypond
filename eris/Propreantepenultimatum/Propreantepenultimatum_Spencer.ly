@@ -29,7 +29,7 @@
         \null } }
 }
 \score { \spencerPrintA \layout { \spencerPrintLayout indent = #(* indentA mm) ragged-last = ##t short-indent = 2.5\mm
-    \context { \Staff \override InstrumentName.padding = #(+ 0.3 repeatOpenRoom) } } }  % names on the first system only
+    \context { \Score \override InstrumentName.padding = #(+ 0.3 repeatOpenRoom) } } }  % every staff, the drum staff too: room for the opening repeat sign
 \score { \spencerPrintB \layout { \spencerPrintLayout indent = #(* indentB mm) short-indent = #(* shortIndentB mm) } }  % B's systems 1-2, long names
 \score { \spencerPrintBTwo \layout { \spencerPrintLayout indent = 2.5\mm short-indent = 2.5\mm \context { \Staff \omit InstrumentName } } }  % B's systems 3-4, no names
 \score { \spencerPrintC \layout { \spencerPrintLayout indent = #(* indentC mm) ragged-right = ##f } }  % one justified system, named All

@@ -59,6 +59,38 @@ spencer-tpt-two-B-two = {  % B's systems 3-4 (source bars 13-16)
 }
 spencer-tpt-two-B = { \spencer-tpt-two-B-one \spencer-tpt-two-B-two }
 
+% B's low blocks: Spencer's trumpets hold notes under the trombone (his bars
+% 11-12, 15-16), fitted to the truncated bars (bar 12 is 3/4 here: d2 fis4).
+% The trumpets and the winds play them; the short score's B still prints the
+% high blocks only (spencer-tpt-*-B-one/-two).
+spencer-tpt-one-B-fill-one = { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
+spencer-tpt-one-B-fill-two = { ees''1~ | ees''2 d''2 | }
+spencer-tpt-two-B-fill-one = { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
+spencer-tpt-two-B-fill-two = { fis'1~ | fis'2 g'2 | }
+% a B line with its low-block rests replaced by fill (high: B-one or B-two, whose last two bars are the rests)
+#(define (drop-last-two m)  ; the B halves' first two bars (bar 1, then the 3/2 bar with its meter changes)
+   (let* ((els (ly:music-property m 'elements))
+          (keep (let loop ((e els) (acc '()) (n 0))
+                  ;; keep events up to and including the second bar check
+                  (cond ((null? e) (reverse acc))
+                        ((music-is-of-type? (car e) 'bar-check)
+                         (if (= n 1) (reverse (cons (car e) acc)) (loop (cdr e) (cons (car e) acc) (+ n 1))))
+                        (else (loop (cdr e) (cons (car e) acc) n))))))
+     (make-sequential-music (map ly:music-deep-copy keep))))
+withFill = #(define-music-function (one fone two ftwo) (ly:music? ly:music? ly:music? ly:music?)
+  (make-sequential-music (list (drop-last-two one) (ly:music-deep-copy fone)
+                               (drop-last-two two) (ly:music-deep-copy ftwo))))
+spencer-tpt-one-B-played = \withFill \spencer-tpt-one-B-one \spencer-tpt-one-B-fill-one
+                                    \spencer-tpt-one-B-two \spencer-tpt-one-B-fill-two
+% trumpet 2 plays trumpet 1's high blocks and its own fill
+spencer-tpt-two-B-played = \withFill \spencer-tpt-one-B-one \spencer-tpt-two-B-fill-one
+                                    \spencer-tpt-one-B-two \spencer-tpt-two-B-fill-two
+% the winds: their high blocks, then both trumpets' fill as chords
+spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
+  { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
+  \spencer-tpt-two-B-two
+  { <fis' ees''>1~ | q2 <g' d''>2 | }
+
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
 % g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
 spencer-tbn-A = {
@@ -411,18 +443,19 @@ formOf = #(define-music-function (a b c) (ly:music? ly:music? ly:music?)
 % winds: a1 and a2 tacet, a3-a5 from windsPass; in the 2/2 score each 6/8 bar spans two bars (tptSix)
 throughWinds = #(define-music-function (p) (integer?)
   #{ \sixPasses #'winds #(lambda (n) #{ \windsPass #p #n #}) #})
-B-winds = { \cut \spencer-tpt-two-B }
+B-winds = { \cut \spencer-winds-B-played }  % the chords (Winds part)
+bWinds = #(define-music-function (p) (integer?) #{ \windsPlayer #p \B-winds #})  % one player (MIDI)
 C-winds = { \cut \tacetC }
-formWinds = #(define-music-function (p) (integer?) #{ \formOf \throughWinds #p \B-winds \C-winds #})
+formWinds = #(define-music-function (p) (integer?) #{ \formOf \throughWinds #p \bWinds #p \C-winds #})
 % trumpet 2 in A: Ww 1's line, a4 and a5
 tptTwoPass = #(define-music-function (pass) (integer?)
   #{ <>-\tag #'part ^\markup \italic "with Ww 1" \windsPass 1 #pass #})
 through-tptTwo = \sixPasses #'tptTwo #(lambda (n) #{ \tptTwoPass #n #})
-B-tptTwo = { \cut \spencer-tpt-one-B }
+B-tptTwo = { \cut \spencer-tpt-two-B-played }
 C-tptTwo = { \cut \spencer-tpt-two-C }
 form-tptTwo = \formOf \through-tptTwo \B-tptTwo \C-tptTwo
 through-tptOne = \cut \aPasses #'tptOne \spencer-tpt-one-A
-form-tptOne = \formOf \through-tptOne \cut \spencer-tpt-one-B \cut \spencer-tpt-one-C
+form-tptOne = \formOf \through-tptOne \cut \spencer-tpt-one-B-played \cut \spencer-tpt-one-C
 through-tbn = \cut \aPassesFive #'tbn \spencer-tbn-A \spencer-tbn-A-five
 form-tbn = \formOf \through-tbn \cut \spencer-tbn-B \cut \spencer-tbn-C
 through-tuba = \cut \aPasses #'tuba \spencer-tuba-A

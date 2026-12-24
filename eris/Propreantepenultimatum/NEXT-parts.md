@@ -18,3 +18,16 @@ Next, after the handoff (read HANDOFF.md first): general rules for the Spencer p
 - C revised: the part prints just the two treble lines. The 1–3 numbering of the winds is for A only.
 - No explanatory prose on any page (the valve legend and "a 6/8 bar = two 2/2 bars" are gone as of 2026-12-23).
 - Built 2026-12-23: shared Winds and Trumpets parts. Trombone, Tuba and Percussion still follow the old rules (counted rests, whole form written out).
+
+## Revised 2026-12-23 (after review)
+
+- Don't print any of these:
+  - pass numbers above the staff ("3", "4 5")
+  - a printed cue list ("1 Snare 2 + Trombone …")
+  - entry labels ("1× 2× 3×")
+  - legends
+  - a "Form:" line
+- Don't rewrite a drum cue into 6/8 rhythm with the same note heads.
+- The Winds part has no cue staves. A is on three staves (Ww 3 on top, Ww 1 at the bottom): the entry pass is written out, then the later passes as a repeat. B is on one staff. C uses the short score's repeats.
+- The Trumpets part has no cue staves. In A, Trumpet 1's row has a volta-style "2." bracket, because it plays only in pass 5.
+- B's low blocks: both trumpets and the winds now play Spencer's held notes (his bars 11–12 and 15–16, fitted to the cut bars). They sound in the MIDI too. The short score's B still shows the high blocks only (open end).

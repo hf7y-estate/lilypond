@@ -107,8 +107,8 @@ What the short score hides and the parts show lives in the shared music, tagged:
 The parts are `\keepWithTag #'part`; the short score, full score and MIDI `\keepWithTag #'score`. The short score shows the numbering on the first chord's note heads.
 
 The parts (`./spencer.sh parts`; `./spencer.sh book` after every change: Zach reads the book in evince, which reloads it):
-- **Winds** (one part for all three players): A in 6/8, the entry pass written out (one note, then two, then the chords, from `winds-entries`), then the later passes as a repeat, over a trombone and a snare cue (their bars as 4:3 in 6/8, brackets hidden). B in 2/2 over a trombone cue. C: the two treble lines. Normal staff size, one page.
-- **Trumpets** (one part for both): valve-number rows, each centred on its own notes (`valveRow`). A: Trumpet 2 in 6/8 over Trumpet 1 in 2/2 (one 6/8 bar over two 2/2 bars), trombone and snare cues. B: both, over a trombone cue. C: both.
+- **Winds** (one part for all three players): A in 6/8 on three staves (Ww 3 top), the entry pass written out from `winds-entries`, then the later passes as a repeat. B as chords on one staff, with Spencer's held notes in the low blocks. C in the short score's repeats (`cFold`). No cue staves.
+- **Trumpets** (one part for both): valve-number rows, each centred on its own notes (`valveRow`). A: Trumpet 2 in 6/8 over Trumpet 1 in 2/2, with a volta-style bracket on Trumpet 1 for the passes it plays. B with Spencer's held notes in the low blocks. C in the short score's repeats. No cue staves.
 - **Trombone, Tuba:** as written; a pass they sit out is one bar-count rest (15).
 - **Percussion:** cymbal, snare and bass drum on three one-line staves, repeats kept so the staves line up.
 - No explanatory text on any page (no legends, no "Form:" line, no printed cue list).

@@ -432,6 +432,14 @@ sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = #
 % not reach above its own first staff: an earlier system would be covered.
 % INDENT is the score's indent in mm: the mark is placed from the staff's left
 % edge, so subtracting the indent lines the letters up on the page.
+% Build one book only (for `spencer.sh book`, which runs one LilyPond per book in
+% parallel): SPENCER_BOOK=<its \bookOutputSuffix>, e.g. Ww-1 or full, or "-" for
+% the file's own book (the short score). Unset, every book is built.
+#(define spencer-print-book toplevel-book-handler)
+toplevel-book-handler = #(lambda (book)
+  (let ((only (getenv "SPENCER_BOOK"))
+        (sfx (ly:output-def-lookup (ly:book-paper book) 'output-suffix #f)))
+    (if (or (not only) (equal? only (or sfx "-"))) (spencer-print-book book))))
 #(set-global-staff-size 17)  % the short score's size (the parts file sets its own after the include): fonts for measuring the names
 % the two braced staves (A: trumpets 1 + tubas, B: trombones + tubas) sit closer
 % than the other staves, and systems further apart than either

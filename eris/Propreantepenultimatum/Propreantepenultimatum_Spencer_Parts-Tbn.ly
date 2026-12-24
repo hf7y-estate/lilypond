@@ -12,7 +12,7 @@ tbnA = {
     \dbl $(a-tail spencer-tbn-A) }
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
-  \cueSnare  % A1: the snare alone, before the trombone comes in
+  \cueSnareLead  % A1: the snare, and under its last three bars the trombone's lead
   \score { \new Staff { \clef bass \tbnA \bar "||" } \layout { \partLayoutTied } }
   \cueTptOneBFlush  % trumpet 1's first B bars, with the B box (as the tuba's)
   \score { \new Staff { \clef bass \time 2/2

@@ -89,6 +89,25 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
       { \bpm \tempo 2 = 100 \mark \markup \box \bold "A1"
         \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
     \layout { \cueLayout } }
+% the trombone lead (Zach, Dec 24; concert A minor as given, printed values):
+% A1's last three bars: E sliding to the G and on to the A. (Asked as
+% "g2.\glissandoSkip a4": LilyPond 2.24 has no such command, and its
+% NoteHead.glissando-skip only matters on hidden notes; the line E-G-A it is.)
+tbnLead = { R1 | e1\glissando | g2.\glissando a4 | }
+% A1 as cueSnare, with the trombone lead under its last three bars at full
+% size, as \cueTromboneLead does for the winds (the trombone part)
+cueSnareLead = \score { \new StaffGroup \with { \omit SystemStartBracket } <<
+      \new DrumStaff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Snare" drumStyleTable = #percussion-style
+          \override StaffSymbol.line-count = #1
+          \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
+        << { \bpm \tempo 2 = 100 \mark \markup \box \bold "A1" \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
+           { \override Staff.BarLine.allow-span-bar = ##f s1*4 \revert Staff.BarLine.allow-span-bar s1*3 } >>
+      \new Staff
+        << { \stopStaff s1*4 \once \override Staff.BarLine.stencil = ##f \startStaff s1*3 }
+           { \once \omit Staff.Clef \once \omit Staff.TimeSignature
+             \stopStaff s1*4 \startStaff \set Staff.forceClef = ##t
+             \clef bass <>^\markup \italic "lead" \tbnLead } >>
+    >> \layout { \cueLayout } }
 % the wind lead: its own line (concert), in the shape of the winds' tail. Given
 % in B-flat (r8 f' g' r g' b' | r8 dis'' e''); a whole step up here, as asked.
 % dis'' is spelled ees'' so the raised line reads F, not E-sharp (or a double sharp, transposed)

@@ -39,7 +39,7 @@ tptOneStaff = \with { instrumentName = "Tpt 1"
     >> \layout { \partLayoutTied } }
   \score { <<
       \new Staff \with \tptOneStaff
-        \colourRange #'tpt1 \transpose bes c' { \clef treble \time 2/2 \mark \markup \box \bold "C" \cFold #(list spencer-tpt-one-C) \bar "|." }
+        \colourRange #'tpt1 \transpose bes c' { \clef treble \time 2/2 \mark \markup \box \bold "C" \cFold #(list spencer-tpt-one-C) }
       \new Staff \with { instrumentName = "Tpt 2" }
         \colourRange #'tpt2 \transpose bes c' { \clef treble \time 2/2 \cFold #(list spencer-tpt-two-C) }
     >> \layout { \partLayoutTied } }

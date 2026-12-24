@@ -66,3 +66,9 @@
 - The Drive copies of the clips (the links' targets, shared with Spencer) are the Dec 23 cut: upload the archive's clips over them. Clip timings were never checked by ear.
 - Short score page 1 is compressed. A's first system is indented an extra inch (`indentAExtra`); the big opening repeat sign (with its 5×) sits in it, left of the staves; `repeatOpenRoom` keeps the names clear of it.
 - Alto sax B bar 76 is written D6 (red, past its C6 top). On hold: Zach may transpose the whole score (to B-flat); recheck the range colours after.
+
+## Later (Zach)
+
+- Harmonies: develop harmonies under the melodies, to fit the players' ranges and to be more expressive harmonically. Waiting for Spencer's pitch rewrite.
+- Percussion: more elaborate lines, developed with transitions. Not notated: shared as the recording.
+- Leads: a lead line in the last three bars of A for every section (so far only the winds' `windsLead`), cueing the entrance of the rest of that section after it.

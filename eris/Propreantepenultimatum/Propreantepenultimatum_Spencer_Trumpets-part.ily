@@ -35,6 +35,6 @@ tptC = #(if (= tptPlayer 1) #{ \cFold #(list spencer-tpt-one-C) #} #{ \cFold #(l
     \layout { \partLayoutTied } }
   \score { \tptPlayerStaff { #(if (= tptPlayer 1) #{ #} #{ \sixToCut #}) \mark \markup \box \bold "B" \tptB \bar "||" }
     \layout { \partLayoutTied } }
-  \score { \tptPlayerStaff { \time 2/2 \mark \markup \box \bold "C" \tptC \bar "|." }
+  \score { \tptPlayerStaff { \time 2/2 \mark \markup \box \bold "C" \tptC }
     \layout { \partLayoutTied } }
 }

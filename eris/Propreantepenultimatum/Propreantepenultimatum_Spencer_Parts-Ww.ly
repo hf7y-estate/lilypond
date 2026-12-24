@@ -20,6 +20,6 @@
   \score { \new Staff { \clef treble \sixToCut \mark \markup \box \bold "B" \B-winds \bar "||" }
     \layout { \partLayoutTied } }
   \score { \new Staff { \clef treble \time 2/2 \mark \markup \box \bold "C"
-      \cFold #(list spencer-tpt-two-C spencer-tpt-one-C) \bar "|." }
+      \cFold #(list spencer-tpt-two-C spencer-tpt-one-C) }
     \layout { \partLayoutTied } }
 }

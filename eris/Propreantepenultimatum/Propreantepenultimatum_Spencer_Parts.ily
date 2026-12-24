@@ -21,6 +21,8 @@
         \null } }
 }
 
+% A section that ends on a repeat takes no \bar of its own: an explicit "||" or
+% "|." at the repeat's end replaces its end-repeat sign (":|." ends the section).
 % each 3x (or 2x) repeat with its count at its start, and a start-repeat bar
 % line there even at a line's start, where LilyPond would leave it out: the
 % count needs its sign

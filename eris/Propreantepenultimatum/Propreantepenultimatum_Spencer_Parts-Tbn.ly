@@ -13,11 +13,11 @@ tbnA = {
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
   \cueSnare  % A1: the snare alone, before the trombone comes in
-  \score { \new Staff { \clef bass \tbnA \bar "||" } \layout { \partLayoutTied } }
+  \score { \new Staff { \clef bass \tbnA } \layout { \partLayoutTied } }
   \cueTptOneBFlush  % trumpet 1's first B bars, with the B box (as the tuba's)
   \score { \new Staff { \clef bass \time 2/2
       \dbl $(make-sequential-music (cdddr (source-bars spencer-tbn-B-played))) \bar "||" }
     \layout { \partLayoutTied } }
-  \score { \new Staff { \clef bass \time 2/2 \markC \cFold #(list spencer-tbn-C) \bar "|." }
+  \score { \new Staff { \clef bass \time 2/2 \markC \cFold #(list spencer-tbn-C) }
     \layout { \partLayoutTied } }
 }

@@ -11,6 +11,6 @@
     \layout { \partLayoutTied } }
   \score { \wwPlayerStaff #wwPlayer { \sixToCut \mark \markup \box \bold "B" \transpose c #(ww-octave-B wwPlayer) \bWinds #wwPlayer \bar "||" }
     \layout { \partLayoutTied } }
-  \score { \wwPlayerStaff #wwPlayer { \time 2/2 \mark \markup \box \bold "C" \wwC #wwPlayer \bar "|." }
+  \score { \wwPlayerStaff #wwPlayer { \time 2/2 \mark \markup \box \bold "C" \wwC #wwPlayer }
     \layout { \partLayoutTied } }
 }

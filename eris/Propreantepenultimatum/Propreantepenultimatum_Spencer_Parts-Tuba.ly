@@ -18,6 +18,6 @@ tubaB = #(let ((bars (source-bars spencer-tuba-B)))
   \cueTptOneBFlush
   \score { \new Staff { \clef bass \time 2/2 \counted \tubaB \bar "||" }
     \layout { \partLayoutTied } }
-  \score { \new Staff { \clef bass \time 2/2 \markC \cFold #(list spencer-tuba-C) \bar "|." }
+  \score { \new Staff { \clef bass \time 2/2 \markC \cFold #(list spencer-tuba-C) }
     \layout { \partLayoutTied } }
 }

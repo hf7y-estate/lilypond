@@ -374,22 +374,22 @@ restsNearNotes = #(define-music-function (m) (ly:music?)
 % middle (where a chord has two notes Ww 2 shares the bottom with Ww 1; a single
 % note is everyone's). Trumpet 2's A line is Ww 1's: it joins Ww 1 in a4.
 % The body is the 3x repeat (two 6/8 bars); the tail ends the pass on a 3/8 bar.
-% Zach, Dec 24, in concert A (not \concert: written as sounding):
-%   r8 a a r8 a a | r8 des bes16 a16 r4. | (the D-flat above the A) r8 <a d>8 <a c> r8 <a f'>8 <a e'> | r8 <a fis'>8 <bes d>16 <a c> |
-% (bar 3 asked with r4; r8 makes it a 6/8 bar). Upper notes
-% above the A (as \relative reads them). Was, in D:
+% Zach, Dec 24, in concert A (not \concert: written as sounding). Ww 1 alone:
+%   r8 a a r8 a a | r8 des bes16 a r4.  (the D-flat above the A)
+% Ww 1 + Ww 2: r8 <a d>8 <a c> r8 <a f'>8 <a e'> | r8 <des fis'>8 <bes d>16 <a c> r4.
+% Ww 3 (flute) doubles Ww 2 an octave up. So one body of three-note chords, and
+% winds-entries brings the players in as before. Was, in D:
 %   r8 <d' f' d''> q r <d' a' d''> <d' bes' d''> | r8 <d' bes' d''> <es' g' es''>16 <d' f' d''> r4. |
-%   r8 <f' g''> <g' a''> r <g' a''> <bes' c'''> | r8 <g' a''> <bes' c'''> |
 winds-body = {
-  r8[ a a] r[ a a] |
-  r8[ des' bes16 a] r4. |
+  r8[ <a d' d''> <a c' c''>] r[ <a f' f''> <a e' e''>] |
+  r8[ <des' fis' fis''> <bes d' d''>16 <a c' c''>] r4. |
 }
 % the tail's 3/8 bar: in the 2/2 score (tag score) a 3/8 sign over one 2/2 bar,
 % in a part (tag part) a real 3/8 bar
-windsTail = {
-  r8[ <a d'> <a c'>] r[ <a f'> <a e'>] |
+windsTail = \concert {
+  r8[ <f' g''> <g' a''>] r[ <g' a''> <bes' c'''>] |  % top (Ww 3, flute): above the staff
   \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
-  r8[ <a fis'> <bes d'>16 <a c'>] |
+  r8[ <g' a''> <bes' c'''>] |
 }
 % In every pass the winds play (a3-a5), the times of the 3x repeat each player
 % plays: low to high, Ww 1 alone, then + Ww 2, then + Ww 3. (The short score numbers the note heads of the first chord
@@ -550,20 +550,19 @@ B-winds = { \cut \spencer-winds-B-played }  % the chords (Winds part)
 bWinds = #(define-music-function (p) (integer?) #{ \windsPlayer #p \B-winds #})  % one player (MIDI)
 % C: the trumpets' held notes as chords (trumpet 2 below, trumpet 1 above), as the wind parts print it
 C-winds = \cut \concert { <cis' ees''>1~ | q1 | <d' d''>1~ | q1 | <cis' ees''>1~ | q1 | <ees' c''>1~ | q1 | }
-% the octave a player takes A and B in, in its part, the MIDI and the long score
-% (the Winds page and the short score keep the written octave): the flute an
-% octave up (A since Dec 24: the winds' A3 is below the flute).
+% the octave a player takes B in, in its part, the MIDI and the long score (the
+% Winds page and the short score keep the written octave): the flute an octave up.
 % For \transpose c: c' is an octave up, c no change.
 #(define (ww-octave-B p) (if (= p 3) (ly:make-pitch 0 0 0) (ly:make-pitch -1 0 0)))
 formWinds = #(define-music-function (p) (integer?)
-  #{ \formOf \transpose c #(ww-octave-B p) \throughWinds #p \transpose c #(ww-octave-B p) \bWinds #p \windsPlayer #p \C-winds #})
+  #{ \formOf \throughWinds #p \transpose c #(ww-octave-B p) \bWinds #p \windsPlayer #p \C-winds #})
 % trumpet 2 in A: Ww 1's line, a4 and a5
 % trumpet 2 plays a4 in Ww 1's octave; a5 its body an octave higher and its
 % own tail (the flute's, an octave down)
-tptTwoTailFive = {  % the winds' tail's top line (concert, as windsTail)
-  r8[ d' c'] r[ f' e'] |
+tptTwoTailFive = \concert {
+  r8[ g' a'] r[ a' c''] |
   \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
-  r8[ fis' d'16 c'] |
+  r8[ a' c''] |
 }
 tptTwoFive = { \repeat volta 3 { \transpose c c' \windsPlayer 1 \winds-body } \tptTwoTailFive }
 tptTwoPass = #(define-music-function (pass) (integer?)

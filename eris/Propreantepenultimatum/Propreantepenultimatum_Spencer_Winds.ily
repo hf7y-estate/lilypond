@@ -6,8 +6,8 @@
 
 % ---- the cues before the winds: A1 snare, A2 trombone (with the wind lead) ----
 wwStaffA = #(define-music-function (p) (integer?)
-  (let ((body #{ \transpose c #(ww-octave-B p) \windsPlayer #p \winds-body #})  ; the flute an octave up
-        (tail #{ \transpose c #(ww-octave-B p) \windsPlayer #p \keepWithTag #'part \windsTail #}))
+  (let ((body (windsPlayer p winds-body))
+        (tail (windsPlayer p #{ \keepWithTag #'part \windsTail #})))
     #{ \time 6/8
        \repeat volta #(length (a-passes 'winds)) {
        $(make-sequential-music

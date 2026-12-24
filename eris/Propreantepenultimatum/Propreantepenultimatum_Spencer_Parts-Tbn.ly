@@ -8,7 +8,7 @@
 tbnA = {
   \time 2/2 \mark \markup \box \bold #(format #f "A~a–~a" (car tbn-passes) (last tbn-passes))
   \counted \repeat volta #(length tbn-passes) {
-    \dbl \writtenOut $(a-body spencer-tbn-A)
+    \tbnDetailA \dbl \writtenOut $(a-body spencer-tbn-A)
     \dbl $(a-tail spencer-tbn-A) }
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }

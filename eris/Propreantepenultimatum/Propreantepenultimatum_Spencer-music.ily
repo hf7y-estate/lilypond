@@ -140,6 +140,15 @@ spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
 
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
 % g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
+% ---- details: marks every part prints, the short score only when its
+% shortDetails switch (Propreantepenultimatum_Spencer.ly) is ##t. Wrap one in
+% \detail (LilyPond's \tag #'detail); \shortScore drops them. The long score
+% and MIDI keep only #'score music, so they never print a detail.
+detail = #(define-music-function (m) (ly:music?) #{ \tag #'detail $m #})
+shortScore = #(define-music-function (m) (ly:music?)
+  (if (eq? #t (ly:parser-lookup 'shortDetails)) m #{ \removeWithTag #'detail $m #}))
+% trombone A5 an octave up: written only, the MIDI plays the written octave
+tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clear of the 4x
 spencer-tbn-A = \concert {
   \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r4 fis8 r8 | }
   g8 r8 r4 a2( | b4) r8 cis'8 |

@@ -204,7 +204,7 @@ spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar 
       drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
     { \sectionWatermark "A" #indentAFirst \cut \spencerDrums \spencer-snare-A }
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
-    << \spencer-form-print-A \midBarsTop { \clef bass \cut \spencer-tbn-A } >>
+    << \spencer-form-print-A \midBarsTop { \clef bass \tbnDetailA \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
   \new Staff = "Winds" \with { instrumentName = \nameWwA
                                \override Beam.stencil = #beam-rest-stub }

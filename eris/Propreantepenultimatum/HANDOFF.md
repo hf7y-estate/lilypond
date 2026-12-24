@@ -106,12 +106,13 @@ What the short score hides and the parts show lives in the shared music, tagged:
 - `\tag #'score`: the 2/2 score's version of the same bars (6/8 drawn over two 2/2 bars).
 The parts are `\keepWithTag #'part`; the short score, full score and MIDI `\keepWithTag #'score`. The short score shows the numbering on the first chord's note heads.
 
-The parts (`./spencer.sh parts`):
-- **Winds 1–3, Trumpet 2:** A in its own 6/8, ♩. = 50 (one 6/8 bar = two of the band's 2/2 bars); B and C in 2/2, 𝅗𝅥 = 100. Concert pitch for the winds.
-- **Trumpets 1 and 2:** valve numbers only, for B♭ trumpet at written pitch: no note heads, stems, beams, staff lines, clef, key or short rests (an eighth rest reads as a 7). Each number sits half a staff space higher per semitone (written C5 on the middle line). Bar lines, meters and bar-count rests stay; a tied-over note shows nothing.
+The parts (`./spencer.sh parts`; `./spencer.sh book` after every change: Zach reads the book in evince, which reloads it):
+- **Winds** (one part for all three players): A in 6/8, the entry pass written out (one note, then two, then the chords, from `winds-entries`), then the later passes as a repeat, over a trombone and a snare cue (their bars as 4:3 in 6/8, brackets hidden). B in 2/2 over a trombone cue. C: the two treble lines. Normal staff size, one page.
+- **Trumpets** (one part for both): valve-number rows, each centred on its own notes (`valveRow`). A: Trumpet 2 in 6/8 over Trumpet 1 in 2/2 (one 6/8 bar over two 2/2 bars), trombone and snare cues. B: both, over a trombone cue. C: both.
 - **Trombone, Tuba:** as written; a pass they sit out is one bar-count rest (15).
 - **Percussion:** cymbal, snare and bass drum on three one-line staves, repeats kept so the staves line up.
-- Every repeat ends with its count (3×).
+- No explanatory text on any page (no legends, no "Form:" line, no printed cue list).
+- Who plays which pass of A is the one table `spencer-a-plays` in the .ily. The short score's cue list, the MIDI passes, the hidden 6/8 bar lines and the parts' pass numbers are all read from it.
 
 ## Open ends (2026-12-23)
 

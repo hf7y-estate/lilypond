@@ -200,6 +200,32 @@ cut = #(define-music-function (m) (ly:music?)
 % beamed group of three; his c8. d16~ d8 es16 d16 bars keep the last note, as a
 % sixteenth pair on the group's third eighth; the last bar (score 47-48,
 % 63-64, 79-80) ties it over: c8 es e16 f~ f4.
+% ---- who plays which pass of A ------------------------------------------------
+% The one table for A's passes: the cue list, the MIDI, the scores and the parts
+% are all read off it. (key, name in the cue list or #f, the passes it plays)
+#(define spencer-a-count 5)
+#(define spencer-a-plays
+   '((snare "Snare" (1 2 3 5))
+     (tbn "Trombone" (2 3 4 5))
+     (winds "Winds" (3 4 5))
+     (tptTwo "Trumpet 2" (4 5))
+     (tptOne "Trumpet 1" (5))
+     (tuba "Tuba" (5))
+     (kick "Bass Drum" (5))
+     (cym #f (5))))
+#(define (a-passes key) (caddr (assq key spencer-a-plays)))
+#(define (a-plays? key n) (and (memv n (a-passes key)) #t))
+% the cue list's lines for pass n: who comes in (+), then who drops out (-)
+#(define (a-cue-lines n)
+   (let ((named (filter cadr spencer-a-plays)))
+     (if (= n 1)
+         (map cadr (filter (lambda (r) (memv 1 (caddr r))) named))
+         (append
+           (map (lambda (r) (string-append "+ " (cadr r)))
+                (filter (lambda (r) (and (memv n (caddr r)) (not (memv (- n 1) (caddr r))))) named))
+           (map (lambda (r) (string-append "− " (cadr r)))
+                (filter (lambda (r) (and (memv (- n 1) (caddr r)) (not (memv n (caddr r))))) named))))))
+
 % ---- the winds: one source for the short score, the parts and the MIDI ------
 % The short score prints the winds as chords. \windsPlayer takes one player's
 % line out of them, so the parts and the MIDI cannot drift from the page:
@@ -253,16 +279,16 @@ windsPass = #(define-music-function (player pass) (integer? integer?)
         (tail (windsPlayer player windsTail))
         (cue (windsPlayer 1 winds-body))
         (label (format #f "a~a" pass)))
-    (if (= pass 3)
+    (if (= pass (car (a-passes 'winds)))
         (make-sequential-music
           (append
             (list #{ \tag #'part { \time 6/8 \partMark #label } #})
             (map (lambda (k)
                    (let ((tm (format #f "~a×" k)))
                      (if (memv k (assoc-get player winds-entries))
-                         #{ <>-\tag #'part ^\markup \bold #tm $(ly:music-deep-copy body) #}
+                         #{ $(ly:music-deep-copy body) #}
                          #{ \tag #'score { r2. r2. }
-                            \tag #'part << \new CueVoice { \stemUp <>^\markup { \bold #tm \italic "Ww 1" } $(ly:music-deep-copy cue) }
+                            \tag #'part << \new CueVoice { \stemUp $(ly:music-deep-copy cue) }
                                            { R2.*2 } >> #})))
                  '(1 2 3))
             (list tail)))
@@ -314,8 +340,13 @@ spencer-tuba-B-print = { \spencer-tuba-B-print-one \spencer-tuba-B-print-two }
 spencer-winds-tpt-print = { \stemUp \repeat volta 3 { \numberFirstChord \winds-body } \keepWithTag #'score \windsTail }
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 6/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
-sixBarsOneA = { s1*30 \repeat unfold 3 { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 } }
-sixBarsTptOneA = { s1*45 \repeat unfold 2 { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 } }
+% the half-way bar lines of each 6/8 pass hidden, in the passes the table has key play
+sixBarsPass = { \repeat unfold 7 { s1 \once \override Staff.BarLine.stencil = ##f \once \override Staff.BarLine.allow-span-bar = ##f s1 } s1 }
+sixBarsFor = #(define-music-function (key) (symbol?)
+  (make-sequential-music (map (lambda (n) (if (a-plays? key n) (ly:music-deep-copy sixBarsPass) #{ s1*15 #}))
+                              (iota spencer-a-count 1))))
+sixBarsOneA = \sixBarsFor #'winds
+sixBarsTptOneA = \sixBarsFor #'tptTwo
 sixBars = { \repeat unfold 2 { \sixBarsOneA s1*14 s2 s1*16 } }
 sixBarsTpt = { \repeat unfold 2 { \sixBarsTptOneA s1*14 s2 s1*16 } }
 tacetA = { \repeat volta 3 { R1*2 } R1 R2 }  % an A, folded: 3x bars 1-4, then 13-15
@@ -352,8 +383,25 @@ spencer-form = {
 
 % FORM (the MIDI, the scores and the parts): each A its five passes.
 % \passes puts the part-only marks a1-a5 before the five passes of an A.
-passes = #(define-music-function (a b c d e) (ly:music? ly:music? ly:music? ly:music? ly:music?)
-  #{ \partMark "a1" $a \partMark "a2" $b \partMark "a3" $c \partMark "a4" $d \partMark "a5" $e #})
+% \aPasses key m: one pass of A per pass, m where the table has key playing, tacetA
+% where not; \aPassesFive also takes the music for the last pass
+aPassesFive = #(define-music-function (key m five) (symbol? ly:music? ly:music?)
+  (make-sequential-music (append-map (lambda (n)
+      (list #{ \partMark #(format #f "a~a" n) #}
+            (ly:music-deep-copy (cond ((not (a-plays? key n)) tacetA)
+                                      ((= n spencer-a-count) five)
+                                      (else m)))))
+    (iota spencer-a-count 1))))
+aPasses = #(define-music-function (key m) (symbol? ly:music?) #{ \aPassesFive $key $m $m #})
+% the winds and trumpet 2: tacet passes in 2/2, the passes they play in 6/8 (tptSix)
+sixPasses = #(define-music-function (key pass) (symbol? procedure?)
+  (make-sequential-music (map (lambda (n)
+      (if (a-plays? key n)
+          #{ \tptSix $(pass n) #}
+          (if (and (> n 1) (not (a-plays? key (- n 1))))  ; still 2/2: no new meter
+              #{ \shiftDurations #-1 #0 { \partMark #(format #f "a~a" n) \tacetA } #}
+              #{ \cut { \partMark #(format #f "a~a" n) \tacetA } #})))
+    (iota spencer-a-count 1))))
 formOf = #(define-music-function (a b c) (ly:music? ly:music? ly:music?)
   (make-sequential-music (map (lambda (sec) (case sec
       ((A) (ly:music-deep-copy a))
@@ -362,30 +410,28 @@ formOf = #(define-music-function (a b c) (ly:music? ly:music? ly:music?)
     spencerForm)))
 % winds: a1 and a2 tacet, a3-a5 from windsPass; in the 2/2 score each 6/8 bar spans two bars (tptSix)
 throughWinds = #(define-music-function (p) (integer?)
-  #{ \cut { \partMark "a1" \tacetA \partMark "a2" \tacetA }
-     \tptSix { \windsPass #p 3 \windsPass #p 4 \windsPass #p 5 } #})
+  #{ \sixPasses #'winds #(lambda (n) #{ \windsPass #p #n #}) #})
 B-winds = { \cut \spencer-tpt-two-B }
 C-winds = { \cut \tacetC }
 formWinds = #(define-music-function (p) (integer?) #{ \formOf \throughWinds #p \B-winds \C-winds #})
 % trumpet 2 in A: Ww 1's line, a4 and a5
 tptTwoPass = #(define-music-function (pass) (integer?)
   #{ <>-\tag #'part ^\markup \italic "with Ww 1" \windsPass 1 #pass #})
-through-tptTwo = { \cut { \partMark "a1" \tacetA \partMark "a2" \tacetA \partMark "a3" \tacetA }
-                   \tptSix { \tptTwoPass 4 \tptTwoPass 5 } }
+through-tptTwo = \sixPasses #'tptTwo #(lambda (n) #{ \tptTwoPass #n #})
 B-tptTwo = { \cut \spencer-tpt-one-B }
 C-tptTwo = { \cut \spencer-tpt-two-C }
 form-tptTwo = \formOf \through-tptTwo \B-tptTwo \C-tptTwo
-through-tptOne = \cut \passes \tacetA \tacetA \tacetA \tacetA \spencer-tpt-one-A
+through-tptOne = \cut \aPasses #'tptOne \spencer-tpt-one-A
 form-tptOne = \formOf \through-tptOne \cut \spencer-tpt-one-B \cut \spencer-tpt-one-C
-through-tbn = \cut \passes \tacetA \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A \spencer-tbn-A-five
+through-tbn = \cut \aPassesFive #'tbn \spencer-tbn-A \spencer-tbn-A-five
 form-tbn = \formOf \through-tbn \cut \spencer-tbn-B \cut \spencer-tbn-C
-through-tuba = \cut \passes \tacetA \tacetA \tacetA \tacetA \spencer-tuba-A
+through-tuba = \cut \aPasses #'tuba \spencer-tuba-A
 form-tuba = \formOf \through-tuba \cut \spencer-tuba-B \cut \spencer-tuba-C
-through-cym = \cut \spencerDrums \passes \tacetA \tacetA \tacetA \tacetA \spencer-cym-A
+through-cym = \cut \spencerDrums \aPasses #'cym \spencer-cym-A
 form-cym = \formOf \through-cym \cut \spencerDrums \spencer-cym-B \cut \spencerDrums \spencer-cym-C
-through-snare = \cut \spencerDrums \passes \spencer-snare-A \spencer-snare-A \spencer-snare-A \tacetA \spencer-snare-A
+through-snare = \cut \spencerDrums \aPasses #'snare \spencer-snare-A
 form-snare = \formOf \through-snare \cut \spencerDrums \spencer-snare-B \cut \spencerDrums \spencer-snare-C
-through-kick = \cut \spencerDrums \passes \tacetA \tacetA \tacetA \tacetA \spencer-kick-A
+through-kick = \cut \spencerDrums \aPasses #'kick \spencer-kick-A
 form-kick = \formOf \through-kick \cut \spencerDrums \spencer-kick-B \cut \spencerDrums \spencer-kick-C
 
 spencerScore = <<
@@ -531,15 +577,13 @@ formMarkA = #(let ((lines (form-mark-lines 'A)))
 % rows stacked with an even gap between them, whatever their number of lines
 #(define-markup-command (paddedColumn layout props pad args) (number? markup-list?)
   (stack-stencils Y DOWN pad (interpret-markup-list layout props args)))
-cueList = \markup \small \override #'(baseline-skip . 2.3) \paddedColumn #3.4 {
-  \cueRow "1" \column { "Snare" }
-  \cueRow "2" \column { "+ Trombone" }
-  \cueRow "3" \column { "+ Winds" }
-  \cueRow "4" \column { "+ Trumpet 2" "− Snare" }
-  \cueRow "5" \column { "+ Snare" "+ Trumpet 1" "+ Tuba" "+ Bass Drum" } }
+cueList = #(markup #:small #:override '(baseline-skip . 2.3)
+  (make-paddedColumn-markup 3.4
+    (map (lambda (n) (make-cueRow-markup (number->string n) (make-column-markup (a-cue-lines n))))
+         (iota spencer-a-count 1))))
 % after A's second system: A is played five times (a1-a5), a big repeat sign
 % with "5×" over it, in the watermark grey
-bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold "5×" \vspace #0.4 \concat {
+bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold #(format #f "~a×" spencer-a-count) \vspace #0.4 \concat {
   \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t }
   \hspace #1.2 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
   \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 } }

@@ -107,7 +107,7 @@ case "${1:-play}" in
   book)
     # one LilyPond per book, all at once; SPENCER_BOOK picks the book (see the .ily)
     out="$cache/book"; mkdir -p "$out"
-    parts=(Ww-1 Ww-2 Ww-3 Tpt-1 Tpt-2 Tbn Tuba Perc)
+    parts=(Ww Tpt Tbn Tuba Perc)
     pids=(); names=()
     (cd "$here" && SPENCER_BOOK=- lilypond -I .. -o "$out/score" "$src") >"$out/score.log" 2>&1 &
     pids+=($!); names+=(score)

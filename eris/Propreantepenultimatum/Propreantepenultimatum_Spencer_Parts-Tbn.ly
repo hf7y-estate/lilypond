@@ -17,7 +17,7 @@ tbnA = {
   \transpose c c' \tbnPass
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
-  \cueSnareLead  % A1: the snare, and under its last three bars the trombone's lead
+  \cueSnareSolo  % A1: the snare, and under its last four bars the trombone's solo
   \score { \new Staff { \clef bass \tbnA \bar "||" } \layout { \partLayoutTied } }
   \cueTptOneB  % trumpet 1's first B bars, with the B box (as the tuba's)
   \score { \new Staff { \clef bass \time 2/2

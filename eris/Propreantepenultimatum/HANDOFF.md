@@ -9,7 +9,7 @@
 | `Propreantepenultimatum_Spencer.ly` | The one-page short score, the MIDI, and the long score. |
 | `Propreantepenultimatum_Spencer_Parts.ily` | What the parts share: paper, layout, helpers. |
 | `Propreantepenultimatum_Spencer_Parts-<part>.ly` | One file per part, in book order: Ww (concert chords), Fl, Cl, ASx, Tpt (both trumpets), Tpt1, Tpt2, Tbn, Tuba, Perc. Edit one part, only that PDF rebuilds. |
-| `Propreantepenultimatum_Spencer_Winds.ily` | What the winds and trumpet pages share: the cue scores, `ww-instruments`, `ww-ranges` and the range colouring, the wind lead (`windsLead`). |
+| `Propreantepenultimatum_Spencer_Winds.ily` | What the winds and trumpet pages share: the cue scores, `ww-instruments`, `ww-ranges` and the range colouring, `\cueTromboneSolo` (A2 with the winds' solo). |
 | `Propreantepenultimatum_Spencer_Winds-part.ily`, `_Trumpets-part.ily` | The one-player page layouts (Fl/Cl/ASx; Tpt1/Tpt2). |
 | `propreantepenultimatum.xml` | Spencer's original. |
 | `audio-clips.sh`, `audio-links.py` | The clips (times from the MIDI) and the short score with play buttons linking to the clips in Drive (positions and durations read off the score and clips). |
@@ -47,8 +47,9 @@
 - **Music values:** written in Spencer's 4/4 note values. `\cut` doubles them into 2/2.
 - **B's short bars (Dec 24):** Spencer's bar 10 is a 2/2 bar and a 2/4 bar (score 68-69); bar 12 is its 2/2 bar only (score 72, its 2/4 bar dropped); bar 14 is whole again (score 75-76). B is 15 bars. `\phraseEnd` (bars 12, 14) marks where the trombone and tuba parts may break (`seam-breaks`). Tuba bar 12 plays F where Spencer has G; the tuba part writes B out (no loop).
 - **Trumpets part:** regular notation, B♭ written pitch. The earlier valve-number version is the repo-root utility `trumpet-valves.ily` (example: `trumpet-valves-example.ly`).
-- **Leads (Zach, new):** each section has a lead, one player whose solo line signals the section's entry in A. The trombone: `tbnLead` (Zach's, concert: R1 | E1 | F♯2. G♯4: one straight glissando line from E to G♯, thickness 2, italic "gliss." over its first stretch, the F♯ (head, dot, sharp) whited out on it in its own voice, under the staff lines), full size in bass clef under A1's last three bars of the snare cue (`cueSnareLead`), trombone part only. The winds: `windsLead` (Zach's figure, given in B♭, raised a whole step at his word, then moved with the rest by `\concert`: it now sounds a minor third below the figure as given), printed full size under the trombone's last three bars in the winds pages' A2, in each page's key, on every wind page: who plays it (one or several) the group decides, and nothing on the page says. Not in the MIDI.
-- **Cues (Zach):** each page cues only who plays just before it, on small staves of their own: winds pages the trombone (A2, with the lead); trumpet pages the winds (A3), Trumpet 1 also trumpet 2's A4; trombone and tuba trumpet 1's first bars of B (`cueTptOneB`, named "Cue (Trumpet 1)" as the A1 cue is, under the B box).
+- **Solos (Zach, Dec 24; replace the old leads `tbnLead`/`windsLead`):** each section's entry in A is signalled by one player of it playing the last 4 bars of that part's own A loop (bars 10-13), under the last 4 bars of the cue before it, full size, italic "solo". The trombone: `tbnSolo` (`\dbl` of `a-tail spencer-tbn-A`) under A1's snare (`cueSnareSolo`), trombone part only. The winds: `\cueTromboneSolo tr solo` under the trombone's A2: each player's page its own line of `windsTail`, the Winds page the tail's chords. Who plays it the group decides. Not in the MIDI.
+- **Tuba fingerings (Zach, Dec 24):** the tuba part marks the valves of its lowest octave (G1 to F♯2; 3-valve B♭ tuba) above the staff, each pitch only at its first note in each system (`\tubaFingers`, a layout callback that drops the later ones in a system; in A's octaves, the lower note). Tuba part only.
+- **Cues (Zach):** each page cues only who plays just before it, on small staves of their own: winds pages the trombone (A2, with the winds' solo); trumpet pages the winds (A3), Trumpet 1 also trumpet 2's A4; trombone and tuba trumpet 1's first bars of B (`cueTptOneB`, named "Cue (Trumpet 1)" as the A1 cue is, under the B box).
 - **B's low blocks:** the trumpets and winds hold Spencer's notes from his bars 11–12 and 15–16 (`spencer-*-B-fill-*`).
 
 ## Rules for the parts (Zach)
@@ -68,7 +69,6 @@
 - **Resume here (Dec 24, branch `spencer-audit-fixes`, HEAD fbd063c, pushed):** the day's edits are all in and built (full, book, archive, Drive; `bin/tests/ci.sh` ok; every part 1 page). Workflow: Zach gives notes in concert A, absolute octave loosely (match the line's current register; ask when an octave or a rhythm doesn't add up); edit `-music.ily`, preview the touched parts into a scratch dir (`lilypond -I .. -o DIR Propreantepenultimatum_Spencer_Parts-X.ly`; short score `SPENCER_BOOK=- lilypond -I .. -o DIR Propreantepenultimatum_Spencer.ly`), then `./spencer.sh full && ./spencer.sh book && bash ../../bin/tests/ci.sh`, page counts, commit, push. Commit and push need repeating once (classifier); multi-line messages via `git commit -F`.
 - **dexter #114** (seam breaks in every part, opus/high) is still running; it branched before the A and B restructures and before `\phraseEnd`, so its PR will conflict in `seam-breaks` (`_Parts.ily`): merge by keeping both the 2/4 rule and `phrase-end?`.
 - **PLAYABILITY.md** (range/register sweeps of the winds and brass) predates the A restructure (13-bar A, 3/8 winds), the new wind lines and B's bar 73/76 change: its A and B bar numbers and some notes are stale. Re-run the sweeps before acting on it. Still open there: trumpet 2's E-flat5 in A5 (the only orange note).
-- The trombone lead's bar 13 (F, from Spencer's trombone) follows the glissando's G-sharp: unconfirmed with Zach. So is the wind lead's bar 13.
 
 - The short score's B doesn't show the low-block notes yet (trumpets, winds, trombone bars 13-14).
 - Spencer has only the score from before PR #91.
@@ -79,4 +79,4 @@
 
 - Harmonies: develop harmonies under the melodies, to fit the players' ranges and to be more expressive harmonically. Waiting for Spencer's pitch rewrite.
 - Percussion: more elaborate lines, developed with transitions. Not notated: shared as the recording.
-- Leads: a lead line in A's last phrase (bars 10-13) for every section (so far only the winds' `windsLead`), cueing the entrance of the rest of that section after it.
+- Solos: the same for the trumpets and tuba (their A bars 10-13 under the cue before them); so far only the trombone and winds.

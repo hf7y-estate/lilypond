@@ -4,7 +4,7 @@
 \include "Propreantepenultimatum_Spencer_Winds.ily"
 
 % ---- Winds: all three players on one staff, as chords -----------------------
-% After the cues (A1 snare, A2 trombone with the lead), A in 3/8 under a repeat
+% After the cues (A1 snare, A2 trombone with the winds' solo), A in 3/8 under a repeat
 % for the winds' passes (3x), each of the three times written out with the
 % players who play it (winds-entries): Ww 1 alone, then + Ww 2, then all. B and C
 % as the short score's chords, C folded into its repeats. The players' own
@@ -13,7 +13,7 @@
     system-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1))
     score-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1)) }
   \header { instrument = "Winds" }
-  \cueTromboneLead c'
+  \cueTromboneSolo c' \keepWithTag #'part \windsTail
   \score { \new Staff \with { \override Beam.stencil = #beam-rest-stub }
       \restsNearNotes { \clef treble \cutToSix \mark \wwAMark \counted \wwChordsA }
     \layout { \partLayoutTied } }

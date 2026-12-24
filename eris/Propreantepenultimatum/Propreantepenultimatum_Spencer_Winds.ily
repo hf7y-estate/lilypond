@@ -4,7 +4,7 @@
 % and Alto Sax in E-flat parts (one player each, written pitch).
 % Included after Propreantepenultimatum_Spencer_Parts.ily.
 
-% ---- the cues before the winds: A1 snare, A2 trombone (with the wind lead) ----
+% ---- the cues before the winds: A1 snare, A2 trombone (with the winds' solo) ----
 wwStaffA = #(define-music-function (p) (integer?)
   (let ((body (windsPlayer p winds-body))
         (tail (windsPlayer p #{ \keepWithTag #'part \windsTail #})))
@@ -89,26 +89,12 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
       { \bpm \tempo 2 = 100 \mark \markup \box \bold "A1"
         \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
     \layout { \cueLayout } }
-% the trombone lead (Zach, Dec 24; concert A minor as given, printed values):
-% A1's last phrase, R1 | e1 | fis2. gis4 | f1, one straight glissando line
-% from the E to the G-sharp, "gliss." over its first stretch; the F-sharp sits
-% on the line in its own voice, whited out over it. Layers: the glissando
-% (-2) under the F-sharp's whiteout (-1), the staff lines (0) over both, so
-% the whiteout cuts the glissando and not the staff.
-tbnLead = { R1 |
-  << { \override Glissando.thickness = #2  % as the piece's trombone glissandi sketch (archive/.../Propreantepenultimatum_CGliss.ly)
-       \override Glissando.layer = #-2
-       e1\glissando -\tweak X-offset #3.5 ^\markup \fontsize #-2 \italic "gliss." | s2. gis4 | }
-     \new Voice \with { \override NoteHead.whiteout = ##t \override NoteHead.layer = #-1
-                        \override Dots.whiteout = #6 \override Dots.layer = #-1
-                        \override Accidental.whiteout = ##t \override Accidental.layer = #-1
-                        \override Stem.layer = #-1 }
-       { s1 | fis2. s4 | } >>
-  f1 |  % bar 13 (Zach, Dec 24): Spencer's trombone there (his bar 8: B-flat, held), moved to A
-}
-% A1 as cueSnare, with the trombone lead under its last three bars at full
-% size, as \cueTromboneLead does for the winds (the trombone part)
-cueSnareLead = \score { \new StaffGroup \with { \omit SystemStartBracket } <<
+% the trombone solo (Zach, Dec 24): the trombone's own A bars 10-13 (its A
+% loop's last four bars), played by one trombone under A1's last four bars
+tbnSolo = \dbl $(a-tail spencer-tbn-A)
+% A1 as cueSnare, with the trombone solo under its last four bars at full
+% size, as \cueTromboneSolo does for the winds (the trombone part)
+cueSnareSolo = \score { \new StaffGroup \with { \omit SystemStartBracket } <<
       \new DrumStaff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Snare" drumStyleTable = #percussion-style
           \override StaffSymbol.line-count = #1
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
@@ -118,21 +104,15 @@ cueSnareLead = \score { \new StaffGroup \with { \omit SystemStartBracket } <<
         << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
            { \once \omit Staff.Clef \once \omit Staff.TimeSignature
              \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
-             \clef bass <>^\markup \italic "lead" \tbnLead } >>
+             \clef bass <>^\markup \italic "solo" \tbnSolo } >>
     >> \layout { \cueLayout } }
-% the wind lead: its own line (concert), in the shape of the winds' tail. Given
-% in B-flat (r8 f' g' r g' b' | r8 dis'' e''); a whole step up here, as asked.
-% dis'' is spelled ees'' so the raised line reads F, not E-sharp (or a double sharp, transposed)
-windsLead = \concert \transpose c d {
-  r8[ f' g'] | r[ g' b'] |
-  r8[ ees'' e''] |
-  f''4. |  % bar 13 (Zach, Dec 24): Spencer's trumpet 1 there (his bar 8: E-flat E, then F)
-}
-% A2, with the wind lead under the trombone's last four bars,
-% at full size, in 3/8 over the 2/2 bars as in the short score, in the key of
-% the page (tr: the instrument's written pitch for concert c', as in \transpose).
-% Bar lines run through both staves where the lead plays (not before it starts).
-cueTromboneLead = #(define-scheme-function (tr) (ly:pitch?) #{
+% A2, with the winds' solo under the trombone's last four bars: the winds'
+% own A bars 10-13 (windsTail, their A loop's last four bars), the page's line
+% of it (solo: one player of the page plays it), at full size, in 3/8 over the
+% 2/2 bars as in the short score, in the key of the page (tr: the
+% instrument's written pitch for concert c', as in \transpose).
+% Bar lines run through both staves where the solo plays (not before it starts).
+cueTromboneSolo = #(define-scheme-function (tr solo) (ly:pitch? ly:music?) #{
   \score { \new StaffGroup \with { \omit SystemStartBracket } <<
       \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone"
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
@@ -143,8 +123,8 @@ cueTromboneLead = #(define-scheme-function (tr) (ly:pitch?) #{
         << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
            { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
              \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
-             \clef treble <>^\markup \italic "lead"
-             \restsNearNotes \transpose #tr c' { \tptSix \keepWithTag #'score \windsLead } } >>
+             \clef treble <>^\markup \italic "solo"
+             \restsNearNotes \transpose #tr c' { \tptSix #solo } } >>
     >> \layout { \cueLayout } } #})
 % ---- one player, written pitch (the Flute, Clarinet and Alto Sax parts) -----
 % one staff for player p: transposed for its instrument, rests near its notes,
@@ -156,7 +136,7 @@ wwPlayerStaff = #(define-music-function (p m) (integer? ly:music?)
 wwAMark = \markup \box \bold #(let ((ps (a-passes 'winds))) (format #f "A~a–~a" (car ps) (last ps)))
 
 % ---- cues for the trumpet parts ----------------------------------------------
-% A2 without the wind lead
+% A2 without the winds' solo
 cueTrombone = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone" }
       { \clef bass \mark \markup \box \bold "A2" \counted \wholeRestsAsBarRests \cut \spencer-tbn-A \bar "||" }
     \layout { \cueLayout } }
@@ -186,7 +166,7 @@ wwChordsPass = {
     \keepWithTag #'part \windsTail }
 wwChordsA = { \time 3/8 \repeat volta #(length (a-passes 'winds)) \wwChordsPass }
 % A3: the winds' first pass (the times written out, no repeat), at cue size, in
-% the key of the page (tr as for \cueTromboneLead)
+% the key of the page (tr as for \cueTromboneSolo)
 cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Winds" }
       \restsNearNotes \transpose #tr c' { \clef treble \cutToSix \mark \markup \box \bold "A3"
@@ -194,7 +174,7 @@ cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
     \layout { \cueLayout } } #})
 
 % A4: trumpet 2 alone (Ww 1's line), at cue size, in the key of the page (tr
-% as for \cueTromboneLead): the cue for trumpet 1 and the tuba, who come in at A5
+% as for \cueTromboneSolo): the cue for trumpet 1 and the tuba, who come in at A5
 cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2" }
       \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 3/8

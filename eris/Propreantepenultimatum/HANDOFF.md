@@ -65,6 +65,11 @@
 
 ## Open ends
 
+- **Resume here (Dec 24, branch `spencer-audit-fixes`, HEAD fbd063c, pushed):** the day's edits are all in and built (full, book, archive, Drive; `bin/tests/ci.sh` ok; every part 1 page). Workflow: Zach gives notes in concert A, absolute octave loosely (match the line's current register; ask when an octave or a rhythm doesn't add up); edit `-music.ily`, preview the touched parts into a scratch dir (`lilypond -I .. -o DIR Propreantepenultimatum_Spencer_Parts-X.ly`; short score `SPENCER_BOOK=- lilypond -I .. -o DIR Propreantepenultimatum_Spencer.ly`), then `./spencer.sh full && ./spencer.sh book && bash ../../bin/tests/ci.sh`, page counts, commit, push. Commit and push need repeating once (classifier); multi-line messages via `git commit -F`.
+- **dexter #114** (seam breaks in every part, opus/high) is still running; it branched before the A and B restructures and before `\phraseEnd`, so its PR will conflict in `seam-breaks` (`_Parts.ily`): merge by keeping both the 2/4 rule and `phrase-end?`.
+- **PLAYABILITY.md** (range/register sweeps of the winds and brass) predates the A restructure (13-bar A, 3/8 winds), the new wind lines and B's bar 73/76 change: its A and B bar numbers and some notes are stale. Re-run the sweeps before acting on it. Still open there: trumpet 2's E-flat5 in A5 (the only orange note).
+- The trombone lead's bar 13 (F, from Spencer's trombone) follows the glissando's G-sharp: unconfirmed with Zach. So is the wind lead's bar 13.
+
 - The short score's B doesn't show the low-block notes yet (trumpets, winds, trombone bars 13-14).
 - Spencer has only the score from before PR #91.
 - The Drive copies of the clips and mp3 (the links' targets, shared with Spencer) are uploaded by `spencer.sh archive` (so every `book`) with rclone, remote `dangerpine:`, in place: the ids stay. Clip timings were never checked by ear.
@@ -74,4 +79,4 @@
 
 - Harmonies: develop harmonies under the melodies, to fit the players' ranges and to be more expressive harmonically. Waiting for Spencer's pitch rewrite.
 - Percussion: more elaborate lines, developed with transitions. Not notated: shared as the recording.
-- Leads: a lead line in the last three bars of A for every section (so far only the winds' `windsLead`), cueing the entrance of the rest of that section after it.
+- Leads: a lead line in A's last phrase (bars 10-13) for every section (so far only the winds' `windsLead`), cueing the entrance of the rest of that section after it.

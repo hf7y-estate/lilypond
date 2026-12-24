@@ -1,8 +1,9 @@
 \version "2.24.0"
 % Propreantepenultimatum_Spencer.ly: short score, MIDI and full score. The music is in
-% Propreantepenultimatum_Spencer-music.ily; the parts are Propreantepenultimatum_Spencer_Parts.ly.
+% Propreantepenultimatum_Spencer-music.ily, its print layout in Propreantepenultimatum_Spencer-score.ily; the parts are Propreantepenultimatum_Spencer_Parts-<part>.ly.
 \include "Propreantepenultimatum_Spencer-music.ily"
-% staff size 17 is set in the .ily, before the names are measured
+\include "Propreantepenultimatum_Spencer-score.ily"
+% staff size 17 is set in the score .ily, before the names are measured
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato" }
 

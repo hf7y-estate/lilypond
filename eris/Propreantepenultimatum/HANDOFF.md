@@ -4,9 +4,11 @@
 
 | File | What it holds |
 |---|---|
-| `Propreantepenultimatum_Spencer-music.ily` | All the music and the print layouts. |
+| `Propreantepenultimatum_Spencer-music.ily` | All the music, the form, the pass table, the MIDI score. |
+| `Propreantepenultimatum_Spencer-score.ily` | The short score's print layout. |
 | `Propreantepenultimatum_Spencer.ly` | The one-page short score, the MIDI, and the long score. |
-| `Propreantepenultimatum_Spencer_Parts.ly` | The parts. |
+| `Propreantepenultimatum_Spencer_Parts.ily` | What the parts share: paper, layout, helpers. |
+| `Propreantepenultimatum_Spencer_Parts-<part>.ly` | One file per part: Ww, Tpt, Tbn, Tuba, Perc. Edit one part, only that PDF rebuilds. |
 | `propreantepenultimatum.xml` | Spencer's original. |
 | `audio-clips.sh`, `audio-links.py` | The short score with play buttons that link to the clips in Drive. Button positions were placed by hand. |
 | `archive/eris-propreantepenultimatum-2025/` (repo root) | The earlier arrangement and the C glissando sketch (issue #40). |
@@ -15,7 +17,7 @@
 
 | Command | Does |
 |---|---|
-| `./spencer.sh book` | Short score plus every part, in `_Book.pdf`. Run it after every change: Zach reads this file in evince. |
+| `./spencer.sh book` | Short score plus every part, in `_Book.pdf`; rebuilds only the PDFs whose sources changed. Run it after every change: Zach reads this file in evince. |
 | `./spencer.sh build` | Short score and MIDI. |
 | `./spencer.sh full` | Adds the long score. |
 | `./spencer.sh parts` | The parts. |

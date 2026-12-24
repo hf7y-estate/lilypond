@@ -22,8 +22,8 @@
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % four times
 spencer-tpt-one-A = {
-  \repeat volta 3 { d''4 r4 ees''4 r4 | c''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
-  d''8 r8 r4 ees''2( | c''4) r8 d''8 |  % score 13-15: d4 r4 r2 | es1( | c2) r4 d4, the trombone's rhythm
+  \repeat volta 3 { d''4 r4 ees''4 r4 | cis''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
+  d''8 r8 r4 dis''2( | e''4) r4 |  % score 13-15: d4 r4 r2 | dis1( | e2) r2
 }
 
 spencer-tpt-one-B-one = {  % B's systems 1-2 (source bars 9-12)
@@ -80,9 +80,22 @@ withFill = #(define-music-function (one fone two ftwo) (ly:music? ly:music? ly:m
                                (drop-last-two two) (ly:music-deep-copy ftwo))))
 spencer-tpt-one-B-played = \withFill \spencer-tpt-one-B-one \spencer-tpt-one-B-fill-one
                                     \spencer-tpt-one-B-two \spencer-tpt-one-B-fill-two
-% trumpet 2 plays trumpet 1's high blocks and its own fill
-spencer-tpt-two-B-played = \withFill \spencer-tpt-one-B-one \spencer-tpt-two-B-fill-one
-                                    \spencer-tpt-one-B-two \spencer-tpt-two-B-fill-two
+% trumpet 2 plays trumpet 1's high blocks, with its own notes in two bars (written
+% B-flat: 81 d2 d2, 91 d4. c8 r4 c4 | c4 c4), and its own fill
+spencer-tpt-two-B-high-one = {
+  c''4 c''4 d''4 r8 c''8 |  % 9 (score 81: c2 c2)
+  b'8. a'16 r8 aes'8 | \time 2/4 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10
+  R1 |  % 11
+  R2 | \time 2/4 R4 \time 2/2 |  % 12
+}
+spencer-tpt-two-B-high-two = {
+  d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
+  c''8. bes'16 r8 bes'8 | \time 2/4 bes'8 bes'8 \time 2/2 |  % 14 (score 91: c4. bes8 r4 bes4 | bes4 bes4)
+  R1 |  % 15
+  R1 |  % 16
+}
+spencer-tpt-two-B-played = \withFill \spencer-tpt-two-B-high-one \spencer-tpt-two-B-fill-one
+                                    \spencer-tpt-two-B-high-two \spencer-tpt-two-B-fill-two
 % the winds: their high blocks, then both trumpets' fill as chords
 spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
   { d'2~ d'4 r4 | d'2( | \time 2/4 fis'8) r8 \time 2/2 | }  % score: d1~ | d2 r2 | d1( | fis4) r4
@@ -92,7 +105,7 @@ spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
 % g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
 spencer-tbn-A = {
-  \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r2 | }
+  \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r4 fis8 r8 | }
   g8 r8 r4 a2( | b4) r8 cis'8 |
 }
 % trombone A5 (score): d'8 d' r4 d2 | r2 es2 | r4. f8 r4 fis4 | R1 |, three times,
@@ -322,9 +335,9 @@ winds-body = {
 % the tail's 3/8 bar: in the 2/2 score (tag score) a 3/8 sign over one 2/2 bar,
 % in a part (tag part) a real 3/8 bar
 windsTail = {
-  r8[ <f' d''> <g' c''>] r[ <g' c''> bes'] |
+  r8[ <f' g''> <g' a''>] r[ <g' a''> <bes' c'''>] |  % top (Ww 3, flute): above the staff
   \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
-  r8[ <g' es''> <bes' e''>] |
+  r8[ <g' a''> <bes' c'''>] |
 }
 % In a3, where the winds join, the times of the 3x repeat each player plays:
 % low to high, Ww 1 alone, then + Ww 2, then + Ww 3. In a4 and a5 all three
@@ -488,7 +501,16 @@ bWinds = #(define-music-function (p) (integer?) #{ \windsPlayer #p \B-winds #}) 
 C-winds = { \cut \tacetC }
 formWinds = #(define-music-function (p) (integer?) #{ \formOf \throughWinds #p \bWinds #p \C-winds #})
 % trumpet 2 in A: Ww 1's line, a4 and a5
-tptTwoPass = #(define-music-function (pass) (integer?) #{ \windsPass 1 #pass #})
+% trumpet 2 plays a4 in Ww 1's octave; a5 its body an octave higher and its
+% own tail (the flute's, an octave down)
+tptTwoTailFive = {
+  r8[ g' a'] r[ a' c''] |
+  \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
+  r8[ a' c''] |
+}
+tptTwoFive = { \repeat volta 3 { \transpose c c' \windsPlayer 1 \winds-body } \tptTwoTailFive }
+tptTwoPass = #(define-music-function (pass) (integer?)
+  (if (= pass spencer-a-count) #{ \tptTwoFive #} #{ \windsPass 1 #pass #}))
 through-tptTwo = \sixPasses #'tptTwo #(lambda (n) #{ \tptTwoPass #n #})
 B-tptTwo = { \cut \spencer-tpt-two-B-played }
 C-tptTwo = { \cut \spencer-tpt-two-C }
@@ -509,19 +531,19 @@ form-kick = \formOf \through-kick \cut \spencerDrums \spencer-kick-B \cut \spenc
 spencerScore = <<
   \new StaffGroup <<
     \new Staff = "Ww 1" \with { instrumentName = "Winds 1" shortInstrumentName = "Ww 1" midiInstrument = "clarinet" }
-      << \sixBars { \clef treble \key d \minor \keepWithTag #'score \formWinds 1 } >>
+      << \sixBars { \clef treble \keepWithTag #'score \formWinds 1 } >>
     \new Staff = "Ww 2" \with { instrumentName = "Winds 2" shortInstrumentName = "Ww 2" midiInstrument = "clarinet" }
-      << \sixBars { \clef treble \key d \minor \keepWithTag #'score \formWinds 2 } >>
+      << \sixBars { \clef treble \keepWithTag #'score \formWinds 2 } >>
     \new Staff = "Ww 3" \with { instrumentName = "Winds 3" shortInstrumentName = "Ww 3" midiInstrument = "clarinet" }
-      << \sixBars { \clef treble \key d \minor \keepWithTag #'score \formWinds 3 } >>
+      << \sixBars { \clef treble \keepWithTag #'score \formWinds 3 } >>
     \new Staff = "Trumpet 2" \with { instrumentName = "Trumpet 2" shortInstrumentName = "Tpt 2" midiInstrument = "trumpet" }
-      << \sixBarsTpt { \clef treble \key d \minor \keepWithTag #'score \form-tptTwo } >>
+      << \sixBarsTpt { \clef treble \keepWithTag #'score \form-tptTwo } >>
     \new Staff = "Trumpet 1" \with { instrumentName = "Trumpet 1" shortInstrumentName = "Tpt 1" midiInstrument = "trumpet" }
-      { \clef treble \key d \minor \form-tptOne \bar "|." }
+      { \clef treble \form-tptOne \bar "|." }
     \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" midiInstrument = "trombone" }
-      { \clef bass \key d \minor \form-tbn }
+      { \clef bass \form-tbn }
     \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" midiInstrument = "tuba" }
-      { \clef bass \key d \minor \form-tuba }
+      { \clef bass \form-tuba }
   >>
   \new StaffGroup <<
     \new DrumStaff = "Cymbal" \with { instrumentName = "Cymbal" shortInstrumentName = "Cym" }
@@ -533,4 +555,5 @@ spencerScore = <<
       { \form-kick }
   >>
 >>
+
 

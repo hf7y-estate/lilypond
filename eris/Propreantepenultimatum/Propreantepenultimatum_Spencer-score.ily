@@ -6,9 +6,9 @@
 % plays each time (the trombone shows its A2-A4 line; the A5 figure is for the
 % parts), then B. (The MIDI score
 % below plays the passes written out, each with its own players.)
-% Repeat count after muertos/Style.ily's numRepeats.
+% Repeat count after muertos/Style.ily's numRepeats, but at the repeat's start.
 numRepeats = #(define-scheme-function (arg) (markup?)
-  #{ \textEndMark \markup { #arg } #})
+  #{ \textMark \markup { #arg } #})
 sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
                                       \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % The rehearsal box sits in the indent, as part of the top staff's name.
@@ -34,34 +34,60 @@ bracedPairSpacing = #'((basic-distance . 7.5) (minimum-distance . 6.5) (padding 
 % A's names carry the pass each comes in on (spencer-a-plays), in bold; pass 5's
 % number stands by the brace round trumpet 1 and the tuba
 #(define (entry key) (number->string (car (a-passes key))))
-#(define-markup-command (passName layout props n text) (markup? markup?)
-  (interpret-markup layout props #{ \markup \concat { \bold #n \hspace #1 #text } #}))
-nameSnA = \markup \passName #(entry 'snare) "Snare"
-nameTbnA = \markup \passName #(entry 'tbn) "Trombone"
-% a line with no number of its own, under the number column
-#(define-markup-command (passNameOff layout props text) (markup?)
-  (interpret-markup layout props #{ \markup \concat { \transparent \bold "5" \hspace #1 #text } #}))
-nameWwA = \markup \left-column {
-  \passName #(entry 'winds) "Winds"
-  \passName #(entry 'tptTwo) "Trumpet 2"
-  \passNameOff "sans Snare" }
-nameTptA = \markup \passNameOff "Trumpet 1"
-nameTbaA = \markup \left-column { \passNameOff "Tuba" \passNameOff "Drums" }
-% names left-aligned (the A score's layout), so the numbers make a column; the
-% brace's 5 sits in it
-nameBraceA = \markup \bold #(entry 'tptOne)
-nameHighB = \markup \center-column { "Trumpet" "Winds" }
 #(define (name-width m)  ; in staff spaces
    (interval-length
      (ly:stencil-extent
        (interpret-markup $defaultpaper
          (list (ly:output-def-lookup $defaultpaper 'text-font-defaults)) m) X)))
+% the names' column starts after the 5's brace (the biggest): gaps of braceGapIn
+% (number to brace) and braceGapOut (brace to names), in staff spaces
+braceGapIn = #1.8
+braceGapOut = #2.2
+braceFiveSize = #46
+braceFourSize = #22
+#(define (brace-room) (name-width (markup #:left-brace braceFiveSize)))
+% the pass numbers: bold, larger than the names
+#(define-markup-command (passNumber layout props n) (markup?)
+  (interpret-markup layout props #{ \markup \fontsize #3 \bold #n #}))
+% a pass number, then a curved brace round the names it brings in: the 5's
+% brace squashed to SIZE points tall, so it keeps the 5's width and line weight
+#(define-markup-command (passBrace layout props n size names) (markup? number? markup?)
+  (interpret-markup layout props
+    #{ \markup \concat { \vcenter \passNumber #n \hspace #braceGapIn
+         \vcenter \scale #(cons 1 (/ size braceFiveSize)) \left-brace #braceFiveSize
+         \hspace #braceGapOut \vcenter #names } #}))
+% the width a brace and its gaps take: the other names start after it, so all
+% the names make one column
+#(define-markup-command (passName layout props n text) (markup? markup?)
+  (interpret-markup layout props
+    #{ \markup \concat { \vcenter \passNumber #n \hspace #(+ braceGapIn braceGapOut (brace-room)) \vcenter #text } #}))
+nameSnA = \markup \passName #(entry 'snare) "Snare"
+nameTbnA = \markup \passName #(entry 'tbn) "Trombone"
+% a line with no number of its own: under the 5's brace, so it starts after it
+#(define-markup-command (passNameOff layout props text) (markup?)
+  (interpret-markup layout props #{ \markup #text #}))
+% the winds' entry and trumpet 2's are two steps: a gap between them
+nameWwA = \markup \left-column {
+  \passName #(entry 'winds) "Winds"
+  \vspace #0.4
+  \passBrace #(entry 'tptTwo) #braceFourSize \left-column { "Trumpet 2" "sans Snare" } }
+% the 5 and its brace, on the GrandStaff: left of trumpet 1's and the tuba's names,
+% the brace spanning them
+nameBraceA = \markup \concat { \vcenter \passNumber #(entry 'tptOne) \hspace #braceGapIn \vcenter \left-brace #braceFiveSize }
+% the staff names start right of the 5's brace
+#(define (brace-five-room) (+ braceGapOut (name-width nameBraceA)))
+nameTptA = \markup \concat { \hspace #(brace-five-room) "Trumpet 1" }
+nameTbaA = \markup \concat { \hspace #(brace-five-room) \left-column { "Tuba" "Drums" } }
+nameHighB = \markup \center-column { "Trumpet" "Winds" }
 #(define (names-indent-mm . entries)  ; entries: (markup . room for brace/gap, in staff spaces)
    (* (apply max (map (lambda (e) (+ (name-width (car e)) (cdr e))) entries))
       (/ (* 17 1/4 25.4) 72.27)))
 % A's first system has the big opening repeat sign between its names and staves
-repeatOpenRoom = #8  % staff spaces after A's time signatures: the opening sign and a gap either side
 indentA = #(names-indent-mm (cons nameWwA 1.2) (cons nameTptA 2.6))  % the widest name; room for the brace and a gap
+% A's first system: an inch more, the names moved right with the staves (the watermark stays at the margin)
+indentAExtra = #25.4
+repeatOpenRoom = #9  % staff spaces left of the staves for the opening repeat sign: the names stop short of it
+indentAFirst = #(+ indentA indentAExtra)
 indentB = #(names-indent-mm (cons nameHighB 2))
 shortIndentB = #(names-indent-mm (cons "Tbn" 2.6) (cons "Tba" 2.6))
 indentC = #(names-indent-mm (cons "All" 2.6))
@@ -121,37 +147,36 @@ formMarkA = #(let ((lines (form-mark-lines 'A)))
            \general-align #X #RIGHT \general-align #Y #UP \smallMarkText #lines #}))
 % A's staves are in the order they come in, top to bottom (trumpet 1 and tuba,
 % both in at a5, share a brace). The names carry the pass numbers (nameSnA...).
-% after A's second system: A is played five times (a1-a5), a big repeat sign
-% with "5×" over it, in the watermark grey
-bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bold #(format #f "~a×" spencer-a-count) \vspace #0.4 \concat {
+% A is played five times (a1-a5): big repeat signs in the watermark grey, the
+% count ("5×") over the opening one (repeat counts go at a repeat's start)
+bigRepeat = \markup \with-color \watermarkGrey \concat {
   \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t }
   \hspace #1.2 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
-  \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 } }
-% the same sign, opening, at the start of A (beside the A watermark)
-bigRepeatOpen = \markup \with-color \watermarkGrey \concat {
+  \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 }
+bigRepeatOpen = \markup \with-color \watermarkGrey \center-column {
+  \fontsize #7 \bold #(format #f "~a×" spencer-a-count) \vspace #0.4 \concat {
   \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0
   \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
-  \hspace #1.2 \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t } }
-spacingSecondLine = #1.9  % tuned by eye against the first line
+  \hspace #1.2 \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t } } }
 repeatSignY = #-20  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
-  \tempo 2 = 100
-  % the opening sign sits after the time signatures, in room made for it there
-  \once \override Score.TimeSignature.space-alist.first-note = #`(extra-space . ,repeatOpenRoom)
-  \once \override Score.TextMark.break-align-symbols = #'(time-signature)
-  \once \override Score.TextMark.break-align-anchor-alignment = #RIGHT
-  \once \override Score.TextMark.outside-staff-priority = ##f
-  \once \override Score.TextMark.layer = #-5
-  % no size, so it takes no room: its left edge just after the time signatures
+  % no metronome mark (the MIDI's tempo is in spencer-form)
+  % no number on bar 1
+  \once \omit Score.BarNumber
+  % the opening sign sits left of the staves, in the first system's extra indent
+  % (no size, so it takes no room)
+  \tweak break-align-symbols #'(left-edge) \tweak outside-staff-priority ##f \tweak layer #-5
   \tweak Y-offset #repeatSignY \textMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
-    \translate #'(3 . 0) \general-align #X #LEFT \bigRepeatOpen
-  s1*4 \numRepeats "3×" \break
-  % bar numbers as in the written-out form: the first line is bars 1-4 three times
+    \translate #'(-2.5 . 0) \general-align #X #RIGHT \general-align #Y #CENTER \bigRepeatOpen
+  % the 3x repeat's count at its start, over a start-repeat bar line (forced:
+  % LilyPond leaves it out at a line's start)
+  \bar ".|:" \numRepeats "3×"
+  % two lines: bars 1-2, then 3-4 (the end of the 3x repeat) and the tail
+  s1*2 \break s1*2
+  % bar numbers as in the written-out form: bars 1-4 three times
   \set Score.currentBarNumber = #13
-  % the short line spaced out to about the width of the first line's bars
-  \newSpacingSection \override Score.SpacingSpanner.spacing-increment = #spacingSecondLine
   s1*3 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
@@ -178,32 +203,32 @@ midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-ba
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new DrumStaff = "Snare" \with { instrumentName = \nameSnA
       drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-    { \sectionWatermark "A" #indentA \cut \spencerDrums \spencer-snare-A }
+    { \sectionWatermark "A" #indentAFirst \cut \spencerDrums \spencer-snare-A }
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
-    << \spencer-form-print-A \midBarsTop { \clef bass \key d \minor \cut \spencer-tbn-A } >>
+    << \spencer-form-print-A \midBarsTop { \clef bass \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
   \new Staff = "Winds" \with { instrumentName = \nameWwA
                                \override Beam.stencil = #beam-rest-stub }
-    << \sixBarsPrint { \clef treble \key d \minor \tptSix \spencer-winds-tpt-print } >>
+    << \sixBarsPrint { \clef treble \tptSix \spencer-winds-tpt-print } >>
   \new GrandStaff \with { instrumentName = \nameBraceA } <<
     \new Staff = "Trumpet 1" \with { instrumentName = \nameTptA \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
-      { \clef treble \key d \minor \cut \spencer-tpt-one-A }
+      { \clef treble \cut \spencer-tpt-one-A }
     \new Staff = "Tuba" \with { instrumentName = \nameTbaA
                                 }
-      { \clef bass \key d \minor \cut \spencer-tuba-A }
+      { \clef bass \cut \spencer-tuba-A }
   >>
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
 spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:music? ly:music? ly:music? ly:music? ly:music?)
   #{ \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
     \new Staff = "High" \with { instrumentName = \nameHighB }
-      << $form { \clef treble \key d \minor \cut \partCombine $tptOne $tptTwo } >>
+      << $form { \clef treble \cut \partCombine $tptOne $tptTwo } >>
     \new GrandStaff <<  % trombones and tubas braced
       % they first show on B's second system, which takes the short name
       \new Staff = "Trombone" \with { instrumentName = "Trombone" shortInstrumentName = "Tbn" \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
-        { \clef bass \key d \minor \cut $tbn }
+        { \clef bass \cut $tbn }
       \new Staff = "Tuba" \with { instrumentName = "Tuba" shortInstrumentName = "Tba" }
-        { \clef bass \key d \minor \cut $tuba }
+        { \clef bass \cut $tuba }
     >>
   >> #})
 spencerPrintB = \spencerPrintBStaves \spencer-form-print-B-one
@@ -278,13 +303,13 @@ spencerPrintLayout = \layout { indent = 0 short-indent = 0
 % (trumpets above, trombone and tuba below); named All
 spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
-  \new Staff { \clef treble \key d \minor \time 2/2 \sectionWatermark "C" #indentC
+  \new Staff { \clef treble \time 2/2 \sectionWatermark "C" #indentC
     \set Score.currentBarNumber = #92  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <es' c''>1~ q1 } \formMarkEnd #'C #18 }
-  \new Staff { \clef bass \key d \minor \time 2/2
+  \new Staff { \clef bass \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }
     \repeat volta 2 { <d, a>1~ q1 }
     \repeat volta 2 { <es, bes>1~ q1 }

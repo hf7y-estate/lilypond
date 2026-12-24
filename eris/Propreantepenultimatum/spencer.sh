@@ -144,7 +144,7 @@ case "${1:-play}" in
     fi
     for p in "${parts[@]}"; do
       f="$here/Propreantepenultimatum_Spencer_Parts-$p.ly"
-      if stale "$out/parts-$p.pdf" "$f" "$here/Propreantepenultimatum_Spencer_Parts.ily" "$here"/Propreantepenultimatum_Spencer_Winds*.ily "$here"/Propreantepenultimatum_Spencer_Trumpets*.ily "${music[@]}"; then
+      if stale "$out/parts-$p.pdf" "$f" "$here/Propreantepenultimatum_Spencer_Parts.ily" "$here/../../repeat-bars.ily" "$here"/Propreantepenultimatum_Spencer_Winds*.ily "$here"/Propreantepenultimatum_Spencer_Trumpets*.ily "${music[@]}"; then
         (cd "$here" && lilypond -I .. -o "$out/parts-$p" "$f") >"$out/$p.log" 2>&1 &
         pids+=($!); names+=("$p"); pdf_of+=("$out/parts-$p.pdf")
       fi

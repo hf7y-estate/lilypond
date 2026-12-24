@@ -4,6 +4,7 @@
 % plays, C in the short score's repeats). Each part is its own
 % Propreantepenultimatum_Spencer_Parts-<part>.ly, which includes this.
 \include "Propreantepenultimatum_Spencer-music.ily"
+\include "../../repeat-bars.ily"  % a "||" or "|." where a repeat ends prints ":|."
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato" }
 
@@ -21,8 +22,6 @@
         \null } }
 }
 
-% A section that ends on a repeat takes no \bar of its own: an explicit "||" or
-% "|." at the repeat's end replaces its end-repeat sign (":|." ends the section).
 % each 3x (or 2x) repeat with its count at its start, and a start-repeat bar
 % line there even at a line's start, where LilyPond would leave it out: the
 % count needs its sign

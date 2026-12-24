@@ -37,13 +37,13 @@
 - **Wind instruments:** Ww 1 alto sax in E♭, Ww 2 clarinet in B♭, Ww 3 flute (`ww-instruments`). The flute part plays B an octave up (`ww-octave-B`, part only).
 - **Ranges:** `ww-ranges`, written pitch, read off Alfred's grade chart (images.alfred.com/submissions/band-guidelines.pdf): comfortable = grade 2–2½, extended = grade 3–3½. Notes past comfortable print orange, past extended red. The grade-3 flute G6 and alto C6 tops were hard to read.
 - **Trumpet 2:** A4 in Ww 1's octave; A5 its body an octave up and its own tail (`tptTwoTailFive`). MIDI follows. Its B has its own notes in printed bars 76 and 86–87 (`spencer-tpt-two-B-high-*`).
-- **Key:** concert B-flat. The music is written in Spencer's D and moved down a major third by `\concert` (`-music.ily`, top), which also respells C-flat, B-double-flat and E-sharp; comments name the pitches in D. Drums are not moved. No `\key` anywhere; every accidental is written.
+- **Key:** concert B-flat. The music is written in Spencer's D and moved down a major third by `\concert` (`-music.ily`, top), comments name the pitches in D. C-flat, B-double-flat, E-sharp and the like are respelled on every score after its page's own transposition (`toplevel-music-functions`), so the trumpets' D–E♭–D neighbour reads C–D♭–C and the concert pages' B♭–B–B♭. Drums are not moved. No `\key` anywhere; every accidental is written.
 - **Tempo marks:** `showBPM = ##f` (no metronome marks), `showModulation = ##t` (the half + half = dotted quarter marks), in `_Parts.ily`.
 - **Repeat counts:** at a repeat's start, over a forced start-repeat bar line (`counted`, `numRepeats`).
 - **Music values:** written in Spencer's 4/4 note values. `\cut` doubles them into 2/2.
 - **B's short bars:** Spencer's half bars (10, 12, 14) are a 2/2 bar and a 2/4 bar, not 3/2. Tuba bar 12 plays F where Spencer has G, so the tuba part's loop shares one ending for its first two times.
 - **Trumpets part:** regular notation, B♭ written pitch. The earlier valve-number version is the repo-root utility `trumpet-valves.ily` (example: `trumpet-valves-example.ly`).
-- **Leads (Zach, new):** each section has a lead, one player whose solo line signals the section's entry in A. So far only the winds: `windsLead` (Zach's figure, given in B♭, raised a whole step at his word), printed full size under the trombone's last three bars in the winds pages' A2, in each page's key, on every wind page: who plays it (one or several) the group decides, and nothing on the page says. Not in the MIDI.
+- **Leads (Zach, new):** each section has a lead, one player whose solo line signals the section's entry in A. So far only the winds: `windsLead` (Zach's figure, given in B♭, raised a whole step at his word, then moved with the rest by `\concert`: it now sounds a whole step below the figure as given), printed full size under the trombone's last three bars in the winds pages' A2, in each page's key, on every wind page: who plays it (one or several) the group decides, and nothing on the page says. Not in the MIDI.
 - **Cues (Zach):** each page cues only who plays just before it, on small staves of their own: winds pages the trombone (A2, with the lead); trumpet pages the winds (A3), Trumpet 1 also trumpet 2's A4; trombone and tuba trumpet 1's first bars of B (`cueTptOneBFlush`, flush left under the B box).
 - **B's low blocks:** the trumpets and winds hold Spencer's notes from his bars 11–12 and 15–16 (`spencer-*-B-fill-*`).
 
@@ -63,7 +63,7 @@
 
 - The short score's B doesn't show the low-block notes yet (trumpets, winds, trombone bars 13-14).
 - Spencer has only the score from before PR #91.
-- The Drive copies of the clips (the links' targets, shared with Spencer) are the Dec 23 cut: upload the archive's clips over them. Clip timings were never checked by ear.
+- The Drive copies of the clips (the links' targets, shared with Spencer) are the Dec 23 cut, in D: upload the archive's clips (B♭) and mp3 over them. Clip timings were never checked by ear.
 - Short score page 1 is compressed. A's first system is indented an extra inch (`indentAExtra`); the big opening repeat sign (with its 5×) sits in it, left of the staves; `repeatOpenRoom` keeps the names clear of it.
 
 ## Later (Zach)

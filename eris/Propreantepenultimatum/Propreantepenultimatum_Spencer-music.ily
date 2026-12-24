@@ -21,8 +21,12 @@
 
 % ---- concert key: Spencer's D moved down a major third to B-flat --------------
 % Every pitched line below is written in Spencer's D (the comments name his
-% pitches) and wrapped in \concert, which sounds it in B-flat and respells
-% what the move makes awkward (C-flat -> B, B-double-flat -> A, E-sharp -> F).
+% pitches) and wrapped in \concert, which sounds it in B-flat. The respelling
+% (C-flat -> B, B-double-flat -> A, E-sharp -> F; the LilyPond manual's
+% naturalize, as z/natural-transpose.ily) runs on every score's music after
+% each page's own transposition (toplevel-music-functions), so a written
+% trumpet or sax note is spelled from its own pitch: concert C-flat prints B
+% on a concert page, D-flat for the trumpets, A-flat for the alto.
 % Drums are not moved (their pitches are drum codes: spencerDrums).
 #(define (naturalize-pitch p)
    (let ((o (ly:pitch-octave p)) (a (* 4 (ly:pitch-alteration p))) (n (ly:pitch-notename p)))
@@ -41,9 +45,9 @@
      m))
 concertFrom = #(ly:make-pitch -1 1 0)   % d
 concertTo = #(ly:make-pitch -2 6 -1/2)  % b-flat below (bes,): a major third down
-naturalizeMusic = #(define-music-function (m) (ly:music?) (naturalize m))
 concert = #(define-music-function (m) (ly:music?)
-  (naturalize (ly:music-transpose (ly:music-deep-copy m) (ly:pitch-diff concertTo concertFrom))))
+  (ly:music-transpose (ly:music-deep-copy m) (ly:pitch-diff concertTo concertFrom)))
+#(set! toplevel-music-functions (append toplevel-music-functions (list naturalize)))
 
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % three times, then the tail

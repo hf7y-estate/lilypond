@@ -20,7 +20,10 @@ percC = #(define-music-function (m) (ly:music?)
          \volta 2 { \dbl \spencerDrums $(second 2) }
          \volta 4 { \dbl \spencerDrums $(second 4) } } #}))
 percStaff = \with { drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-\book { \paper { \partPaper } \header { instrument = "Percussion" }
+\book { \paper { \partPaper
+    system-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 3) (stretchability . 1))
+    score-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 3) (stretchability . 1)) }
+  \header { instrument = "Percussion" }
   \score { \new StaffGroup <<
       \new DrumStaff \with { \percStaff instrumentName = "Cym" }
         { \bpm \tempo 2 = 100 \markA \counted \percA #'cym \spencer-cym-A \bar "||" }

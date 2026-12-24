@@ -87,12 +87,12 @@ dbl = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 $m #})
           (append-map flatten-seq (map (lambda (i) (ly:music-deep-copy (ly:music-property m 'element)))
                                        (iota (ly:music-property m 'repeat-count)))))
          (else (list m))))
-% B's first two bars (Spencer's 9-10, the trumpets' high block): the low
+% B's first bars (Spencer's 9-10: a 2/2 bar, then a 2/2 and a 2/4: the trumpets' high block): the low
 % instruments rest there, with trumpet 1 as cue notes
 \addQuote "tptB" { \cut \spencer-tpt-one-B-played }
 cueTptB = #(define-music-function (line) (ly:music?)
   (let ((bars (source-bars line)))
-    #{ \cueDuringWithClef "tptB" #UP "treble" { \time 2/2 \dbl { $(car bars) $(cadr bars) } } #}))
+    #{ \cueDuringWithClef "tptB" #UP "treble" { \time 2/2 \dbl { $(car bars) $(cadr bars) $(caddr bars) } } #}))
 passBracket = #(define-music-function (label m) (string? ly:music?)
   #{ \override TextSpanner.direction = #UP
      \override TextSpanner.style = #'line

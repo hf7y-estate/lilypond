@@ -15,7 +15,7 @@ tbnA = {
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
   \score { \new Staff { \clef bass \key d \minor \tbnA \bar "||" } \layout { \partLayoutTied } }
   \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \markB \cueTptB \spencer-tbn-B-played
-      \dbl $(make-sequential-music (cddr (source-bars spencer-tbn-B-played))) \bar "||" }
+      \dbl $(make-sequential-music (cdddr (source-bars spencer-tbn-B-played))) \bar "||" }
     \layout { \partLayoutTied } }
   \score { \new Staff { \clef bass \key d \minor \time 2/2 \markC \cFold #(list spencer-tbn-C) \bar "|." }
     \layout { \partLayoutTied } }

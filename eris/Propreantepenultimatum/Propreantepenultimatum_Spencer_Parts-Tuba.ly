@@ -2,15 +2,14 @@
 % Propreantepenultimatum_Spencer_Parts-Tuba.ly: the tuba part.
 \include "Propreantepenultimatum_Spencer_Parts.ily"
 
-% tuba B: the cue, then Spencer's bars 11-16 as a 3x loop of bar 11 with the
-% bar after it as alternatives (his 12, 14, then 16's closing figure)
+% tuba B: the cue, a line break, then Spencer's bars 11-16 as a 3x loop (bar 11
+% and the first half of 12), ending 1-2 the 2/4 bar, ending 3 bar 16's closing figure
 tubaB = #(let ((bars (source-bars spencer-tuba-B)))
-  #{ \cueTptB \spencer-tuba-B
-     \repeat volta 3 { \dbl $(list-ref bars 2) }
+  #{ \cueTptB \spencer-tuba-B \break
+     \repeat volta 3 { \dbl { $(list-ref bars 3) $(list-ref bars 4) } }
      \alternative {
-       \volta 1 { \dbl $(list-ref bars 3) }
-       \volta 2 { \dbl $(list-ref bars 5) }
-       \volta 3 { \dbl $(list-ref bars 7) } } #})
+       \volta 1,2 { \once \override Score.VoltaBracket.text = \markup \number "1.–2." \dbl $(list-ref bars 5) }
+       \volta 3 { \dbl $(list-ref bars 11) } } #})
 % tuba A: a5 only, so A is played once
 \book { \paper { \partPaper } \header { instrument = "Tuba" }
   \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \markA \counted \cut \spencer-tuba-A \bar "||" }

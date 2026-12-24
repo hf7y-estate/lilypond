@@ -78,9 +78,9 @@ def bar_tick(bar):  # full-score bar number -> tick
         while j < len(tss) and tss[j][0] <= tk: length = tss[j][1]; j += 1
         tk += length; n += 1
     return tk
-# sections: full-score bar where each starts (form A B C A B C; A 75 bars, B 13, C 16)
+# sections: full-score bar where each starts (form A B C A B C; A 75 bars, B 16, C 16)
 sections = {'a1': 1, 'a2': 16, 'a3': 31, 'a4': 46, 'a5': 61, 'A': 1,
-            'B': 76, 'C': 89, 'A2nd': 105, 'B2nd': 180, 'C2nd': 193}
+            'B': 76, 'C': 92, 'A2nd': 108, 'B2nd': 183, 'C2nd': 199}
 if want == 'list':
     for k, b in sections.items(): print(f"{k:6} bar {b:3}  {sec(bar_tick(b)):6.1f}s")
 elif want.lower() in sections and want[:1] in 'aA' and want[1:].isdigit(): print(f"{sec(bar_tick(sections[want.lower()])):.2f}")

@@ -34,6 +34,7 @@
 - **Music values:** written in Spencer's 4/4 note values. `\cut` doubles them into 2/2.
 - **B's short bars:** Spencer's half bars (10, 12, 14) are a 2/2 bar and a 2/4 bar, not 3/2. Tuba bar 12 plays F where Spencer has G, so the tuba part's loop shares one ending for its first two times.
 - **Trumpets part:** regular notation, B♭ written pitch. The earlier valve-number version is the repo-root utility `trumpet-valves.ily` (example: `trumpet-valves-example.ly`).
+- **Leads (Zach, new):** each section has a lead, one player whose solo line signals the section's entry in A. So far only the winds: Ww 3's last three bars of A, printed full size under the trombone's last three bars in the Winds part's A2. Not in the MIDI.
 - **B's low blocks:** the trumpets and winds hold Spencer's notes from his bars 11–12 and 15–16 (`spencer-*-B-fill-*`).
 
 ## Rules for the parts (Zach)
@@ -42,7 +43,7 @@
 - No counted rests. Waiting is shown by music or by repeats.
 - The form reads left to right, as on the short score, with each section printed once.
 - Normal staff size. Don't squeeze a part onto half a page.
-- No explanatory text of any kind: no legends, no cue lists, no pass numbers, no "1×/2×" entry labels, no "Form:" line. Repeat counts (3×) are fine.
+- No explanatory text of any kind: no legends, no cue lists, no pass numbers, no "1×/2×" entry labels, no "Form:" line. Repeat counts (3×) are fine. Exception (Zach): the Winds part's A shows the snare (A1) and trombone (A2) passes on their own staves, in 2/2 as written, before the winds (A3–5, 3×).
 - No cue staves. In particular, never rewrite a drum part into 6/8 rhythm with its note heads unchanged.
 - C prints with the short score's repeats.
 - A part that plays only some passes of a repeat gets a volta-style bracket over that line with the times it plays ("1, 2, 3.", "5."), as on trumpet 1.

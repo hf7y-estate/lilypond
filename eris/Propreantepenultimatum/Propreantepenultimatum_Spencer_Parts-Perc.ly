@@ -21,14 +21,14 @@ percStaff = \with { drumStyleTable = #percussion-style \override StaffSymbol.lin
 \book { \paper { \partPaper } \header { instrument = "Percussion" }
   \score { \new StaffGroup <<
       \new DrumStaff \with { \percStaff instrumentName = "Cym" }
-        { \tempo 2 = 100 \markA \counted \percA #'cym \spencer-cym-A \bar "||" }
+        { \bpm \tempo 2 = 100 \markA \counted \percA #'cym \spencer-cym-A \bar "||" }
       \new DrumStaff \with { \percStaff instrumentName = "S.D." } { \percA #'snare \spencer-snare-A }
       \new DrumStaff \with { \percStaff instrumentName = "B.D." } { \percA #'kick \spencer-kick-A }
     >> \layout { \partLayoutTied } }
   % the cymbal is out in B
   \score { \new StaffGroup <<
       \new DrumStaff \with { \percStaff instrumentName = "S.D." }
-        { \tempo 2 = 100 \markB \cut \spencerDrums \spencer-snare-B \bar "||" }
+        { \bpm \tempo 2 = 100 \markB \cut \spencerDrums \spencer-snare-B \bar "||" }
       \new DrumStaff \with { \percStaff instrumentName = "B.D." } { \cut \spencerDrums \spencer-kick-B }
     >> \layout { \partLayoutTied } }
   \score { \new StaffGroup <<

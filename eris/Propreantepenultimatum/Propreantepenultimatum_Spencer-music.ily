@@ -85,7 +85,7 @@ spencer-tpt-two-B-played = \withFill \spencer-tpt-one-B-one \spencer-tpt-two-B-f
                                     \spencer-tpt-one-B-two \spencer-tpt-two-B-fill-two
 % the winds: their high blocks, then both trumpets' fill as chords
 spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
-  { d'1~ | d'2 | \time 2/4 fis'4 \time 2/2 | }
+  { d'2~ d'4 r4 | d'2( | \time 2/4 fis'8) r8 \time 2/2 | }  % score: d1~ | d2 r2 | d1( | fis4) r4
   \spencer-tpt-two-B-two
   { <fis' ees''>2~ q2~ | q4 r8 <g' d''>8 q8 <g' ees''>16 <g' d''> q8 <g' ees''>16 <g' d''>16 | }
 
@@ -254,6 +254,60 @@ cut = #(define-music-function (m) (ly:music?)
 #(define (a-passes key) (caddr (assq key spencer-a-plays)))
 #(define (a-plays? key n) (and (memv n (a-passes key)) #t))
 
+% A beam that starts on a rest (the winds' r8[ x x]) gets a short stem
+% from the beam toward the rest, stopping short of it
+#(define (beam-rest-stub grob)
+   ;; a beamed rest has a stem of its own with no note heads: draw it short
+   (let* ((st (ly:beam::print grob))
+          (stems (ly:grob-array->list (ly:grob-object grob 'stems)))
+          (bare (filter (lambda (s) (let ((h (ly:grob-object s 'note-heads)))
+                                     (or (null? h) (null? (ly:grob-array->list h))))) stems)))
+     (if (null? bare) st
+         (let* ((sys (ly:grob-system grob))
+                (bx (ly:grob-relative-coordinate grob sys X))
+                (sx (lambda (s) (- (ly:grob-relative-coordinate s sys X) bx)))
+                (pos (ly:grob-property grob 'positions))
+                (x0 (sx (car stems))) (x1 (sx (last stems)))
+                (slope (if (> x1 x0) (/ (- (cdr pos) (car pos)) (- x1 x0)) 0))
+                (th 0.13) (gap 0.9))
+           (fold (lambda (s acc)
+                   (let* ((x (+ (sx s) (/ th 2)))
+                          (y (+ (car pos) (* slope (- x x0))))
+                          (col (ly:grob-parent s X))
+                          (rest (and (ly:grob? col) (ly:grob-object col 'rest)))
+                          ;; the rest's place from its pitch (treble clef; none: the middle
+                          ;; line), not its extent, which waits on this beam
+                          (rp (and (ly:grob? rest) (ly:event-property (event-cause rest) 'pitch #f)))
+                          (rpos (if rp (- (+ (ly:pitch-notename rp) (* 7 (ly:pitch-octave rp))) 6) 0))
+                          (ext (and (ly:grob? rest)
+                                    (coord-translate (ly:stencil-extent (ly:grob-property rest 'stencil) Y)
+                                                     (/ rpos 2))))
+                          (span (cond ((not ext) (cons (- y 1.95) y))
+                                      ((> y (cdr ext)) (cons (+ (cdr ext) gap) y))  ; beam above the rest
+                                      ((< y (car ext)) (cons y (- (car ext) gap)))  ; beam below it
+                                      (else #f))))
+                     (if (and span (< (car span) (cdr span)))
+                         (ly:stencil-add acc (make-filled-box-stencil (cons (- x th) x) span))
+                         acc)))
+                 st bare)))))
+% the rest that starts such a beam sits on the staff line nearest the beam's
+% first note (treble clef), so the stem to it stays short
+#(define (line-nearest p)  ; pitch -> the pitch of the treble staff line nearest it
+   (let* ((steps (+ (ly:pitch-notename p) (* 7 (ly:pitch-octave p))))  ; c' = 0
+          (sp (- steps 6))                                             ; b' (middle line) = 0
+          (line (max -4 (min 4 (* 2 (round (/ sp 2))))))
+          (st (+ line 6)))
+     (ly:make-pitch (floor (/ st 7)) (modulo st 7) 0)))
+restsNearNotes = #(define-music-function (m) (ly:music?)
+  (let loop ((els (extract-typed-music m '(rest-event note-event))))
+    (if (and (pair? els) (pair? (cdr els)))
+        (begin
+          (if (and (music-is-of-type? (car els) 'rest-event)
+                   (music-is-of-type? (cadr els) 'note-event))
+              (ly:music-set-property! (car els) 'pitch
+                (line-nearest (ly:music-property (cadr els) 'pitch))))
+          (loop (cdr els)))))
+  m)
 % ---- the winds: one source for the short score, the parts and the MIDI ------
 % The short score prints the winds as chords. \windsPlayer takes one player's
 % line out of them, so the parts and the MIDI cannot drift from the page:

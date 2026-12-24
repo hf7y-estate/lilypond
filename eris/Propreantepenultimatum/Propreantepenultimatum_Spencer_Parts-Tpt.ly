@@ -31,7 +31,7 @@ tptSixBars = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
       \new Staff \with { instrumentName = "Tpt 2"
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 12) (padding . 4)) }
         << \tptSixBars
-           \transpose bes c' { \clef treble \key d \minor \time 2/2 \tempo \markup { \concat { \general-align #Y #DOWN \note {4.} #UP " = 50" } } \mark \markup \box \bold "A"
+           \transpose bes c' { \clef treble \key d \minor \time 2/2 \bpm \tempo \bpmSix \mark \markup \box \bold "A"
              \tptSix { \counted \repeat volta #(length tpt-a-passes)
                { \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'score \windsPlayer 1 \windsTail } } } >>
       \new Staff \with { instrumentName = "Tpt 1" \voltaLikeSpanner }
@@ -40,7 +40,7 @@ tptSixBars = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
     >> \layout { \partLayoutTied } }
   \score { <<
       \new Staff \with { instrumentName = "Tpt 2" }
-        \transpose bes c' { \clef treble \key d \minor \tempo 2 = 100 \mark \markup \box \bold "B" \B-tptTwo \bar "||" }
+        \transpose bes c' { \clef treble \key d \minor \sixToCut \mark \markup \box \bold "B" \B-tptTwo \bar "||" }
       \new Staff \with { instrumentName = "Tpt 1" }
         \transpose bes c' { \clef treble \key d \minor \cut \spencer-tpt-one-B-played }
     >> \layout { \partLayoutTied } }

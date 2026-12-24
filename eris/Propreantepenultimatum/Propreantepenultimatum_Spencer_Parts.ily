@@ -74,6 +74,31 @@ partPaper = \paper { #(set-paper-size "letter") ragged-bottom = ##t ragged-last-
      (string-join (map (lambda (n) (number->string (+ 1 (list-index (lambda (x) (= x n)) all)))) some) ", ")
      "."))
 dbl = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 $m #})
+% tempo marks. Two switches, set after the include to override:
+%   showBPM: the metronome marks (dotted quarter = 50 in 6/8, half = 100 in 2/2)
+%   showModulation: where a part goes from 6/8 to 2/2, the relation of the beats
+%   (a dotted quarter lasts two half notes), shown in place of the BPM there
+showBPM = ##t
+showModulation = ##t
+#(define (switch name) (ly:parser-lookup name))
+bpmSix = \markup { \concat { \general-align #Y #DOWN \note {4.} #UP " = 50" } }
+% \bpm: a tempo mark shown only with showBPM
+bpm = #(define-music-function (m) (ly:music?)
+  (if (switch 'showBPM) m (make-music 'SequentialMusic)))
+% modulation marks on one line, the old value on the left, the new on the right
+halfPlusHalf = \markup \concat { \note {2} #UP \hspace #0.6 \raise #0.5 "+" \hspace #0.6 \note {2} #UP }
+modulationSixToCut = \markup \concat { \note {4.} #UP \hspace #0.8 "=" \hspace #0.8 \halfPlusHalf }
+modulationCutToSix = \markup \concat { \halfPlusHalf \hspace #0.8 "=" \hspace #0.8 \note {4.} #UP }
+% the 2/2 -> 6/8 change: the modulation with showModulation, else the BPM
+cutToSix = #(define-music-function () ()
+  (cond ((switch 'showModulation) #{ \tempo \modulationCutToSix #})
+        ((switch 'showBPM) #{ \tempo \bpmSix #})
+        (else (make-music 'SequentialMusic))))
+% the 6/8 -> 2/2 change: the modulation with showModulation, else the BPM
+sixToCut = #(define-music-function () ()
+  (cond ((switch 'showModulation) #{ \tempo \modulationSixToCut #})
+        ((switch 'showBPM) #{ \tempo 2 = 100 #})
+        (else (make-music 'SequentialMusic))))
 #(define (source-bars m)  ; a line's bars, split at its bar checks
    (let loop ((els (flatten-seq (ly:music-deep-copy m))) (bar '()) (acc '()))
      (cond ((null? els) (reverse (if (null? bar) acc (cons (make-sequential-music (reverse bar)) acc))))

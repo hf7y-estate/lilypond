@@ -1,6 +1,6 @@
 # Propreantepenultimatum: handoff
 
-Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12-22 (short score PDF + full-form MIDI).
+Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12-22 (short score PDF + full-form MIDI), and again 2026-12-23 in the same thread (short score as of PR #90, the full mp3, and a copy of the short score with audio links).
 
 ## Files (this folder)
 
@@ -9,6 +9,7 @@ Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12
 | `Propreantepenultimatum_Spencer-music.ily` | The music and print layouts of Spencer's version (from his MusicXML from Logic, cleaned up); prints nothing | yes |
 | `Propreantepenultimatum_Spencer.ly` | Short score, MIDI and full score, from the `.ily` | yes |
 | `Propreantepenultimatum_Spencer_Parts.ly` | The parts, from the same `.ily`: `_Parts-Ww-1/2/3`, `-Tpt-1/2`, `-Tbn`, `-Tuba`, `-Perc.pdf` | yes |
+| `audio-clips.sh`, `audio-links.py` | Section clips from the rendered WAV, and the short score with play buttons linking to them in Drive (see Open ends) | yes |
 | `propreantepenultimatum.xml` | Spencer's original MusicXML export | yes |
 | `Propreantepenultimatum.ly`, `_Parts.ly`, `_All.ly` | The earlier arrangement (A1–A5 countdown) with its parts and score | yes |
 | `Propreantepenultimatum_Spencer.pdf` / `.midi` / `.mp3` | Renders of the Spencer score: 1 page; MIDI of the whole form (Ww 1–3 on their own tracks); audio, 4:17 (FluidR3_GM: clarinet for winds, trumpet, trombone, tuba, Standard kit on channel 10) | no (ignored) |
@@ -111,6 +112,17 @@ The parts (`./spencer.sh parts`):
 - **Trombone, Tuba:** as written; a pass they sit out is one bar-count rest (15).
 - **Percussion:** cymbal, snare and bass drum on three one-line staves, repeats kept so the staves line up.
 - Every repeat ends with its count (3×).
+
+## Open ends (2026-12-23)
+
+- **Spencer has an older score.** What he got on 12-23 predates PRs #91–#94: the "to A / then end" mark is still on it, and it has no note-head outlines and no opening repeat sign. Nothing has been sent since.
+- **Audio-link PDF:** `audio-links.py` stamps blue play buttons linking to the Drive clips onto the short score, and `audio-clips.sh` cuts the clips from `~/.cache/eris-render/spencer.wav`. The clips live in Drive, in the folder "Propreantepenultimatum audio" (dangerpine), shared view-only with Spencer. The file ids are hard-coded in `audio-links.py`. The button positions were placed by hand for the PR #90 layout, so after any layout change re-check them, re-cut and re-upload the clips if the music changed, and rebuild. It needs pypdf and reportlab (`python3 -m venv`; neither is installed system-wide). The working copies sent were in `~/Documents/Project Archive/Brass Charts/penultimatum/`.
+- **Clip timings** come from `./spencer.sh bars` and were never checked by ear.
+- **Short score page "compressed" warning:** since the snare staff went back on both A systems, LilyPond squeezes page 1 to fit one page. It looks fine, but the page is tight.
+- **Opening repeat sign** (`bigRepeatOpen`, `repeatOpenRoom`): this is a first placement. It sits between A's names and staves and overlaps the right leg of the grey A, so tune `repeatOpenRoom` and the `-1.6` offset by eye.
+- **Form marks** are off (`showFormMarks = ##f`). When on, A's mark hangs below the cue list (`formMarkA`, translate `(28 . -31)`). With a longer form it can run into the right margin of B's first system.
+- **"Winds"** stayed plural when the other names went singular (it is three parts). Change it in `nameWwA`/`nameHighB` if wanted.
+- **Subagents:** on mandark a hook blocks build agents. Builds go to dexter as an issue pass (`ssh dexter /srv/agent/current/agent/nightly.sh --send 1 ...`).
 
 ## Later
 

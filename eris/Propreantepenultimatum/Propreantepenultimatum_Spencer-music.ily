@@ -460,7 +460,10 @@ nameHighB = \markup \center-column { "Trumpet" "Winds" }
 #(define (names-indent-mm . entries)  ; entries: (markup . room for brace/gap, in staff spaces)
    (* (apply max (map (lambda (e) (+ (name-width (car e)) (cdr e))) entries))
       (/ (* 17 1/4 25.4) 72.27)))
-indentA = #(names-indent-mm (cons nameSnA 1.2) (cons nameTbnA 1.2) (cons nameWwA 1.2) (cons nameTptA 2.6) (cons nameTbaA 2.6))
+% A's first system has the big opening repeat sign between its names and staves
+repeatOpenRoom = #8  % staff spaces: the sign and the gaps either side of it
+indentA = #(names-indent-mm (cons nameSnA (+ 1.2 repeatOpenRoom)) (cons nameTbnA (+ 1.2 repeatOpenRoom)) (cons nameWwA (+ 1.2 repeatOpenRoom))
+                            (cons nameTptA (+ 2.6 repeatOpenRoom)) (cons nameTbaA (+ 2.6 repeatOpenRoom)))
 indentB = #(names-indent-mm (cons nameHighB 2))
 shortIndentB = #(names-indent-mm (cons "Tbn" 2.6) (cons "Tba" 2.6))
 indentC = #(names-indent-mm (cons "All" 2.6))
@@ -540,12 +543,23 @@ bigRepeat = \markup \with-color \watermarkGrey \center-column { \fontsize #7 \bo
   \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t }
   \hspace #1.2 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
   \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0 } }
+% the same sign, opening, at the start of A (beside the A watermark)
+bigRepeatOpen = \markup \with-color \watermarkGrey \concat {
+  \general-align #Y #CENTER \filled-box #'(0 . 2.2) #'(0 . 14) #0
+  \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
+  \hspace #1.2 \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t } }
 spacingSecondLine = #1.9  % tuned by eye against the first line
 repeatSignY = #-20  % the middle of A's second system, in staff spaces below its top staff
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
   \tempo 2 = 100
+  \once \override Score.TextMark.break-align-symbols = #'(left-edge)
+  \once \override Score.TextMark.outside-staff-priority = ##f
+  \once \override Score.TextMark.layer = #-5
+  % no size, so it takes no room: its right edge 1.6 staff spaces before the staves
+  \tweak X-offset #0 \tweak Y-offset #repeatSignY \textMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
+    \translate #'(-1.6 . 0) \general-align #X #RIGHT \bigRepeatOpen
   s1*4 \numRepeats "3×" \break
   % bar numbers as in the written-out form: the first line is bars 1-4 three times
   \set Score.currentBarNumber = #13

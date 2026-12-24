@@ -47,8 +47,7 @@ nameHighB = \markup \center-column { "Trumpet" "Winds" }
       (/ (* 17 1/4 25.4) 72.27)))
 % A's first system has the big opening repeat sign between its names and staves
 repeatOpenRoom = #8  % staff spaces: the sign and the gaps either side of it
-indentA = #(names-indent-mm (cons nameSnA (+ 1.2 repeatOpenRoom)) (cons nameTbnA (+ 1.2 repeatOpenRoom)) (cons nameWwA (+ 1.2 repeatOpenRoom))
-                            (cons nameTptA (+ 2.6 repeatOpenRoom)) (cons nameTbaA (+ 2.6 repeatOpenRoom)))
+indentA = #(names-indent-mm (cons nameWwA (+ 2.6 repeatOpenRoom)))  % the widest name; 2.6: the brace and a gap
 indentB = #(names-indent-mm (cons nameHighB 2))
 shortIndentB = #(names-indent-mm (cons "Tbn" 2.6) (cons "Tba" 2.6))
 indentC = #(names-indent-mm (cons "All" 2.6))

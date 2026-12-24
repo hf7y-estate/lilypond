@@ -90,10 +90,16 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
         \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
     \layout { \cueLayout } }
 % the trombone lead (Zach, Dec 24; concert A minor as given, printed values):
-% A1's last three bars: E sliding to the G and on to the A. (Asked as
-% "g2.\glissandoSkip a4": LilyPond 2.24 has no such command, and its
-% NoteHead.glissando-skip only matters on hidden notes; the line E-G-A it is.)
-tbnLead = { R1 | e1\glissando | g2.\glissando a4 | }
+% A1's last three bars, R1 | e1 | fis2. gis4, one zigzag glissando straight
+% from the E to the G-sharp; the F-sharp sits on the line in its own voice,
+% whited out above it (NoteHead/Dots whiteout, layer over the Glissando)
+tbnLead = { R1 |
+  << { \override Glissando.style = #'zigzag e1\glissando | s2. gis4 | }
+     \new Voice \with { \override NoteHead.whiteout = ##t \override NoteHead.layer = #3
+                        \override Dots.whiteout = ##t \override Dots.layer = #3
+                        \override Accidental.whiteout = ##t \override Accidental.layer = #3
+                        \override Stem.layer = #3 }
+       { s1 | fis2. s4 | } >> }
 % A1 as cueSnare, with the trombone lead under its last three bars at full
 % size, as \cueTromboneLead does for the winds (the trombone part)
 cueSnareLead = \score { \new StaffGroup \with { \omit SystemStartBracket } <<

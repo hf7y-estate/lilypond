@@ -641,6 +641,7 @@ spencerPrintLayout = \layout { indent = 0 short-indent = 0
       \override Accidental.whiteout = #3 \override Accidental.whiteout-style = #'outline \override Accidental.layer = #-1
       \override Rest.whiteout = #3 \override Rest.whiteout-style = #'outline \override Rest.layer = #-1
       \override MultiMeasureRest.whiteout = #3 \override MultiMeasureRest.whiteout-style = #'outline \override MultiMeasureRest.layer = #-1
+      \override NoteHead.whiteout = #3 \override NoteHead.whiteout-style = #'outline \override NoteHead.layer = #-1
       \override Dots.whiteout = #3 \override Dots.whiteout-style = #'outline \override Dots.layer = #-1
       \override Beam.whiteout = #3 \override Beam.whiteout-style = #'outline \override Beam.layer = #-1
       \override Flag.whiteout = #3 \override Flag.whiteout-style = #'outline \override Flag.layer = #-1

@@ -15,7 +15,7 @@ Status: Spencer's version is cleaned up and in cut time. Sent to Spencer 2026-12
 
 ## Rebuild
 
-`./spencer.sh build` (PDFs and MIDI), `./spencer.sh mp3` (adds the audio), `./spencer.sh watch C` (rebuild and replay on save). See `OFFLINE.md`.
+`./spencer.sh build` (PDFs and MIDI), `./spencer.sh book` (`Propreantepenultimatum_Spencer_Book.pdf`: the short score, then every part; one LilyPond per book in parallel, picked by `SPENCER_BOOK`, stitched with `pdfunite`, about 10 s against 23 s for `build` + `parts`), `./spencer.sh mp3` (adds the audio), `./spencer.sh watch C` (rebuild and replay on save). See `OFFLINE.md`.
 
 `eris/build.sh` builds only `*_Parts.ly`. The Spencer score isn't part of it.
 

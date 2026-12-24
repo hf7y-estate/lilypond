@@ -7,6 +7,8 @@
 #   ./spencer.sh mp3            build, then write Propreantepenultimatum_Spencer.mp3
 #   ./spencer.sh parts          engrave the parts: Propreantepenultimatum_Spencer_Parts-<part>.pdf
 #   ./spencer.sh bars           list the sections with their bars and start times
+#   ./spencer.sh book           short score + every part in one PDF: Propreantepenultimatum_Spencer_Book.pdf
+#                               (each book its own LilyPond, in parallel, stitched with pdfunite)
 #
 # FROM: a section (a1-a5 = the first A's passes, as in the cue list; B, C, A2nd, B2nd, C2nd),
 # a full-score bar number (b120), or seconds (95). Default: the start.
@@ -102,6 +104,29 @@ case "${1:-play}" in
       grep -E -A3 'error' "$log" >&2 || tail -20 "$log" >&2; echo "spencer.sh: parts failed (log: $log)" >&2; exit 1
     fi
     ls "$here"/Propreantepenultimatum_Spencer_Parts-*.pdf | xargs -n1 basename ;;
+  book)
+    # one LilyPond per book, all at once; SPENCER_BOOK picks the book (see the .ily)
+    out="$cache/book"; mkdir -p "$out"
+    parts=(Ww-1 Ww-2 Ww-3 Tpt-1 Tpt-2 Tbn Tuba Perc)
+    pids=(); names=()
+    (cd "$here" && SPENCER_BOOK=- lilypond -I .. -o "$out/score" "$src") >"$out/score.log" 2>&1 &
+    pids+=($!); names+=(score)
+    for p in "${parts[@]}"; do
+      (cd "$here" && SPENCER_BOOK="$p" lilypond -I .. -o "$out/parts" "$here/Propreantepenultimatum_Spencer_Parts.ly") >"$out/$p.log" 2>&1 &
+      pids+=($!); names+=("$p")
+    done
+    fail=0
+    for i in "${!pids[@]}"; do
+      if ! wait "${pids[$i]}" || grep -q 'error:' "$out/${names[$i]}.log"; then
+        grep -E -A3 'error' "$out/${names[$i]}.log" >&2 || tail -20 "$out/${names[$i]}.log" >&2
+        echo "spencer.sh: ${names[$i]} failed (log: $out/${names[$i]}.log)" >&2; fail=1
+      fi
+    done
+    [ "$fail" = 0 ] || exit 1
+    pdfs=("$out/score.pdf"); for p in "${parts[@]}"; do pdfs+=("$out/parts-$p.pdf"); done
+    pdfunite "${pdfs[@]}" "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp"
+    mv "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp" "$here/Propreantepenultimatum_Spencer_Book.pdf"
+    echo "wrote Propreantepenultimatum_Spencer_Book.pdf" ;;
   mp3) build && render && lame --quiet -V2 "$wav" "$here/Propreantepenultimatum_Spencer.mp3" && echo "wrote Propreantepenultimatum_Spencer.mp3" ;;
   play) build && render && play "${2:-0}" ;;
   watch)
@@ -118,5 +143,5 @@ case "${1:-play}" in
       fi
       sleep 1
     done ;;
-  *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

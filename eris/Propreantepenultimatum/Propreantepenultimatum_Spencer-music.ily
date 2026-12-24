@@ -18,15 +18,18 @@
 % G -> high floor tom; cymbal C-sharp -> crash, B-flat -> open hi-hat,
 % F-sharp -> closed hi-hat.
 \include "../Global.ly"
+% cautionary accidentals (Zach, Dec 24): an accidental from the bar before is
+% cancelled in parentheses, as are other octaves' (there is no key signature).
+% Set here, before any \layout is defined, so every score, part and cue has it.
+\layout { \context { \Score \accidentalStyle modern-cautionary } }
 
-% ---- concert key: Spencer's D moved down a major third to B-flat --------------
+% ---- concert key: Spencer's D moved down a fourth to A minor --------------------
 % Every pitched line below is written in Spencer's D (the comments name his
-% pitches) and wrapped in \concert, which sounds it in B-flat. The respelling
-% (C-flat -> B, B-double-flat -> A, E-sharp -> F; the LilyPond manual's
-% naturalize, as z/natural-transpose.ily) runs on every score's music after
-% each page's own transposition (toplevel-music-functions), so a written
-% trumpet or sax note is spelled from its own pitch: concert C-flat prints B
-% on a concert page, D-flat for the trumpets, A-flat for the alto.
+% pitches) and wrapped in \concert, which sounds it in A (Zach, Dec 24: A
+% minor; it was B-flat before). The respelling (C-flat -> B, B-double-flat ->
+% A, E-sharp -> F; the LilyPond manual's naturalize, as z/natural-transpose.ily)
+% runs on every score's music after each page's own transposition
+% (toplevel-music-functions), so each page is spelled from its own pitches.
 % Drums are not moved (their pitches are drum codes: spencerDrums).
 #(define (naturalize-pitch p)
    (let ((o (ly:pitch-octave p)) (a (* 4 (ly:pitch-alteration p))) (n (ly:pitch-notename p)))
@@ -44,7 +47,7 @@
      (if (ly:pitch? p) (ly:music-set-property! m 'pitch (naturalize-pitch p)))
      m))
 concertFrom = #(ly:make-pitch -1 1 0)   % d
-concertTo = #(ly:make-pitch -2 6 -1/2)  % b-flat below (bes,): a major third down
+concertTo = #(ly:make-pitch -2 5 0)  % a below (a,): a fourth down
 concert = #(define-music-function (m) (ly:music?)
   (ly:music-transpose (ly:music-deep-copy m) (ly:pitch-diff concertTo concertFrom)))
 #(set! toplevel-music-functions (append toplevel-music-functions (list naturalize)))
@@ -165,7 +168,15 @@ spencer-tbn-B-played = { \spencer-tbn-B-one \spencer-tbn-B-fill \spencer-tbn-B-t
 
 % tuba A (score): es8 d4. r2 | es8 d4. r4. d8 | des2 r4 c4 | c4 d8 c c4 d8 c |
 % (no slurs, no tie)
-spencer-tuba-A = \concert {
+% the tubas split into octaves in A: each note with its octave above (two players)
+octaves = #(define-music-function (m) (ly:music?)
+  (music-map (lambda (x)
+    (if (music-is-of-type? x 'note-event)
+        (let ((hi (ly:music-deep-copy x)))
+          (ly:music-set-property! hi 'pitch (ly:pitch-transpose (ly:music-property x 'pitch) (ly:make-pitch 1 0 0)))
+          (make-event-chord (list x hi)))
+        x)) m))
+spencer-tuba-A = \octaves \concert {
   \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 | }
   ees,16 d,8. r4 ees,16 d,8. r8. d,16 | des,4 r8 c,8 |
 }

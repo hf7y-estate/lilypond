@@ -8,7 +8,7 @@
 #   ./spencer.sh mp3            build, then write Propreantepenultimatum_Spencer.mp3
 #   ./spencer.sh parts          engrave the parts: Propreantepenultimatum_Spencer_Parts-<part>.ly -> .pdf
 #   ./spencer.sh bars           list the sections with their bars and start times
-#   ./spencer.sh book           short score + every part in one PDF: Propreantepenultimatum_Spencer_Book.pdf
+#   ./spencer.sh book           short score + every part in one PDF (book_order): Propreantepenultimatum_Spencer_Book.pdf
 #                               (only the files changed since the last book, in parallel, stitched with pdfunite),
 #                               then the archive
 #   ./spencer.sh archive        refresh the Project Archive copy: short score, audio-links PDF, mp3, clips
@@ -27,6 +27,10 @@ cache="${XDG_CACHE_HOME:-$HOME/.cache}/eris-render"
 wav="$cache/spencer.wav"
 mkdir -p "$cache"
 parts=(Ww Fl Cl ASx Tpt Tpt1 Tpt2 Tbn Tuba Perc)
+# the book after the short score: the parts in order of appearance in A (drums
+# A1, trombone A2, winds A3, trumpet 2 A4, trumpet 1 and tuba A5), then the
+# winds' single-player parts (Ww 1-3) and the trumpets' section part
+book_order=(Perc Tbn Ww Tpt2 Tpt1 Tuba ASx Cl Fl Tpt)
 
 build() {  # SPENCER_BOOK=- : the short score and MIDI only; "" : every book
   local log="$cache/lilypond.log"
@@ -173,7 +177,7 @@ case "${1:-play}" in
       fi
     done
     [ "$fail" = 0 ] || exit 1
-    pdfs=("$out/score.pdf"); for p in "${parts[@]}"; do pdfs+=("$out/parts-$p.pdf"); done
+    pdfs=("$out/score.pdf"); for p in "${book_order[@]}"; do pdfs+=("$out/parts-$p.pdf"); done
     pdfunite "${pdfs[@]}" "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp"
     mv "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp" "$here/Propreantepenultimatum_Spencer_Book.pdf"
     echo "wrote Propreantepenultimatum_Spencer_Book.pdf (rebuilt: ${names[*]:-nothing})"

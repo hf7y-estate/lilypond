@@ -16,8 +16,7 @@
 \include "Propreantepenultimatum_Spencer-music.ily"
 #(set-global-staff-size 20)  % the .ily sets 17 for the short score
 
-\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato"
-          subtitle = \markup \fontsize #-6 "Form: A B C A B C" }
+\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato" }
 
 \paper {
   % Global.ly's page headers without its "2026" watermark (as in the short score)
@@ -103,7 +102,7 @@ partLayout = \layout {
 
 % ---- winds: A in its own 6/8 (one 6/8 bar = two of the band's 2/2 bars) --------
 partWindsA = #(define-music-function (p) (integer?)
-  #{ \tempo \markup { \concat { \general-align #Y #DOWN \note {4.} #UP " = 50" } \normal-text \small "(a 6/8 bar = two 2/2 bars)" }
+  #{ \tempo \markup { \concat { \general-align #Y #DOWN \note {4.} #UP " = 50" } }
      \partMark "a1" \partTacetSix \partMark "a2" \partTacetSix
      \windsPass #p 3 \windsPass #p 4 \windsPass #p 5 #})
 partWindsB = { \tempo 2 = 100 \partMark "B" \B-winds }
@@ -116,6 +115,80 @@ partTptTwoA = {
   \partMark "a1" \partTacetSix \partMark "a2" \partTacetSix \partMark "a3" \partTacetSix
   \tptTwoPass 4 \tptTwoPass 5 }
 partTptTwo = { \repeat unfold 2 { \partTptTwoA \tempo 2 = 100 \partMark "B" \B-tptTwo \tempo 2 = 100 \partMark "C" \C-tptTwo } \bar "|." }
+
+% ---- Winds: one part for all three players, in the top half of a page -------
+% A in 6/8 over a trombone and a snare cue (their 2/2 bars as 4:3 in 6/8); B in
+% 2/2 over a trombone cue; C the two treble lines. Who plays which pass comes
+% from spencer-a-plays, who plays which time of the entry pass from winds-entries.
+% the chord notes of several players (low = 1), as \windsPlayer does for one
+windsPlayers = #(define-music-function (players m) (list? ly:music?)
+  (music-map
+    (lambda (x)
+      (if (music-is-of-type? x 'event-chord)
+          (let* ((els (ly:music-property x 'elements))
+                 (notes (sort (filter (lambda (e) (music-is-of-type? e 'note-event)) els)
+                              (lambda (a b) (ly:pitch<? (ly:music-property a 'pitch)
+                                                        (ly:music-property b 'pitch)))))
+                 (rest (filter (lambda (e) (not (music-is-of-type? e 'note-event))) els))
+                 (idx (sort (delete-duplicates (map (lambda (p) (winds-note-index p (length notes))) players)) <)))
+            (if (null? notes) x
+                (begin (ly:music-set-property! x 'elements (append (map (lambda (i) (list-ref notes i)) idx) rest)) x)))
+          x))
+    (ly:music-deep-copy #{ \chordRepeats $m #})))
+% the players in at time k of the entry pass
+#(define (winds-in-at k) (map car (filter (lambda (r) (memv k (cdr r))) winds-entries)))
+#(define winds-later-passes (cdr (a-passes 'winds)))
+passMark = #(define-music-function (txt) (string?) #{ \textMark \markup \bold #txt #})
+% one 2/2 cue in 6/8: Spencer's half bar (two of the band's 2/2 bars) is a dotted quarter
+cueSix = #(define-music-function (m) (ly:music?) #{ \tuplet 4/3 4. { $m } #})
+partWwA = {
+  \time 6/8 \tempo \markup { \concat { \general-align #Y #DOWN \note {4.} #UP " = 50" } }
+  \mark \markup \box \bold "A"
+  \passMark #(number->string (car (a-passes 'winds)))
+  #(make-sequential-music (map (lambda (k) #{ \windsPlayers #(winds-in-at k) \winds-body #}) '(1 2 3)))
+  \keepWithTag #'part \windsTail \bar "||"
+  \time 6/8
+  \passMark #(string-join (map number->string winds-later-passes) " ")
+  \repeat volta #(length winds-later-passes) { \repeat volta 3 { \winds-body } \keepWithTag #'part \windsTail }
+}
+cueTbnA = {
+  \cueSix \unfoldRepeats \spencer-tbn-A
+  \repeat volta #(length winds-later-passes) { \cueSix \spencer-tbn-A }
+}
+cueSnareA = \spencerDrums {
+  \cueSix \unfoldRepeats \spencer-snare-A
+  \repeat volta #(length winds-later-passes) { \cueSix \spencer-snare-A }
+}
+cueStaff = \with { \magnifyStaff #2/3 \omit TupletBracket \omit TupletNumber }
+wwLayout = \layout {
+  indent = 0 short-indent = 5\mm
+  \context { \Score
+    \override RehearsalMark.self-alignment-X = #LEFT
+    endRepeatBarType = #":|." startRepeatBarType = #".|:" doubleRepeatBarType = #":|.|:" }
+  \context { \Staff \override InstrumentName.font-size = #-2 }
+  % long notes are split at the bar lines and tied
+  \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
+    \remove Rest_engraver \consists Completion_rest_engraver }
+}
+partPaper = \paper { #(set-paper-size "letter") ragged-bottom = ##t ragged-last-bottom = ##t }
+\book { \paper { \partPaper } \bookOutputSuffix "Ww" \header { instrument = "Winds" }
+  \score { <<
+      \new Staff { \clef treble \key d \minor \partWwA }
+      \new Staff \with { \cueStaff shortInstrumentName = "Tbn" instrumentName = "Tbn" }
+        { \clef bass \key d \minor \time 6/8 \cueTbnA }
+      \new DrumStaff \with { \cueStaff shortInstrumentName = "S.D." instrumentName = "S.D."
+          drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+        { \time 6/8 \cueSnareA }
+    >> \layout { \wwLayout } }
+  \score { <<
+      \new Staff { \clef treble \key d \minor \tempo 2 = 100 \mark \markup \box \bold "B" \B-winds \bar "||" }
+      \new Staff \with { \cueStaff instrumentName = "Tbn" shortInstrumentName = "Tbn" }
+        { \clef bass \key d \minor \cut \spencer-tbn-B }
+    >> \layout { \wwLayout } }
+  \score { \new Staff { \clef treble \key d \minor \mark \markup \box \bold "C"
+        << \cut \spencer-tpt-one-C \\ \cut \spencer-tpt-two-C >> \bar "|." }
+    \layout { \wwLayout } }
+}
 
 % ---- trumpets: fingerings only, at a height that follows the pitch ------------
 % B-flat trumpet, written pitch. No note heads, stems, beams or staff lines:
@@ -152,26 +225,59 @@ valveStaff = \with {
   \override VerticalAxisGroup.default-staff-staff-spacing = #'((basic-distance . 14) (padding . 3))
 }
 valveLayout = \layout { \partLayout }
-valveKey = \markup \small \column {
-  \line { \bold "Valves only:" each number is the valve combination (0 = open), written B♭ trumpet. }
-  \line { Higher on the page = higher note. }
+
+% ---- Trumpets: one part for both, valve numbers, in the top half of a page --
+% A: Trumpet 2 in 6/8 (Ww 1's line) over Trumpet 1 in 2/2, one 6/8 bar over two
+% 2/2 bars, then trombone and snare cues; B: both, over a trombone cue; C: both.
+% The passes each plays come from spencer-a-plays.
+#(define tpt-a-passes (a-passes 'tptTwo))  % the passes the A block covers
+passNums = #(define-music-function (key) (symbol?)
+  #{ <>^\markup \bold #(string-join (map number->string (a-passes key)) " ") #})
+% a row of valve numbers centred on its own notes: height still follows pitch,
+% but each row stays round its own bar lines
+valveRow = #(define-music-function (m) (ly:music?)
+  (let* ((ps (map (lambda (e) (ly:pitch-semitones (ly:music-property e 'pitch)))
+                  (extract-typed-music m 'note-event)))
+         (c (if (null? ps) 12 (round (/ (apply + ps) (length ps))))))
+    #{ \override NoteHead.Y-offset = #(lambda (g) (* 1/2 (- (tpt-semis g) c))) $m #}))
+tptValveStaff = \with { \valveStaff
+  \override VerticalAxisGroup.default-staff-staff-spacing = #'((basic-distance . 12) (padding . 5)) }
+% the 6/8 staff's half-way bar lines hidden (one 6/8 bar = two 2/2 bars)
+tptSixBars = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f s1 } s1 }  % folded: the 3x body (two 6/8 bars), then the tail (6/8 + 3/8)
+partTptA = \score { <<
+    \new Staff \with { \tptValveStaff instrumentName = "Tpt 2"
+        \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 14) (padding . 5)) }
+      << \tptSixBars
+         \valveRow \transpose bes c' { \time 2/2 \mark \markup \box \bold "A" \passNums #'tptTwo
+           \tptSix { \repeat volta #(length tpt-a-passes)
+             { \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'score \windsPlayer 1 \windsTail } } } >>
+    \new Staff \with { \tptValveStaff instrumentName = "Tpt 1" }
+      \valveRow \transpose bes c' { \passNums #'tptOne \repeat volta #(length tpt-a-passes) { \cut \spencer-tpt-one-A } }
+    \new Staff \with { \cueStaff instrumentName = "Tbn" }
+      { \clef bass \key d \minor \repeat volta #(length tpt-a-passes) { \cut \spencer-tbn-A } }
+    \new DrumStaff \with { \cueStaff instrumentName = "S.D."
+        drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
+      { \repeat volta #(length tpt-a-passes) { \cut \spencerDrums \spencer-snare-A } }
+  >> \layout { \wwLayout \context { \Score \override TextMark.font-size = #-1 } } }
+\book { \paper { \partPaper } \bookOutputSuffix "Tpt" \header { instrument = "Trumpets (B♭)" }
+  \partTptA
+  \score { <<
+      \new Staff \with { \tptValveStaff instrumentName = "Tpt 2" }
+        \valveRow \transpose bes c' { \tempo 2 = 100 \mark \markup \box \bold "B" \B-tptTwo \bar "||" }
+      \new Staff \with { \tptValveStaff instrumentName = "Tpt 1" }
+        \valveRow \transpose bes c' { \cut \spencer-tpt-one-B }
+      \new Staff \with { \cueStaff instrumentName = "Tbn" }
+        { \clef bass \key d \minor \cut \spencer-tbn-B }
+    >> \layout { \wwLayout } }
+  \score { <<
+      \new Staff \with { \tptValveStaff instrumentName = "Tpt 2" }
+        \valveRow \transpose bes c' { \mark \markup \box \bold "C" \C-tptTwo \bar "|." }
+      \new Staff \with { \tptValveStaff instrumentName = "Tpt 1" }
+        \valveRow \transpose bes c' { \cut \spencer-tpt-one-C }
+    >> \layout { \wwLayout } }
 }
 
 % ---- the books -------------------------------------------------------------------
-\book { \bookOutputSuffix "Ww-1" \header { instrument = "Winds 1" }
-  \score { \new Staff { \clef treble \key d \minor \part \partWinds 1 } \layout { \partLayout } } }
-\book { \bookOutputSuffix "Ww-2" \header { instrument = "Winds 2" }
-  \score { \new Staff { \clef treble \key d \minor \part \partWinds 2 } \layout { \partLayout } } }
-\book { \bookOutputSuffix "Ww-3" \header { instrument = "Winds 3" }
-  \score { \new Staff { \clef treble \key d \minor \part \partWinds 3 } \layout { \partLayout } } }
-\book { \bookOutputSuffix "Tpt-1" \header { instrument = "Trumpet 1 (B♭)" }
-  \markup \valveKey
-  \score { \new Staff \with \valveStaff { \part \transpose bes c' { \tempo 2 = 100 \form-tptOne \bar "|." } }
-    \layout { \valveLayout } } }
-\book { \bookOutputSuffix "Tpt-2" \header { instrument = "Trumpet 2 (B♭)" }
-  \markup \valveKey
-  \score { \new Staff \with \valveStaff { \part \transpose bes c' \partTptTwo }
-    \layout { \valveLayout } } }
 \book { \bookOutputSuffix "Tbn" \header { instrument = "Trombone" }
   \score { \new Staff { \clef bass \key d \minor \tempo 2 = 100 \part \form-tbn \bar "|." } \layout { \partLayout } } }
 \book { \bookOutputSuffix "Tuba" \header { instrument = "Tuba" }

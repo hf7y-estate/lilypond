@@ -166,8 +166,10 @@ spencer-tbn-B = { \spencer-tbn-B-one \spencer-tbn-B-two }
 spencer-tbn-B-fill = \concert { d2 f2 | g4 gis4 | \time 2/4 a4 \time 2/2 | }
 spencer-tbn-B-played = { \spencer-tbn-B-one \spencer-tbn-B-fill \spencer-tbn-B-two-low }
 
-% tuba A (score): es8 d4. r2 | es8 d4. r4. d8 | des2 r4 c4 | c4 d8 c c4 d8 c |
-% (no slurs, no tie)
+% tuba A (score): es8 d4. r2 | es8 d4. r4. d8 | c2 r4 c4 | c4 des8 c c4 des8 c |
+% (no slurs, no tie); the tail (A's last three bars) the same bars 1-3.
+% Zach, Dec 24, in concert A: bes8 a4. r2 | bes8 a4. r4. a8 | g2 r4 g4 | g4 aes8 g g4 aes8 g |
+% (was des2 in bar 3 and d8 in bar 4)
 % the tubas split into octaves in A: each note with its octave above (two players)
 octaves = #(define-music-function (m) (ly:music?)
   (music-map (lambda (x)
@@ -177,8 +179,8 @@ octaves = #(define-music-function (m) (ly:music?)
           (make-event-chord (list x hi)))
         x)) m))
 spencer-tuba-A = \octaves \concert {
-  \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 | }
-  ees,16 d,8. r4 ees,16 d,8. r8. d,16 | des,4 r8 c,8 |
+  \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 c,8 des,16 c, c,8 des,16 c,16 | }
+  ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 |
 }
 
 spencer-tuba-B = \concert {

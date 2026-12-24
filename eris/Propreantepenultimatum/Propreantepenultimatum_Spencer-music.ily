@@ -400,11 +400,11 @@ wwOnly = #(define-music-function (n m) (integer? ly:music?)
                                             (ly:music-property chord 'elements))) 'duration)))
      (make-music 'RestEvent 'duration d 'articulations rest-els)))
 % Zach, Dec 24 (later): Ww 2 r8 c c | f8 e f | r8 fis d16 c; Ww 3 (flute)
-% r8 g g | r8 gis gis | r8 a b16 cis (in the flute's octave, g''). Ww 2's f on bar 2's downbeat,
+% r8 g g | r8 gis gis | r8 a b16 cis (Dec 24: an octave down, g'). Ww 2's f on bar 2's downbeat,
 % where the others rest, is \wwOnly 2: the others' lines rest there.
 winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
-  r8[ <a c' g''> <a c' g''>] | <\wwOnly 2 f'>8[ <a e' gis''> <a f' gis''>] |
-  r8[ <des' fis' a''> <bes d' b''>16 <a c' cis'''>] |
+  r8[ <a c' g'> <a c' g'>] | <\wwOnly 2 f'>8[ <a e' gis'> <a f' gis'>] |
+  r8[ <des' fis' a'> <bes d' b'>16 <a c' cis''>] |
 }
 windsTail = \concert {
   r8[ <f' g''> <g' a''>] | r[ <g' a''> <bes' c'''>] |  % top (Ww 3, flute): above the staff

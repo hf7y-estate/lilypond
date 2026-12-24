@@ -3,13 +3,10 @@
 \include "Propreantepenultimatum_Spencer_Parts.ily"
 \include "Propreantepenultimatum_Spencer_Winds.ily"  % the cue scores
 
-% tuba B: after the cue (cueTptOneB, which carries the B box), Spencer's bars 11-16 as a 3x loop (bar 11
-% and the first half of 12), ending 1-2 the 2/4 bar, ending 3 bar 16's closing figure
-tubaB = #(let ((bars (source-bars spencer-tuba-B)))
-  #{ \repeat volta 3 { \dbl { $(list-ref bars 3) $(list-ref bars 4) } }
-     \alternative {
-       \volta 1,2 { \once \override Score.VoltaBracket.text = \markup \number "1.–2." \dbl $(list-ref bars 5) }
-       \volta 3 { \dbl $(list-ref bars 11) } } #})
+% tuba B: after the cue (cueTptOneB, which carries the B box), Spencer's bars 11-16
+% written out (Dec 24: bar 12 lost its 2/4 bar and 14 is whole, so the old 3x
+% loop no longer fits), lines broken at the phrase ends
+tubaB = \dbl $(seam-breaks (cdddr (source-bars spencer-tuba-B)))
 % tuba A: a5 only, so A is played once, after a cue of trumpet 2's A4
 \book { \paper { \partPaper } \header { instrument = "Tuba" }
   \cueTptTwoA c'

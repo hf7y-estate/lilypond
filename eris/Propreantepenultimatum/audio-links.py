@@ -5,7 +5,7 @@
 # folder "Propreantepenultimatum audio" (shared with Spencer, view only).
 # Badge positions are read off the short score itself (pdftotext -bbox): the pass
 # numbers 1-5 in A's names, the A watermark, and B's and C's first bar numbers
-# (66, 82; the B and C letters are not in the text layer). Durations from the clips.
+# (66, 81; the B and C letters are not in the text layer). Durations from the clips.
 import sys, io, re, subprocess
 from pypdf import PdfReader, PdfWriter
 from pypdf.annotations import Link
@@ -47,7 +47,7 @@ clip = lambda n: "%s/Propreantepenultimatum-%s.mp3" % (clips, n)
 wA = first(lambda w: w[0] == "A" and w[3] - w[1] > 50)          # the A watermark
 num = [first(lambda w, n=n: w[0] == str(n) and w[1] < 100 and w[2] < wA[4] + 60) for n in range(1, 6)]
 drums = first(lambda w: w[0] == "Drums")
-b76 = first(lambda w: w[0] == "66"); b92 = first(lambda w: w[0] == "82")  # (names kept from 76, 92)
+b76 = first(lambda w: w[0] == "66"); b92 = first(lambda w: w[0] == "81")  # (names kept from 76, 92)
 # (clip, x, y-from-top of badge centre, label, extra link rect (x0, top0, x1, top1) or None)
 badges = [
     ("full", 24, 22, "play the whole piece (%s)" % mmss(full), None),

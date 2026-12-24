@@ -187,9 +187,9 @@ spencer-form-print-B-one = {
   \sectionWatermark "B" #indentB
   \set Score.currentBarNumber = #66  % B's first bar in the form (after A's 65)
   % B: high and low trade blocks, one system each; the first three end in a 2/4 bar (Spencer's half bars); the last ends on A bar 4's tuba figure
-  s1*3 s2 \break s1*3 s2
+  s1*3 s2 \break s1*3
 }
-spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #74 s1*3 s2 \break s1*4 \formMarkEnd #'B #18 }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #73 s1*4 \break s1*4 \formMarkEnd #'B #18 }
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
 % with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).
 % A and B print as two scores, so A's short second line can be ragged.
@@ -229,7 +229,7 @@ spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:
 % winds' d'' with its bes' (the winds there play neither trumpet's note)
 spencer-tpt-two-B-print-two = \concert {
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
-  c''8. bes'16 r8 bes'8 | \time 2/4 <bes' d''>8 q8 \time 2/2 |  % 14
+  c''8. bes'16 r8 bes'8 | <bes' d''>8 q q q |  % 14
   R1 |  % 15
   R1 |  % 16
 }
@@ -306,7 +306,7 @@ spencerPrintLayout = \layout { indent = 0 short-indent = 0
 spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
   \new Staff \concert { \clef treble \time 2/2 \sectionWatermark "C" #indentC
-    \set Score.currentBarNumber = #82  % C's first bar in the form
+    \set Score.currentBarNumber = #81  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }

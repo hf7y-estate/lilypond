@@ -130,9 +130,13 @@ sixToCut = #(define-music-function () ()
              (begin (set! found #t) #t) #f))
        m)
      found))
+#(define (phrase-end? m)  ; holds a \phraseEnd (-music.ily)
+   (let ((found #f))
+     (for-some-music (lambda (x) (if (memq 'phrase-end (ly:music-property x 'tags)) (begin (set! found #t) #t) #f)) m)
+     found))
 #(define (seam-breaks bars)
    (make-sequential-music
-     (append-map (lambda (b) (if (has-two-four? b) (list b) (list b #{ \noBreak #}))) bars)))
+     (append-map (lambda (b) (if (or (has-two-four? b) (phrase-end? b)) (list b) (list b #{ \noBreak #}))) bars)))
 % a repeat written out as plain music (each time its own copy), so one bracket can span it all
 writtenOut = #(define-music-function (m) (ly:music?) (make-sequential-music (flatten-seq m)))
 % B's first bars (Spencer's 9-10: a 2/2 bar, then a 2/2 and a 2/4: the trumpets' high block): the low

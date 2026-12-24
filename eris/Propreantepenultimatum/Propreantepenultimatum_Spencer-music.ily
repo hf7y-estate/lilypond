@@ -59,17 +59,21 @@ spencer-tpt-one-A = \concert {
   d''8 r8 r4 dis''2( | e''4) r4 d''8 ees''16 d'' d''8 ees''16 d''16 |  % score 10-13: d4 r4 r2 | dis1( | e2) r2 | then bar 4
 }
 
+% B (Dec 24): bar 12's 2/4 half (score 73) is dropped; bar 14 is Spencer's whole
+% bar again (score 76, was a 2/2 and a 2/4). \phraseEnd marks where a part may
+% break its line (seam-breaks, the parts file).
+phraseEnd = \tag #'phrase-end <>
 spencer-tpt-one-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   % bars 76-79: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
   % (bars 78 and 86 in the trombone's bar-82 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
   b'8. a'16 r8 aes'8 | \time 2/4 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   R1 |  % 11 (low block)
-  R2 | \time 2/4 R4 \time 2/2 |  % 12 (low block) (a 2/2 and a 2/4 bar)
+  R2 |  % 12 (low block; its 2/4 bar dropped, Dec 24)
 }
 spencer-tpt-one-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8. d''16 r8 ees''8 | \time 2/4 f''8 f''8 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
+  c''8. d''16 r8 ees''8 | f''8 f'' f'' f'' |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4)
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
@@ -81,11 +85,11 @@ spencer-tpt-two-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
   b'8. a'16 r8 aes'8 | \time 2/4 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   R1 |  % 11 (low block)
-  R2 | \time 2/4 R4 \time 2/2 |  % 12 (low block) (a 2/2 and a 2/4 bar)
+  R2 |  % 12 (low block; its 2/4 bar dropped, Dec 24)
 }
 spencer-tpt-two-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8. d''16 r8 ees''8 | \time 2/4 d''8 d''8 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
+  c''8. d''16 r8 ees''8 | d''8 d'' d'' d'' |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4)
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
@@ -95,7 +99,7 @@ spencer-tpt-two-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
 % The trumpets and the winds play them; the short score's B still prints the
 % high blocks only (spencer-tpt-*-B-one/-two).
 % the first low block in the winds' rhythm (score: d1~ d2 r2 | d1( | fis4) r4), at Zach's word
-spencer-B-fill-one = \concert { d'2~ d'4 r4 | d'2( | \time 2/4 fis'8) r8 \time 2/2 | }
+spencer-B-fill-one = \concert { d'2~ d'4 r4 | d'2 | }  % (its 2/4 bar, fis, dropped Dec 24)
 spencer-tpt-one-B-fill-one = \spencer-B-fill-one
 spencer-tpt-one-B-fill-two = \concert { ees''2~ ees''2~ | ees''4 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
 spencer-tpt-two-B-fill-one = \spencer-B-fill-one
@@ -121,11 +125,11 @@ spencer-tpt-two-B-high-one = \concert {
   c''4 c''4 d''4 r8 c''8 |  % 9 (bar 76: c2 c2)
   b'8. a'16 r8 aes'8 | \time 2/4 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10
   R1 |  % 11
-  R2 | \time 2/4 R4 \time 2/2 |  % 12
+  R2 |  % 12
 }
 spencer-tpt-two-B-high-two = \concert {
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
-  c''8. bes'16 r8 bes'8 | \time 2/4 bes'8 bes'8 \time 2/2 |  % 14 (bar 86: c4. bes8 r4 bes4 | bes4 bes4)
+  c''8. bes'16 r8 bes'8 | bes'8 bes' bes' bes' |  % 14 (c4. bes8 r4 bes4 | bes4 bes4 bes4 bes4)
   R1 |  % 15
   R1 |  % 16
 }
@@ -157,23 +161,23 @@ spencer-tbn-A = \concert {
 spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)
   R2 | \time 2/4 R4 \time 2/2 |  % 10 (high block; a 2/2 and a 2/4 bar)
-  d8 d d d ees4 ees8 ees8 |  % 11 (first bar: four quarters, the bass drum's rhythm)
-  f8. g16 r8 gis8 | \time 2/4 b4 \time 2/2 |  % 12 (f4. g8 r4 gis4 | b2: a 2/2 and a 2/4 bar)
+  d8 d d d | ees4 ees8 ees8 |  % 11 (first bar: four quarters, the bass drum's rhythm)
+  f8. g16 r8 gis8 \phraseEnd |  % 12 (f4. g8 r4 gis4; its 2/4 bar, b2, dropped Dec 24)
 }
 spencer-tbn-B-two-low = \concert {  % source bars 15-16
-  c'8 c' c' c' bes4 a8 g8 |  % 15 (first bar: four quarters, as bar 11)
-  f8. ees16 r8 des8 d8 ees16 d d'8 ees'16 d'16 |  % 16 (Zach, Dec 24, concert: c4. bes8 r4 aes4 | a4 bes8 a a'4 bes8 a; was f4. es8 r4 f4 | c4 d8 c c4 d8 c in D)
+  c'8 c' c' c' | bes4 a8 g8 |  % 15 (first bar: four quarters, as bar 11)
+  f8. ees16 r8 des8 | d8 ees16 d d'8 ees'16 d'16 |  % 16 (Zach, Dec 24, concert: c4. bes8 r4 aes4 | a4 bes8 a a'4 bes8 a; was f4. es8 r4 f4 | c4 d8 c c4 d8 c in D)
 }
 spencer-tbn-B-two = {  % B's systems 3-4 (source bars 13-16)
   R1 |  % 13 (high block)
-  R2 | \time 2/4 R4 \time 2/2 |  % 14 (high block; a 2/2 and a 2/4 bar)
+  R2 | R2 |  % 14 (high block)
   \spencer-tbn-B-two-low
 }
 spencer-tbn-B = { \spencer-tbn-B-one \spencer-tbn-B-two }
 % Spencer's trombone in his bars 13-14 (d2 f2 | g2 gis4 a4), fitted to the cut
 % bar 14 (3/4 here) as the trumpets' fill is: played in the parts and the MIDI;
 % the short score's B still prints the rests (spencer-tbn-B-two)
-spencer-tbn-B-fill = \concert { d2 f2 | g4 gis4 | \time 2/4 a4 \time 2/2 | }
+spencer-tbn-B-fill = \concert { d2 | f2 | g2 | gis4 a4 \phraseEnd | }  % (Dec 24: his whole bar 14)
 spencer-tbn-B-played = { \spencer-tbn-B-one \spencer-tbn-B-fill \spencer-tbn-B-two-low }
 
 % tuba A (score): es8 d4. r2 | es8 d4. r4. d8 | c2 r4 c4 | c4 des8 c c4 des8 c |
@@ -197,11 +201,11 @@ spencer-tuba-A = \octaves \spencer-tuba-A-line
 spencer-tuba-B = \concert {
   R1 |  % 9 (B's first four bars: tuba tacet)
   R2 | \time 2/4 R4 \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
-  d,4 r8 ees,8 d,4 cis,4 |  % 11
-  d,8. ees,16 r8 f,8 | \time 2/4 ees,4 \time 2/2 |  % 12 (Spencer has g, for f,: f, as in 14, so the tuba part's loop shares one ending for its first two times)
-  d,4 r8 ees,8 d,4 cis,4 |  % 13
-  d,8. ees,16 r8 f,8 | \time 2/4 ees,4 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
-  d,4 r8 ees,8 d,4 cis,4 |  % 15
+  d,4 r8 ees,8 | d,4 cis,4 |  % 11
+  d,8. ees,16 r8 f,8 \phraseEnd |  % 12 (Spencer has g, for f,; its 2/4 bar dropped Dec 24)
+  d,4 r8 ees,8 | d,4 cis,4 |  % 13
+  d,8. ees,16 r8 f,8 | ees,4 d,4 \phraseEnd |  % 14 (Dec 24: Spencer's whole bar)
+  d,4 r8 ees,8 | d,4 cis,4 |  % 15
   d,8. ees,16 r8 f,8 | c,8 d,16 c, c,8 d,16 c,16 |  % 16 (c4 d8 c c4 d8 c, as A bar 4)
 }
 
@@ -217,9 +221,9 @@ spencer-cym-B = {
   R1 |  % 9
   R2 | \time 2/4 R4 \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   R1 |  % 11
-  R2 | \time 2/4 R4 \time 2/2 |  % 12 (a 2/2 and a 2/4 bar)
+  R2 |  % 12
   R1 |  % 13
-  R2 | \time 2/4 R4 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
+  R2 | R2 |  % 14
   R1 |  % 15
   R1 |  % 16
 }
@@ -235,9 +239,9 @@ spencer-snare-B = {
   R1 |  % 9 (B's first four bars: drums tacet)
   R2 | \time 2/4 R4 \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   r4 e,4 r4 e,8 e,8 |  % 11
-  r8. e,16 r8 e,8 | \time 2/4 r8 e,16 d,16 \time 2/2 |  % 12 (a 2/2 and a 2/4 bar)
+  r8. e,16 r8 e,8 |  % 12
   r4 e,4 r4 e,8 e,8 |  % 13
-  r8. e,16 r8 e,8 | \time 2/4 r8 e,16 d,16 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
+  r8. e,16 r8 e,8 | r8 e,16 d,16 e,8 e,8 |  % 14 (Spencer's whole bar)
   r4 e,4 r4 e,8 e,8 |  % 15
   r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 16 (bar 91: sn4 sn8 sn sn4 sn8 sn8)
 }
@@ -256,9 +260,9 @@ spencer-kick-B = {
   R1 |  % B's first four bars: drums tacet
   R2 | \time 2/4 R4 \time 2/2 |  % a 2/2 and a 2/4 bar
   f,8 f, f, f, f,4 f,4 |
-  f,8. f,16 r8 f,8 | \time 2/4 f,4 \time 2/2 |  % a 2/2 and a 2/4 bar
+  f,8. f,16 r8 f,8 |  % 12
   f,8 f, f, f, f,4 f,4 |
-  f,8. f,16 r8 f,8 | \time 2/4 f,4 \time 2/2 |  % a 2/2 and a 2/4 bar
+  f,8. f,16 r8 f,8 | f,4 f,4 |  % 14 (with the tuba)
   f,8 f, f, f, f,4 f,4 |
   f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % bar 91: 4 8 8 4 8 8
 }
@@ -495,10 +499,10 @@ numberFirstChord = #(define-music-function (m) (ly:music?)
 spencer-tuba-B-print-one = \concert {  % B's systems 1-2
   R1 | R2 | \time 2/4 R4 \time 2/2 |
   d,4 r8 ees,8 d,4 cis,4 |
-  d,8. ees,16 r8 f,8 | \time 2/4 ees,4 \time 2/2 |  % a 2/2 and a 2/4 bar (f,: see spencer-tuba-B)
+  d,8. ees,16 r8 f,8 |  % (f,: see spencer-tuba-B)
 }
 spencer-tuba-B-print-two = \concert {  % B's systems 3-4
-  R1 | R2 | \time 2/4 R4 \time 2/2 |
+  R1 | R2 | R2 |
   d,4 r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % bar 91: c4 d8 c c4 d8 c, as A bar 4
 }
@@ -529,7 +533,7 @@ spencer-form-A = {
   \mark \markup \box \bold "A4" s1*3 \break s1*3 \break s1*3 \break s1*4 \break
   \mark \markup \box \bold "A5" s1*3 \break s1*3 \break s1*3 \break s1*4 \break
 }
-spencer-form-B = { \mark \markup \box \bold "B" s1*3 s2 \break s1*3 s2 \break s1*3 s2 \break s1*4 \break }
+spencer-form-B = { \mark \markup \box \bold "B" s1*3 s2 \break s1*3 \break s1*4 \break s1*4 \break }
 spencer-form-C = { \mark \markup \box \bold "C" \repeat unfold 4 { s1*4 \break } }
 % spencerForm is the order the sections are played in. Change it here and the
 % MIDI, the full score, the parts and the short score's form marks follow.

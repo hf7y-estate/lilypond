@@ -6,10 +6,10 @@
 #   ./spencer.sh play [FROM]    build, render the MIDI to audio, play it in VLC
 #   ./spencer.sh watch [FROM]   rebuild and replay every time the .ly is saved (Ctrl-C stops)
 #   ./spencer.sh mp3            build, then write Propreantepenultimatum_Spencer.mp3
-#   ./spencer.sh parts          engrave the parts: Propreantepenultimatum_Spencer_Parts-<part>.pdf
+#   ./spencer.sh parts          engrave the parts: Propreantepenultimatum_Spencer_Parts-<part>.ly -> .pdf
 #   ./spencer.sh bars           list the sections with their bars and start times
 #   ./spencer.sh book           short score + every part in one PDF: Propreantepenultimatum_Spencer_Book.pdf
-#                               (each book its own LilyPond, in parallel, stitched with pdfunite)
+#                               (only the files changed since the last book, in parallel, stitched with pdfunite)
 #
 # FROM: a section (a1-a5 = the first A's passes, as in the cue list; B, C, A2nd, B2nd, C2nd),
 # a full-score bar number (b120), or seconds (95). Default: the start.
@@ -22,6 +22,7 @@ sf2=/usr/share/sounds/sf2/FluidR3_GM.sf2
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/eris-render"
 wav="$cache/spencer.wav"
 mkdir -p "$cache"
+parts=(Ww Tpt Tbn Tuba Perc)
 
 build() {  # SPENCER_BOOK=- : the short score and MIDI only; "" : every book
   local log="$cache/lilypond.log"
@@ -100,35 +101,48 @@ case "${1:-play}" in
   build) build ;;
   full) SPENCER_BOOK= build ;;
   bars) [ -f "$midi" ] || build; seconds list ;;
-  parts)
-    log="$cache/parts.log"
-    if ! (cd "$here" && lilypond -I .. "$here/Propreantepenultimatum_Spencer_Parts.ly") >"$log" 2>&1 || grep -q 'error:' "$log"; then
-      grep -E -A3 'error' "$log" >&2 || tail -20 "$log" >&2; echo "spencer.sh: parts failed (log: $log)" >&2; exit 1
-    fi
+  parts)  # each part its own file: Propreantepenultimatum_Spencer_Parts-<part>.ly -> .pdf
+    log="$cache/parts.log"; : >"$log"
+    for p in "${parts[@]}"; do
+      if ! (cd "$here" && lilypond -I .. "$here/Propreantepenultimatum_Spencer_Parts-$p.ly") >>"$log" 2>&1 || grep -q 'error:' "$log"; then
+        grep -E -A3 'error' "$log" >&2 || tail -20 "$log" >&2; echo "spencer.sh: $p failed (log: $log)" >&2; exit 1
+      fi
+    done
     ls "$here"/Propreantepenultimatum_Spencer_Parts-*.pdf | xargs -n1 basename ;;
   book)
-    # one LilyPond per book, all at once; SPENCER_BOOK picks the book (see the .ily)
+    # one LilyPond per file, all at once, and only for the files whose sources
+    # changed since their last PDF; pdfunite stitches the score and the parts
     out="$cache/book"; mkdir -p "$out"
-    parts=(Ww Tpt Tbn Tuba Perc)
-    pids=(); names=()
-    (cd "$here" && SPENCER_BOOK=- lilypond -I .. -o "$out/score" "$src") >"$out/score.log" 2>&1 &
-    pids+=($!); names+=(score)
+    music=("$here/Propreantepenultimatum_Spencer-music.ily" "$here/../Global.ly")
+    stale() {  # stale PDF SOURCE...: the PDF is missing or older than a source
+      local pdf=$1; shift; [ -f "$pdf" ] || return 0
+      local f; for f in "$@"; do [ "$f" -nt "$pdf" ] && return 0; done; return 1
+    }
+    pids=(); names=(); pdf_of=()
+    if stale "$out/score.pdf" "$src" "$here/Propreantepenultimatum_Spencer-score.ily" "${music[@]}"; then
+      (cd "$here" && SPENCER_BOOK=- lilypond -I .. -o "$out/score" "$src") >"$out/score.log" 2>&1 &
+      pids+=($!); names+=(score); pdf_of+=("$out/score.pdf")
+    fi
     for p in "${parts[@]}"; do
-      (cd "$here" && SPENCER_BOOK="$p" lilypond -I .. -o "$out/parts" "$here/Propreantepenultimatum_Spencer_Parts.ly") >"$out/$p.log" 2>&1 &
-      pids+=($!); names+=("$p")
+      f="$here/Propreantepenultimatum_Spencer_Parts-$p.ly"
+      if stale "$out/parts-$p.pdf" "$f" "$here/Propreantepenultimatum_Spencer_Parts.ily" "${music[@]}"; then
+        (cd "$here" && lilypond -I .. -o "$out/parts-$p" "$f") >"$out/$p.log" 2>&1 &
+        pids+=($!); names+=("$p"); pdf_of+=("$out/parts-$p.pdf")
+      fi
     done
     fail=0
     for i in "${!pids[@]}"; do
       if ! wait "${pids[$i]}" || grep -q 'error:' "$out/${names[$i]}.log"; then
         grep -E -A3 'error' "$out/${names[$i]}.log" >&2 || tail -20 "$out/${names[$i]}.log" >&2
         echo "spencer.sh: ${names[$i]} failed (log: $out/${names[$i]}.log)" >&2; fail=1
+        mv -f "${pdf_of[$i]}" "${pdf_of[$i]}.failed" 2>/dev/null || true  # so the next book retries it
       fi
     done
     [ "$fail" = 0 ] || exit 1
     pdfs=("$out/score.pdf"); for p in "${parts[@]}"; do pdfs+=("$out/parts-$p.pdf"); done
     pdfunite "${pdfs[@]}" "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp"
     mv "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp" "$here/Propreantepenultimatum_Spencer_Book.pdf"
-    echo "wrote Propreantepenultimatum_Spencer_Book.pdf" ;;
+    echo "wrote Propreantepenultimatum_Spencer_Book.pdf (rebuilt: ${names[*]:-nothing})" ;;
   mp3) build && render && lame --quiet -V2 "$wav" "$here/Propreantepenultimatum_Spencer.mp3" && echo "wrote Propreantepenultimatum_Spencer.mp3" ;;
   play) build && render && play "${2:-0}" ;;
   watch)
@@ -137,7 +151,7 @@ case "${1:-play}" in
     trap 'stop_vlc; exit 0' INT TERM
     last=
     while true; do
-      now=$(stat -c %Y "$src" "$here/Propreantepenultimatum_Spencer-music.ily" | sort -n | tail -1)
+      now=$(stat -c %Y "$src" "$here/Propreantepenultimatum_Spencer-music.ily" "$here/Propreantepenultimatum_Spencer-score.ily" | sort -n | tail -1)
       if [ "$now" != "$last" ]; then
         last=$now
         stop_vlc

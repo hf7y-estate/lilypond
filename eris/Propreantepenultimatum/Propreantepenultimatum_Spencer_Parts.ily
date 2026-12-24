@@ -1,0 +1,91 @@
+\version "2.24.0"
+% Propreantepenultimatum_Spencer_Parts.ily: what every part shares: paper, layout,
+% page headers, and the helpers (repeat counts, the bracket over the times a line
+% plays, C in the short score's repeats). Each part is its own
+% Propreantepenultimatum_Spencer_Parts-<part>.ly, which includes this.
+\include "Propreantepenultimatum_Spencer-music.ily"
+
+\header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato" }
+
+\paper {
+  % Global.ly's page headers without its "2026" watermark (as in the short score)
+  oddHeaderMarkup = \markup {
+    \if \should-print-page-number
+      \fill-line { \null
+        \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
+        \fromproperty #'page:page-number-string } }
+  evenHeaderMarkup = \markup {
+    \if \should-print-page-number
+      \fill-line { \fromproperty #'page:page-number-string
+        \unless \on-first-page-of-part \concat { \fromproperty #'header:title " – " \fromproperty #'header:instrument }
+        \null } }
+}
+
+% each 3x (or 2x) repeat with its count at the end
+counted = #(define-music-function (m) (ly:music?)
+  (music-map
+    (lambda (x)
+      (if (and (music-is-of-type? x 'volta-repeated-music) (> (ly:music-property x 'repeat-count) 1))
+          (make-sequential-music
+            (list x (make-music 'TextMarkEvent 'horizontal-direction LEFT
+                      'text (format #f "~a×" (ly:music-property x 'repeat-count)))))
+          x))
+    m))
+% a text span from the first note of m to its last
+spanAll = #(define-music-function (m) (ly:music?)
+  (let* ((ns (extract-typed-music m 'note-event))
+         (add (lambda (n dir) (ly:music-set-property! n 'articulations
+                 (cons (make-music 'TextSpanEvent 'span-direction dir) (ly:music-property n 'articulations))))))
+    (if (pair? ns) (begin (add (car ns) START) (add (last ns) STOP)))
+    m))
+% C as the short score prints it: each held note (two of Spencer's bars) under a 2x repeat
+#(define (c-starts m)  ; the pitch of every other note: each note and its tied-over copy
+   (let loop ((ns (extract-typed-music m 'note-event)) (acc '()))
+     (if (or (null? ns) (null? (cdr ns))) (reverse acc)
+         (loop (cddr ns) (cons (ly:music-property (car ns) 'pitch) acc)))))
+cFold = #(define-music-function (lines) (list?)
+  (make-sequential-music
+    (apply map (lambda ps
+                 (let ((ch (lambda () (make-event-chord (map (lambda (pt) (make-music 'NoteEvent 'pitch pt
+                                                                  'duration (ly:make-duration 0))) ps)))))
+                   #{ \repeat volta 2 { $(ch) ~ $(ch) } #}))
+           (map c-starts lines))))
+partLayoutTied = \layout {
+  indent = 0
+  \context { \Score
+    \override RehearsalMark.self-alignment-X = #LEFT
+    \override RehearsalMark.font-size = #2
+    endRepeatBarType = #":|." startRepeatBarType = #".|:" doubleRepeatBarType = #":|.|:" }
+  \context { \Staff \override InstrumentName.font-size = #-1 }
+  \context { \Voice \remove Note_heads_engraver \consists Completion_heads_engraver
+    \remove Rest_engraver \consists Completion_rest_engraver }
+}
+partPaper = \paper { #(set-paper-size "letter") ragged-bottom = ##t ragged-last-bottom = ##t }
+% ---- A, B, C each printed once ------------------------------------------------
+% A's passes as repeats (spencer-a-plays): the outer repeat is the passes the
+% part plays; where a line plays only some of them, a bracket over it names
+% those times, as on trumpet 1.
+% an A line: its 3x repeat, and the tail after it
+#(define (a-body m) (ly:music-deep-copy (car (ly:music-property m 'elements))))
+#(define (a-tail m) (make-sequential-music (map ly:music-deep-copy (cdr (ly:music-property m 'elements)))))
+% "1, 2, 3." : the times of SOME within the passes ALL
+#(define (times-label all some)
+   (string-append
+     (string-join (map (lambda (n) (number->string (+ 1 (list-index (lambda (x) (= x n)) all)))) some) ", ")
+     "."))
+dbl = #(define-music-function (m) (ly:music?) #{ \shiftDurations #-1 #0 $m #})
+passBracket = #(define-music-function (label m) (string? ly:music?)
+  #{ \override TextSpanner.direction = #UP
+     \override TextSpanner.style = #'line
+     \override TextSpanner.bound-details.left.text = \markup \bold #label
+     \override TextSpanner.bound-details.left.attach-dir = #LEFT
+     \override TextSpanner.bound-details.left-broken.text = ##f
+     \override TextSpanner.bound-details.left.stencil-offset = #'(0 . -2)
+     \override TextSpanner.bound-details.right.text = \markup \draw-line #'(0 . -2)
+     \override TextSpanner.bound-details.right.attach-dir = #RIGHT
+     \override TextSpanner.outside-staff-priority = #100
+     \spanAll $(ly:music-deep-copy m) #})
+markA = \mark \markup \box \bold "A"
+markB = \mark \markup \box \bold "B"
+markC = \mark \markup \box \bold "C"
+

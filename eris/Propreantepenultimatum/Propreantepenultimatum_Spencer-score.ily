@@ -232,7 +232,7 @@ spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:
   >> #})
 % the High staff's lower voice: trumpet 2's own notes, and in bar 87 (2/4) the
 % winds' d'' with its bes' (the winds there play neither trumpet's note)
-spencer-tpt-two-B-print-two = {
+spencer-tpt-two-B-print-two = \concert {
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
   c''8. bes'16 r8 bes'8 | \time 2/4 <bes' d''>8 q8 \time 2/2 |  % 14
   R1 |  % 15
@@ -310,13 +310,13 @@ spencerPrintLayout = \layout { indent = 0 short-indent = 0
 % (trumpets above, trombone and tuba below); named All
 spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
-  \new Staff { \clef treble \time 2/2 \sectionWatermark "C" #indentC
+  \new Staff \concert { \clef treble \time 2/2 \sectionWatermark "C" #indentC
     \set Score.currentBarNumber = #92  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' d''>1~ q1 }
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <es' c''>1~ q1 } \formMarkEnd #'C #18 }
-  \new Staff { \clef bass \time 2/2
+  \new Staff \concert { \clef bass \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }
     \repeat volta 2 { <d, a>1~ q1 }
     \repeat volta 2 { <es, bes>1~ q1 }

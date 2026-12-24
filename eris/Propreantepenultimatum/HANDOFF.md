@@ -37,7 +37,7 @@
 - **Wind instruments:** Ww 1 alto sax in E♭, Ww 2 clarinet in B♭, Ww 3 flute (`ww-instruments`). The flute part plays B an octave up (`ww-octave-B`, part only).
 - **Ranges:** `ww-ranges`, written pitch, read off Alfred's grade chart (images.alfred.com/submissions/band-guidelines.pdf): comfortable = grade 2–2½, extended = grade 3–3½. Notes past comfortable print orange, past extended red. The grade-3 flute G6 and alto C6 tops were hard to read.
 - **Trumpet 2:** A4 in Ww 1's octave; A5 its body an octave up and its own tail (`tptTwoTailFive`). MIDI follows. Its B has its own notes in printed bars 76 and 86–87 (`spencer-tpt-two-B-high-*`).
-- **Key:** no `\key` anywhere; every accidental is written.
+- **Key:** concert B-flat. The music is written in Spencer's D and moved down a major third by `\concert` (`-music.ily`, top), which also respells C-flat, B-double-flat and E-sharp; comments name the pitches in D. Drums are not moved. No `\key` anywhere; every accidental is written.
 - **Tempo marks:** `showBPM = ##f` (no metronome marks), `showModulation = ##t` (the half + half = dotted quarter marks), in `_Parts.ily`.
 - **Repeat counts:** at a repeat's start, over a forced start-repeat bar line (`counted`, `numRepeats`).
 - **Music values:** written in Spencer's 4/4 note values. `\cut` doubles them into 2/2.
@@ -65,7 +65,6 @@
 - Spencer has only the score from before PR #91.
 - The Drive copies of the clips (the links' targets, shared with Spencer) are the Dec 23 cut: upload the archive's clips over them. Clip timings were never checked by ear.
 - Short score page 1 is compressed. A's first system is indented an extra inch (`indentAExtra`); the big opening repeat sign (with its 5×) sits in it, left of the staves; `repeatOpenRoom` keeps the names clear of it.
-- Alto sax B bar 76 is written D6 (red, past its C6 top). On hold: Zach may transpose the whole score (to B-flat); recheck the range colours after.
 
 ## Later (Zach)
 

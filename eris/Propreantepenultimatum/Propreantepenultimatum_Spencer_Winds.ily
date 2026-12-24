@@ -92,7 +92,7 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
 % the wind lead: its own line (concert), in the shape of the winds' tail. Given
 % in B-flat (r8 f' g' r g' b' | r8 dis'' e''); a whole step up here, as asked.
 % dis'' is spelled ees'' so the raised line reads F, not E-sharp (or a double sharp, transposed)
-windsLead = \transpose c d {
+windsLead = \concert \transpose c d {
   r8[ f' g'] r[ g' b'] |
   \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
   r8[ ees'' e''] |

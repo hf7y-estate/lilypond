@@ -19,14 +19,40 @@
 % F-sharp -> closed hi-hat.
 \include "../Global.ly"
 
+% ---- concert key: Spencer's D moved down a major third to B-flat --------------
+% Every pitched line below is written in Spencer's D (the comments name his
+% pitches) and wrapped in \concert, which sounds it in B-flat and respells
+% what the move makes awkward (C-flat -> B, B-double-flat -> A, E-sharp -> F).
+% Drums are not moved (their pitches are drum codes: spencerDrums).
+#(define (naturalize-pitch p)
+   (let ((o (ly:pitch-octave p)) (a (* 4 (ly:pitch-alteration p))) (n (ly:pitch-notename p)))
+     (cond ((and (> a 1) (or (= n 6) (= n 2))) (set! a (- a 2)) (set! n (+ n 1)))
+           ((and (< a -1) (or (= n 0) (= n 3))) (set! a (+ a 2)) (set! n (- n 1))))
+     (cond ((> a 2) (set! a (- a 4)) (set! n (+ n 1)))
+           ((< a -2) (set! a (+ a 4)) (set! n (- n 1))))
+     (if (< n 0) (begin (set! o (- o 1)) (set! n (+ n 7))))
+     (if (> n 6) (begin (set! o (+ o 1)) (set! n (- n 7))))
+     (ly:make-pitch o n (/ a 4))))
+#(define (naturalize m)
+   (let ((es (ly:music-property m 'elements)) (e (ly:music-property m 'element)) (p (ly:music-property m 'pitch)))
+     (if (pair? es) (ly:music-set-property! m 'elements (map naturalize es)))
+     (if (ly:music? e) (ly:music-set-property! m 'element (naturalize e)))
+     (if (ly:pitch? p) (ly:music-set-property! m 'pitch (naturalize-pitch p)))
+     m))
+concertFrom = #(ly:make-pitch -1 1 0)   % d
+concertTo = #(ly:make-pitch -2 6 -1/2)  % b-flat below (bes,): a major third down
+naturalizeMusic = #(define-music-function (m) (ly:music?) (naturalize m))
+concert = #(define-music-function (m) (ly:music?)
+  (naturalize (ly:music-transpose (ly:music-deep-copy m) (ly:pitch-diff concertTo concertFrom))))
+
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % three times, then the tail
-spencer-tpt-one-A = {
+spencer-tpt-one-A = \concert {
   \repeat volta 3 { d''4 r4 ees''4 r4 | cis''8 r8 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
   d''8 r8 r4 dis''2( | e''4) r4 |  % score 13-15: d4 r4 r2 | dis1( | e2) r2
 }
 
-spencer-tpt-one-B-one = {  % B's systems 1-2 (source bars 9-12)
+spencer-tpt-one-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   % bars 76-79: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
   % (bars 78 and 86 in the trombone's bar-82 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
@@ -34,7 +60,7 @@ spencer-tpt-one-B-one = {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 11 (low block)
   R2 | \time 2/4 R4 \time 2/2 |  % 12 (low block) (a 2/2 and a 2/4 bar)
 }
-spencer-tpt-one-B-two = {  % B's systems 3-4 (source bars 13-16)
+spencer-tpt-one-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
   c''8. d''16 r8 ees''8 | \time 2/4 f''8 f''8 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
   R1 |  % 15 (low block)
@@ -42,7 +68,7 @@ spencer-tpt-one-B-two = {  % B's systems 3-4 (source bars 13-16)
 }
 
 
-spencer-tpt-two-B-one = {  % B's systems 1-2 (source bars 9-12)
+spencer-tpt-two-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   % bars 76-79: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
   % (bars 78 and 86 in the trombone's bar-82 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
@@ -50,7 +76,7 @@ spencer-tpt-two-B-one = {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 11 (low block)
   R2 | \time 2/4 R4 \time 2/2 |  % 12 (low block) (a 2/2 and a 2/4 bar)
 }
-spencer-tpt-two-B-two = {  % B's systems 3-4 (source bars 13-16)
+spencer-tpt-two-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
   c''8. d''16 r8 ees''8 | \time 2/4 d''8 d''8 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
   R1 |  % 15 (low block)
@@ -62,11 +88,11 @@ spencer-tpt-two-B-two = {  % B's systems 3-4 (source bars 13-16)
 % The trumpets and the winds play them; the short score's B still prints the
 % high blocks only (spencer-tpt-*-B-one/-two).
 % the first low block in the winds' rhythm (score: d1~ d2 r2 | d1( | fis4) r4), at Zach's word
-spencer-B-fill-one = { d'2~ d'4 r4 | d'2( | \time 2/4 fis'8) r8 \time 2/2 | }
+spencer-B-fill-one = \concert { d'2~ d'4 r4 | d'2( | \time 2/4 fis'8) r8 \time 2/2 | }
 spencer-tpt-one-B-fill-one = \spencer-B-fill-one
-spencer-tpt-one-B-fill-two = { ees''2~ ees''2~ | ees''4 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
+spencer-tpt-one-B-fill-two = \concert { ees''2~ ees''2~ | ees''4 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
 spencer-tpt-two-B-fill-one = \spencer-B-fill-one
-spencer-tpt-two-B-fill-two = { fis'2~ fis'2~ | fis'4 r8 g'8 g'8 g'16 g' g'8 g'16 g'16 | }  % trumpet 1's rhythm
+spencer-tpt-two-B-fill-two = \concert { fis'2~ fis'2~ | fis'4 r8 g'8 g'8 g'16 g' g'8 g'16 g'16 | }  % trumpet 1's rhythm
 % a B line with its low-block rests replaced by fill (high: B-one or B-two, whose last two bars are the rests)
 #(define (drop-last-two m)  ; the B halves' first two bars (bar 1, then bar 2 as a 2/2 and a 2/4 bar)
    (let* ((els (ly:music-property m 'elements))
@@ -84,13 +110,13 @@ spencer-tpt-one-B-played = \withFill \spencer-tpt-one-B-one \spencer-tpt-one-B-f
                                     \spencer-tpt-one-B-two \spencer-tpt-one-B-fill-two
 % trumpet 2 plays trumpet 1's high blocks, with its own notes in two bars (written
 % B-flat: 81 d2 d2, 91 d4. c8 r4 c4 | c4 c4), and its own fill
-spencer-tpt-two-B-high-one = {
+spencer-tpt-two-B-high-one = \concert {
   c''4 c''4 d''4 r8 c''8 |  % 9 (bar 76: c2 c2)
   b'8. a'16 r8 aes'8 | \time 2/4 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10
   R1 |  % 11
   R2 | \time 2/4 R4 \time 2/2 |  % 12
 }
-spencer-tpt-two-B-high-two = {
+spencer-tpt-two-B-high-two = \concert {
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
   c''8. bes'16 r8 bes'8 | \time 2/4 bes'8 bes'8 \time 2/2 |  % 14 (bar 86: c4. bes8 r4 bes4 | bes4 bes4)
   R1 |  % 15
@@ -103,21 +129,21 @@ spencer-tpt-two-B-played = \withFill \spencer-tpt-two-B-high-one \spencer-tpt-tw
 spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
   \spencer-B-fill-one
   \spencer-tpt-two-B-two
-  { <fis' ees''>2~ q2~ | q4 r8 <g' d''>8 q8 <g' ees''>16 <g' d''> q8 <g' ees''>16 <g' d''>16 | }
+  \concert { <fis' ees''>2~ q2~ | q4 r8 <g' d''>8 q8 <g' ees''>16 <g' d''> q8 <g' ees''>16 <g' d''>16 | }
 
 % trombone A (score): d2 r2 | e2 r2 | f2.( fis4) | R1 | three times, then
 % g4 r4 r2 | a1( | b2) r4 cis | cis4 cis8 cis cis4 cis8 cis8 | (the snare's rhythm)
-spencer-tbn-A = {
+spencer-tbn-A = \concert {
   \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r4 fis8 r8 | }
   g8 r8 r4 a2( | b4) r8 cis'8 |
 }
-spencer-tbn-B-one = {  % B's systems 1-2 (source bars 9-12)
+spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)
   R2 | \time 2/4 R4 \time 2/2 |  % 10 (high block; a 2/2 and a 2/4 bar)
   d8 d d d ees4 ees8 ees8 |  % 11 (first bar: four quarters, the bass drum's rhythm)
   f8. g16 r8 gis8 | \time 2/4 b4 \time 2/2 |  % 12 (f4. g8 r4 gis4 | b2: a 2/2 and a 2/4 bar)
 }
-spencer-tbn-B-two-low = {  % source bars 15-16
+spencer-tbn-B-two-low = \concert {  % source bars 15-16
   c'8 c' c' c' bes4 a8 g8 |  % 15 (first bar: four quarters, as bar 11)
   f8. ees16 r8 f8 c8 d16 c c8 d16 c16 |  % 16 (bar 91: c4 d8 c c4 d8 c, the tuba's A bar 4)
 }
@@ -130,17 +156,17 @@ spencer-tbn-B = { \spencer-tbn-B-one \spencer-tbn-B-two }
 % Spencer's trombone in his bars 13-14 (d2 f2 | g2 gis4 a4), fitted to the cut
 % bar 14 (3/4 here) as the trumpets' fill is: played in the parts and the MIDI;
 % the short score's B still prints the rests (spencer-tbn-B-two)
-spencer-tbn-B-fill = { d2 f2 | g4 gis4 | \time 2/4 a4 \time 2/2 | }
+spencer-tbn-B-fill = \concert { d2 f2 | g4 gis4 | \time 2/4 a4 \time 2/2 | }
 spencer-tbn-B-played = { \spencer-tbn-B-one \spencer-tbn-B-fill \spencer-tbn-B-two-low }
 
 % tuba A (score): es8 d4. r2 | es8 d4. r4. d8 | des2 r4 c4 | c4 d8 c c4 d8 c |
 % (no slurs, no tie)
-spencer-tuba-A = {
+spencer-tuba-A = \concert {
   \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | des,4 r8 c,8 c,8 d,16 c, c,8 d,16 c,16 | }
   ees,16 d,8. r4 ees,16 d,8. r8. d,16 | des,4 r8 c,8 |
 }
 
-spencer-tuba-B = {
+spencer-tuba-B = \concert {
   R1 |  % 9 (B's first four bars: tuba tacet)
   R2 | \time 2/4 R4 \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 11
@@ -210,10 +236,10 @@ spencer-kick-B = {
 }
 
 % ---- C: Spencer's bars 17-24 (long notes) -------------------------------------
-spencer-tpt-one-C = { ees''1 ~ | ees''1 | d''1 ~ | d''1 | ees''1 ~ | ees''1 | c''1 ~ | c''1 | }
-spencer-tpt-two-C = { cis'1 ~ | cis'1 | d'1 ~ | d'1 | cis'1 ~ | cis'1 | ees'1 ~ | ees'1 | }
-spencer-tbn-C = { bes1 ~ | bes1 | a1 ~ | a1 | bes1 ~ | bes1 | g1 ~ | g1 | }
-spencer-tuba-C = { ees,1 ~ | ees,1 | d,1 ~ | d,1 | ees,1 ~ | ees,1 | f,1 ~ | f,1 | }
+spencer-tpt-one-C = \concert { ees''1 ~ | ees''1 | d''1 ~ | d''1 | ees''1 ~ | ees''1 | c''1 ~ | c''1 | }
+spencer-tpt-two-C = \concert { cis'1 ~ | cis'1 | d'1 ~ | d'1 | cis'1 ~ | cis'1 | ees'1 ~ | ees'1 | }
+spencer-tbn-C = \concert { bes1 ~ | bes1 | a1 ~ | a1 | bes1 ~ | bes1 | g1 ~ | g1 | }
+spencer-tuba-C = \concert { ees,1 ~ | ees,1 | d,1 ~ | d,1 | ees,1 ~ | ees,1 | f,1 ~ | f,1 | }
 spencer-cym-C = { R1 | r2 r4 r8 bes,8 | R1 | r2 r4 bes,8 bes,8 | R1 | r2 r4 r8 bes,8 | R1 | r2 bes,4 bes,4 | }
 spencer-snare-C = { \repeat unfold 4 { r4 e,4 r4 e,4 | r4 e,4 r4 e,8 e,8 | } }
 % kick C (score): bd4 bd bd bd | bd2 r2 | bd4 bd bd bd | bd4 bd bd2 |, four times
@@ -320,13 +346,13 @@ restsNearNotes = #(define-music-function (m) (ly:music?)
 % middle (where a chord has two notes Ww 2 shares the bottom with Ww 1; a single
 % note is everyone's). Trumpet 2's A line is Ww 1's: it joins Ww 1 in a4.
 % The body is the 3x repeat (two 6/8 bars); the tail ends the pass on a 3/8 bar.
-winds-body = {
+winds-body = \concert {
   r8[ <d' f' d''> q] r[ <d' a' d''> <d' bes' d''>] |
   r8[ <d' bes' d''> <es' g' es''>16 <d' f' d''>] r4. |
 }
 % the tail's 3/8 bar: in the 2/2 score (tag score) a 3/8 sign over one 2/2 bar,
 % in a part (tag part) a real 3/8 bar
-windsTail = {
+windsTail = \concert {
   r8[ <f' g''> <g' a''>] r[ <g' a''> <bes' c'''>] |  % top (Ww 3, flute): above the staff
   \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
   r8[ <g' a''> <bes' c'''>] |
@@ -400,12 +426,12 @@ numberFirstChord = #(define-music-function (m) (ly:music?)
             x))
       (ly:music-deep-copy #{ \chordRepeats $m #}))))
 % tuba B on the page: printed with the trombone (85-88, 93-96); it plays throughout
-spencer-tuba-B-print-one = {  % B's systems 1-2
+spencer-tuba-B-print-one = \concert {  % B's systems 1-2
   R1 | R2 | \time 2/4 R4 \time 2/2 |
   d,4 r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 f,8 | \time 2/4 ees,4 \time 2/2 |  % a 2/2 and a 2/4 bar (f,: see spencer-tuba-B)
 }
-spencer-tuba-B-print-two = {  % B's systems 3-4
+spencer-tuba-B-print-two = \concert {  % B's systems 3-4
   R1 | R2 | \time 2/4 R4 \time 2/2 |
   d,4 r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % bar 91: c4 d8 c c4 d8 c, as A bar 4
@@ -489,7 +515,7 @@ throughWinds = #(define-music-function (p) (integer?)
 B-winds = { \cut \spencer-winds-B-played }  % the chords (Winds part)
 bWinds = #(define-music-function (p) (integer?) #{ \windsPlayer #p \B-winds #})  % one player (MIDI)
 % C: the trumpets' held notes as chords (trumpet 2 below, trumpet 1 above), as the wind parts print it
-C-winds = \cut { <cis' ees''>1~ | q1 | <d' d''>1~ | q1 | <cis' ees''>1~ | q1 | <ees' c''>1~ | q1 | }
+C-winds = \cut \concert { <cis' ees''>1~ | q1 | <d' d''>1~ | q1 | <cis' ees''>1~ | q1 | <ees' c''>1~ | q1 | }
 % the octave a player takes B in, in its part, the MIDI and the long score (the
 % Winds page and the short score keep the written octave): the flute an octave up.
 % For \transpose c: c' is an octave up, c no change.
@@ -499,7 +525,7 @@ formWinds = #(define-music-function (p) (integer?)
 % trumpet 2 in A: Ww 1's line, a4 and a5
 % trumpet 2 plays a4 in Ww 1's octave; a5 its body an octave higher and its
 % own tail (the flute's, an octave down)
-tptTwoTailFive = {
+tptTwoTailFive = \concert {
   r8[ g' a'] r[ a' c''] |
   \tag #'score \set Staff.timeSignatureFraction = 3/8 \tag #'part \time 3/8
   r8[ a' c''] |

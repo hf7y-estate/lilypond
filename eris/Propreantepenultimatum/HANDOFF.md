@@ -64,7 +64,7 @@
 
 - The short score's B doesn't show the low-block notes yet (trumpets, winds, trombone bars 13-14).
 - Spencer has only the score from before PR #91.
-- The Drive copies of the clips (the links' targets, shared with Spencer) are the Dec 23 cut, in D: upload the archive's clips (now in A minor) and mp3 over them. Clip timings were never checked by ear.
+- The Drive copies of the clips and mp3 (the links' targets, shared with Spencer) are uploaded by `spencer.sh archive` (so every `book`) with rclone, remote `dangerpine:`, in place: the ids stay. Clip timings were never checked by ear.
 - Short score page 1 is compressed. A's first system is indented an extra inch (`indentAExtra`); the big opening repeat sign (with its 5×) sits in it, left of the staves; `repeatOpenRoom` keeps the names clear of it.
 
 ## Later (Zach)

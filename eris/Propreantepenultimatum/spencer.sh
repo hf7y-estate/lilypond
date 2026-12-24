@@ -12,7 +12,8 @@
 #                               (only the files changed since the last book, in parallel, stitched with pdfunite),
 #                               then the archive
 #   ./spencer.sh archive        refresh the Project Archive copy: short score, audio-links PDF, mp3, clips
-#                               (re-renders the audio only when the MIDI changed)
+#                               (re-renders the audio only when the MIDI changed), then upload the
+#                               audio over the Drive files Spencer's links point to
 #
 # FROM: a section (a1-a5 = the first A's passes; B, C),
 # a full-score bar number (b120), or seconds (95). Default: the start.
@@ -114,6 +115,20 @@ archive() {  # the copy in Project Archive: re-render the audio only when the MI
     "$archive_dir/Propreantepenultimatum_Spencer_audio-links.pdf" "$archive_dir/clips" "$mp3" >/dev/null || return 1
   cp "$here/Propreantepenultimatum_Spencer.pdf" "$mp3" "$archive_dir/"
   echo "archive: $archive_dir"
+  drive_sync || echo "spencer.sh: Drive upload failed (the archive is written)" >&2
+}
+
+# the Drive copies Spencer's audio-links PDF points to (audio-links.py's ids):
+# upload over them whenever the archive's audio differs. Same names, so rclone
+# replaces each file's content in place and the ids (the links) stay.
+drive_dir="dangerpine:Propreantepenultimatum audio"
+drive_sync() {
+  command -v rclone >/dev/null || { echo "spencer.sh: no rclone, Drive not updated" >&2; return 1; }
+  rclone copy "$archive_dir/clips" "$drive_dir" --include 'Propreantepenultimatum-*.mp3' -q 2>&1 | grep -v client_id >&2 || true
+  rclone copyto "$archive_dir/Propreantepenultimatum_Spencer.mp3" "$drive_dir/Propreantepenultimatum_Spencer.mp3" -q 2>&1 | grep -v client_id >&2 || true
+  rclone check "$archive_dir/clips" "$drive_dir" --one-way --include 'Propreantepenultimatum-*.mp3' -q 2>/dev/null &&
+    rclone check "$archive_dir" "$drive_dir" --one-way --include 'Propreantepenultimatum_Spencer.mp3' -q 2>/dev/null &&
+    echo "drive: $drive_dir"
 }
 
 case "${1:-play}" in
@@ -180,5 +195,5 @@ case "${1:-play}" in
       fi
       sleep 1
     done ;;
-  *) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

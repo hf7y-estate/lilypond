@@ -3,13 +3,18 @@
 \include "Propreantepenultimatum_Spencer_Parts.ily"
 \include "Propreantepenultimatum_Spencer_Winds.ily"  % the cue scores
 
-% trombone A: passes 2-5, one line, its 3x written out (no nested repeats)
+% trombone A: passes 2-4 as a repeat at the written octave, then pass 5 written
+% out an octave up (Zach, Dec 24; the MIDI plays A5 at the written octave).
+% Each pass is one line, its 3x written out (no nested repeats).
 #(define tbn-passes (a-passes 'tbn))
+#(define tbn-low (drop-right tbn-passes 1))
+tbnPass = #(define-music-function () ()
+  #{ \dbl \writtenOut $(a-body spencer-tbn-A) \dbl $(a-tail spencer-tbn-A) #})
 tbnA = {
-  \time 2/2 \mark \markup \box \bold #(format #f "A~a–~a" (car tbn-passes) (last tbn-passes))
-  \counted \repeat volta #(length tbn-passes) {
-    \tbnDetailA \dbl \writtenOut $(a-body spencer-tbn-A)
-    \dbl $(a-tail spencer-tbn-A) }
+  \time 2/2 \mark \markup \box \bold #(format #f "A~a–~a" (car tbn-low) (last tbn-low))
+  \counted \repeat volta #(length tbn-low) { \tbnPass }
+  \mark \markup \box \bold #(format #f "A~a" (last tbn-passes))
+  \transpose c c' \tbnPass
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
   \cueSnareLead  % A1: the snare, and under its last three bars the trombone's lead

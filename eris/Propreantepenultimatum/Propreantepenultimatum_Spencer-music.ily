@@ -147,7 +147,8 @@ spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
 detail = #(define-music-function (m) (ly:music?) #{ \tag #'detail $m #})
 shortScore = #(define-music-function (m) (ly:music?)
   (if (eq? #t (ly:parser-lookup 'shortDetails)) m #{ \removeWithTag #'detail $m #}))
-% trombone A5 an octave up: written only, the MIDI plays the written octave
+% trombone A5 an octave up, for the short score (the trombone part writes A5
+% out an octave up instead); written only, the MIDI plays the written octave
 tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clear of the 4x
 spencer-tbn-A = \concert {
   \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) r4 fis8 r8 | }

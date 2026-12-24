@@ -91,15 +91,18 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
     \layout { \cueLayout } }
 % the trombone lead (Zach, Dec 24; concert A minor as given, printed values):
 % A1's last three bars, R1 | e1 | fis2. gis4, one straight glissando line
-% from the E to the G-sharp; the F-sharp sits on the line in its own voice,
-% whited out above it (NoteHead/Dots whiteout, layer over the Glissando)
+% from the E to the G-sharp, "gliss." over its first stretch; the F-sharp sits
+% on the line in its own voice, whited out over it. Layers: the glissando
+% (-2) under the F-sharp's whiteout (-1), the staff lines (0) over both, so
+% the whiteout cuts the glissando and not the staff.
 tbnLead = { R1 |
   << { \override Glissando.thickness = #2  % as the piece's trombone glissandi sketch (archive/.../Propreantepenultimatum_CGliss.ly)
-       e1\glissando | s2. gis4 | }
-     \new Voice \with { \override NoteHead.whiteout = ##t \override NoteHead.layer = #3
-                        \override Dots.whiteout = ##t \override Dots.layer = #3
-                        \override Accidental.whiteout = ##t \override Accidental.layer = #3
-                        \override Stem.layer = #3 }
+       \override Glissando.layer = #-2
+       e1\glissando -\tweak X-offset #3.5 ^\markup \fontsize #-2 \italic "gliss." | s2. gis4 | }
+     \new Voice \with { \override NoteHead.whiteout = ##t \override NoteHead.layer = #-1
+                        \override Dots.whiteout = #6 \override Dots.layer = #-1
+                        \override Accidental.whiteout = ##t \override Accidental.layer = #-1
+                        \override Stem.layer = #-1 }
        { s1 | fis2. s4 | } >> }
 % A1 as cueSnare, with the trombone lead under its last three bars at full
 % size, as \cueTromboneLead does for the winds (the trombone part)

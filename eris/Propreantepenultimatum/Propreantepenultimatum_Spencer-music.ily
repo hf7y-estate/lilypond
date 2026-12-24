@@ -30,13 +30,13 @@ spencer-tpt-one-B-one = {  % B's systems 1-2 (source bars 9-12)
   % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
   % (bars 83 and 91 in the trombone's bar-87 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
-  \time 3/2 b'8. a'16 r8 aes'8 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 83-84: a 3/2 bar with the bar before)
+  b'8. a'16 r8 aes'8 | \time 2/4 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   R1 |  % 11 (low block)
-  \time 3/2 R2. \time 2/2 |  % 12 (low block) (score 87-88: a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 12 (low block) (a 2/2 and a 2/4 bar)
 }
 spencer-tpt-one-B-two = {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  \time 3/2 c''8. d''16 r8 ees''8 f''8 f''8 \time 2/2 |  % 14 (score 91-92: a 3/2 bar with the bar before)
+  c''8. d''16 r8 ees''8 | \time 2/4 f''8 f''8 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
@@ -46,13 +46,13 @@ spencer-tpt-two-B-one = {  % B's systems 1-2 (source bars 9-12)
   % score 81-84: f8 es4. f8 es4. | d2 r4 c4 | b4. a8 r4 aes4 | \time 1/2 \tuplet 3/2 { g4 f es } |
   % (bars 83 and 91 in the trombone's bar-87 rhythm)
   f''16 ees''8. f''16 ees''8. d''4 r8 c''8 |  % 9
-  \time 3/2 b'8. a'16 r8 aes'8 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (score 83-84: a 3/2 bar with the bar before)
+  b'8. a'16 r8 aes'8 | \time 2/4 \tuplet 3/2 { g'8 f'8 ees'8 } \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   R1 |  % 11 (low block)
-  \time 3/2 R2. \time 2/2 |  % 12 (low block) (score 87-88: a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 12 (low block) (a 2/2 and a 2/4 bar)
 }
 spencer-tpt-two-B-two = {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  \time 3/2 c''8. d''16 r8 ees''8 d''8 d''8 \time 2/2 |  % 14 (score 91-92: a 3/2 bar with the bar before)
+  c''8. d''16 r8 ees''8 | \time 2/4 d''8 d''8 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
@@ -61,18 +61,18 @@ spencer-tpt-two-B-two = {  % B's systems 3-4 (source bars 13-16)
 % 11-12, 15-16), fitted to the truncated bars (bar 12 is 3/4 here: d2 fis4).
 % The trumpets and the winds play them; the short score's B still prints the
 % high blocks only (spencer-tpt-*-B-one/-two).
-spencer-tpt-one-B-fill-one = { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
+spencer-tpt-one-B-fill-one = { d'1~ | d'2 | \time 2/4 fis'4 \time 2/2 | }
 spencer-tpt-one-B-fill-two = { ees''2~ ees''2~ | ees''4 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
-spencer-tpt-two-B-fill-one = { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
+spencer-tpt-two-B-fill-one = { d'1~ | d'2 | \time 2/4 fis'4 \time 2/2 | }
 spencer-tpt-two-B-fill-two = { fis'2~ fis'2~ | fis'4 r8 g'8 g'8 g'16 g' g'8 g'16 g'16 | }  % trumpet 1's rhythm
 % a B line with its low-block rests replaced by fill (high: B-one or B-two, whose last two bars are the rests)
-#(define (drop-last-two m)  ; the B halves' first two bars (bar 1, then the 3/2 bar with its meter changes)
+#(define (drop-last-two m)  ; the B halves' first two bars (bar 1, then bar 2 as a 2/2 and a 2/4 bar)
    (let* ((els (ly:music-property m 'elements))
           (keep (let loop ((e els) (acc '()) (n 0))
-                  ;; keep events up to and including the second bar check
+                  ;; keep events up to and including the third bar check
                   (cond ((null? e) (reverse acc))
                         ((music-is-of-type? (car e) 'bar-check)
-                         (if (= n 1) (reverse (cons (car e) acc)) (loop (cdr e) (cons (car e) acc) (+ n 1))))
+                         (if (= n 2) (reverse (cons (car e) acc)) (loop (cdr e) (cons (car e) acc) (+ n 1))))
                         (else (loop (cdr e) (cons (car e) acc) n))))))
      (make-sequential-music (map ly:music-deep-copy keep))))
 withFill = #(define-music-function (one fone two ftwo) (ly:music? ly:music? ly:music? ly:music?)
@@ -85,7 +85,7 @@ spencer-tpt-two-B-played = \withFill \spencer-tpt-one-B-one \spencer-tpt-two-B-f
                                     \spencer-tpt-one-B-two \spencer-tpt-two-B-fill-two
 % the winds: their high blocks, then both trumpets' fill as chords
 spencer-winds-B-played = \withFill \spencer-tpt-two-B-one
-  { d'1~ | \time 3/2 d'2 fis'4 \time 2/2 | }
+  { d'1~ | d'2 | \time 2/4 fis'4 \time 2/2 | }
   \spencer-tpt-two-B-two
   { <fis' ees''>2~ q2~ | q4 r8 <g' d''>8 q8 <g' ees''>16 <g' d''> q8 <g' ees''>16 <g' d''>16 | }
 
@@ -104,9 +104,9 @@ spencer-tbn-A-five = {
 
 spencer-tbn-B-one = {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)
-  \time 3/2 R2. \time 2/2 |  % 10 (high block; score 83-84: a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 10 (high block; a 2/2 and a 2/4 bar)
   d8 d d d ees4 ees8 ees8 |  % 11 (first bar: four quarters, the bass drum's rhythm)
-  \time 3/2 f8. g16 r8 gis8 b4 \time 2/2 |  % 12 (score 87: f4. g8 r4 gis4; 88: a 3/2 bar with the bar before)
+  f8. g16 r8 gis8 | \time 2/4 b4 \time 2/2 |  % 12 (f4. g8 r4 gis4 | b2: a 2/2 and a 2/4 bar)
 }
 spencer-tbn-B-two-low = {  % source bars 15-16
   c'8 c' c' c' bes4 a8 g8 |  % 15 (first bar: four quarters, as bar 11)
@@ -114,14 +114,14 @@ spencer-tbn-B-two-low = {  % source bars 15-16
 }
 spencer-tbn-B-two = {  % B's systems 3-4 (source bars 13-16)
   R1 |  % 13 (high block)
-  \time 3/2 R2. \time 2/2 |  % 14 (high block; score 91-92: a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 14 (high block; a 2/2 and a 2/4 bar)
   \spencer-tbn-B-two-low
 }
 spencer-tbn-B = { \spencer-tbn-B-one \spencer-tbn-B-two }
 % Spencer's trombone in his bars 13-14 (d2 f2 | g2 gis4 a4), fitted to the cut
 % bar 14 (3/4 here) as the trumpets' fill is: played in the parts and the MIDI;
 % the short score's B still prints the rests (spencer-tbn-B-two)
-spencer-tbn-B-fill = { d2 f2 | \time 3/2 g4 gis4 a4 \time 2/2 | }
+spencer-tbn-B-fill = { d2 f2 | g4 gis4 | \time 2/4 a4 \time 2/2 | }
 spencer-tbn-B-played = { \spencer-tbn-B-one \spencer-tbn-B-fill \spencer-tbn-B-two-low }
 
 % tuba A (score): es8 d4. r2 | es8 d4. r4. d8 | des2 r4 c4 | c4 d8 c c4 d8 c |
@@ -133,13 +133,13 @@ spencer-tuba-A = {
 
 spencer-tuba-B = {
   R1 |  % 9 (B's first four bars: tuba tacet)
-  \time 3/2 R2. \time 2/2 |  % 10 (a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 11
-  \time 3/2 d,8. ees,16 r8 g,8 ees,4 \time 2/2 |  % 12 (score 87-88: a 3/2 bar with the bar before)
+  d,8. ees,16 r8 f,8 | \time 2/4 ees,4 \time 2/2 |  % 12 (Spencer has g, for f,: f, as in 14, so the tuba part's loop shares one ending for its first two times)
   d,4 r8 ees,8 d,4 cis,4 |  % 13
-  \time 3/2 d,8. ees,16 r8 f,8 ees,4 \time 2/2 |  % 14 (score 91-92: a 3/2 bar with the bar before)
+  d,8. ees,16 r8 f,8 | \time 2/4 ees,4 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
   d,4 r8 ees,8 d,4 cis,4 |  % 15
-  d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % 16 (score 96: c4 d8 c c4 d8 c, as A bar 4)
+  d,8. ees,16 r8 f,8 | c,8 d,16 c, c,8 d,16 c,16 |  % 16 (c4 d8 c c4 d8 c, as A bar 4)
 }
 
 % cymbal A (A5 only; score): open hi-hat on beat 1 of each phrase, closed on
@@ -152,11 +152,11 @@ spencer-cym-A = {
 
 spencer-cym-B = {
   R1 |  % 9
-  \time 3/2 R2. \time 2/2 |  % 10 (score 83-84: a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   R1 |  % 11
-  \time 3/2 R2. \time 2/2 |  % 12 (score 87-88: a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 12 (a 2/2 and a 2/4 bar)
   R1 |  % 13
-  \time 3/2 R2. \time 2/2 |  % 14 (score 91-92: a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
   R1 |  % 15
   R1 |  % 16
 }
@@ -170,11 +170,11 @@ spencer-snare-A = {
 
 spencer-snare-B = {
   R1 |  % 9 (B's first four bars: drums tacet)
-  \time 3/2 R2. \time 2/2 |  % 10 (a 3/2 bar with the bar before)
+  R2 | \time 2/4 R4 \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   r4 e,4 r4 e,8 e,8 |  % 11
-  \time 3/2 r8. e,16 r8 e,8 r8 e,16 d,16 \time 2/2 |  % 12 (score 87-88: a 3/2 bar with the bar before)
+  r8. e,16 r8 e,8 | \time 2/4 r8 e,16 d,16 \time 2/2 |  % 12 (a 2/2 and a 2/4 bar)
   r4 e,4 r4 e,8 e,8 |  % 13
-  \time 3/2 r8. e,16 r8 e,8 r8 e,16 d,16 \time 2/2 |  % 14 (score 91-92: a 3/2 bar with the bar before)
+  r8. e,16 r8 e,8 | \time 2/4 r8 e,16 d,16 \time 2/2 |  % 14 (a 2/2 and a 2/4 bar)
   r4 e,4 r4 e,8 e,8 |  % 15
   r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 16 (score 96: sn4 sn8 sn sn4 sn8 sn8)
 }
@@ -191,11 +191,11 @@ spencer-kick-A = {
 % through the whole B section (replaces Spencer's kick/tom there)
 spencer-kick-B = {
   R1 |  % B's first four bars: drums tacet
-  \time 3/2 R2. \time 2/2 |  % a 3/2 bar with the bar before
+  R2 | \time 2/4 R4 \time 2/2 |  % a 2/2 and a 2/4 bar
   f,8 f, f, f, f,4 f,4 |
-  \time 3/2 f,8. f,16 r8 f,8 f,4 \time 2/2 |  % score 87-88: a 3/2 bar with the bar before
+  f,8. f,16 r8 f,8 | \time 2/4 f,4 \time 2/2 |  % a 2/2 and a 2/4 bar
   f,8 f, f, f, f,4 f,4 |
-  \time 3/2 f,8. f,16 r8 f,8 f,4 \time 2/2 |  % score 91-92: a 3/2 bar with the bar before
+  f,8. f,16 r8 f,8 | \time 2/4 f,4 \time 2/2 |  % a 2/2 and a 2/4 bar
   f,8 f, f, f, f,4 f,4 |
   f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % score 96: 4 8 8 4 8 8
 }
@@ -346,12 +346,12 @@ numberFirstChord = #(define-music-function (m) (ly:music?)
       (ly:music-deep-copy #{ \chordRepeats $m #}))))
 % tuba B on the page: printed with the trombone (85-88, 93-96); it plays throughout
 spencer-tuba-B-print-one = {  % B's systems 1-2
-  R1 | \time 3/2 R2. \time 2/2 |
+  R1 | R2 | \time 2/4 R4 \time 2/2 |
   d,4 r8 ees,8 d,4 cis,4 |
-  \time 3/2 d,8. ees,16 r8 g,8 ees,4 \time 2/2 |  % score 87-88: a 3/2 bar with the bar before
+  d,8. ees,16 r8 f,8 | \time 2/4 ees,4 \time 2/2 |  % a 2/2 and a 2/4 bar (f,: see spencer-tuba-B)
 }
 spencer-tuba-B-print-two = {  % B's systems 3-4
-  R1 | \time 3/2 R2. \time 2/2 |
+  R1 | R2 | \time 2/4 R4 \time 2/2 |
   d,4 r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % score 96: c4 d8 c c4 d8 c, as A bar 4
 }

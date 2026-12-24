@@ -32,6 +32,7 @@
 - **Who plays which pass of A:** the table `spencer-a-plays`. The short score's A names (the bold pass numbers), the MIDI, the hidden 6/8 bar lines and the parts all read from it.
 - **Who plays which time of the winds' A:** `winds-entries` (Ww 1, + Ww 2, + Ww 3). The staggered entry happens on every pass the winds play; the Winds part prints it once, no repeat. The MIDI still has it on their first pass only.
 - **Music values:** written in Spencer's 4/4 note values. `\cut` doubles them into 2/2.
+- **B's short bars:** Spencer's half bars (10, 12, 14) are a 2/2 bar and a 2/4 bar, not 3/2. Tuba bar 12 plays F where Spencer has G, so the tuba part's loop shares one ending for its first two times.
 - **B's low blocks:** the trumpets and winds hold Spencer's notes from his bars 11–12 and 15–16 (`spencer-*-B-fill-*`).
 
 ## Rules for the parts (Zach)

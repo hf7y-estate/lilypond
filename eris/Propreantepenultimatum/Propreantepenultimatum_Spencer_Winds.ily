@@ -181,10 +181,11 @@ cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
       \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 3/8
         \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
     \layout { \cueLayout } } #})
-% the same, for trumpet 1's page (Zach, Dec 25): the A4 cue in 2/2 bars (one
-% 3/8 bar over each, as in the short score), and under its last four bars, full
-% size, trumpet 1's solo: its own A bars 10-13, its lead-in to A5
-cueTptTwoSolo = #(define-scheme-function (tr) (ly:pitch?) #{
+% the same with a solo under it (Zach, Dec 25; trumpet 1's and the tuba's
+% pages): the A4 cue in 2/2 bars (one 3/8 bar over each, as in the short
+% score), and under its last four bars, full size, SOLO: the page's own A bars
+% 10-13 (its lead-in to A5), in 2/2, clef and key of the page included
+cueTptTwoSolo = #(define-scheme-function (tr solo) (ly:pitch? ly:music?) #{
   \score { \new StaffGroup \with { \omit SystemStartBracket } <<
       \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2"
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
@@ -196,8 +197,28 @@ cueTptTwoSolo = #(define-scheme-function (tr) (ly:pitch?) #{
         << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
            { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
              \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
+             <>^\markup \italic "solo" #solo } >>
+    >> \layout { \cueLayout } } #})
+% the solos under it: trumpet 1's A tail; the tuba's, the lower player only (Zach, Dec 25)
+tptOneSolo = #(define-music-function (tr) (ly:pitch?) #{ \clef treble \transpose #tr c' \cut $(a-tail spencer-tpt-one-A) #})
+tubaSolo = { \clef bass \cut $(a-tail spencer-tuba-A-line) }
+% the winds' A3 cue with trumpet 2's solo under its last four bars (its A
+% bars 10-13: Ww 1's line of the tail, 3/8), full size, in the page's key
+cueWindsSolo = #(define-scheme-function (tr) (ly:pitch?) #{
+  \score { \new StaffGroup \with { \omit SystemStartBracket } <<
+      \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Winds"
+          \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
+        << \restsNearNotes \transpose #tr c' { \clef treble \cutToSix \mark \markup \box \bold "A3"
+             \time 3/8 \wwChordsPass \bar "||" }
+           { \override Staff.BarLine.allow-span-bar = ##f s4.*9
+             \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s4.*4 } >>
+      \new Staff \with { \override Beam.stencil = #beam-rest-stub printKeyCancellation = ##f }
+        << { \stopStaff s4.*9 \once \override Staff.BarLine.stencil = ##f \startStaff s4.*4 }
+           { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
+             \override Staff.Clef.stencil = ##f  % none at the cue's second system, where the staff is still stopped
+             \time 3/8 \stopStaff s4.*9 \startStaff \revert Staff.Clef.stencil \set Staff.forceClef = ##t
              \clef treble <>^\markup \italic "solo"
-             \transpose #tr c' \cut $(a-tail spencer-tpt-one-A) } >>
+             \restsNearNotes \transpose #tr c' { \keepWithTag #'part \windsPlayer 1 \windsTail } } >>
     >> \layout { \cueLayout } } #})
 
 % ---- cue for the trombone and tuba parts ---------------------------------------

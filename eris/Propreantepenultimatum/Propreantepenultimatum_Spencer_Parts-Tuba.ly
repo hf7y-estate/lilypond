@@ -44,7 +44,7 @@ tubaFingers = #(define-music-function (m) (ly:music?)
 tubaB = \dbl $(seam-breaks (cdddr (source-bars spencer-tuba-B)))
 % tuba A: a5 only, so A is played once, after a cue of trumpet 2's A4
 \book { \paper { \partPaper } \header { instrument = "Tuba" }
-  \cueTptTwoA c'
+  \cueTptTwoSolo c' \tubaSolo  % with the tuba's solo (the lower player) under it, Zach, Dec 25
   \score { \new Staff \tubaFingers { \clef bass \sixToCut \mark \markup \box \bold "A5" \counted \cut \spencer-tuba-A \bar "||" }
     \layout { \partLayoutTied } }
   \cueTptOneB

@@ -267,6 +267,49 @@ spencer-kick-B = {
   f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % bar 91: 4 8 8 4 8 8
 }
 
+% ---- the long score's drums (Zach, 2026-12-25: "this lives in the long score";
+% the parts keep the lines above). Spencer's own ideas from
+% propreantepenultimatum.xml, in his values (his 4/4 bar = one whole here):
+% A5: his A snare (backbeat; bar 2's sixteenth pickups) and kick (bars 1-2),
+% and his bar 8 into B in the last two bars (snare fill with a sixteenth
+% triplet, kick cadence, crash on beat 4 over the open hi-hat).
+long-snare-A-five = {
+  \repeat volta 3 { r4 e,4 r4 e,4 | r8. e,16 r8. e,16 | }
+  r4 e,4 r4 e,4 | r4 e,4 e,4 \tuplet 3/2 { e,16 e, e, } r8 |  % his bar 8
+}
+long-kick-A-five = {
+  \repeat volta 3 { f,4 r4 f,4 r8. f,16 | f,8. f,16 r16 f,8 f,16 | }
+  f,4 r4 f,4 r8. f,16 | f,4 r8 f,8 f,4 r4 |  % his bar 8
+}
+long-cym-A-five = {
+  \repeat volta 3 { bes8 r8 r4 r2 | r4 r8 fis8 | }
+  bes8 r8 r4 r2 | r4 r8 fis8 bes8 r8 cis4 |  % crash on his bar 8's beat 4
+}
+% B: his kick/floor-tom groove (g = floor tom) in place of the tuba's rhythm,
+% fitted to B's bars; his ghost snare (d) in each short bar
+long-kick-B = {
+  R1 |  % B's first four bars: drums tacet
+  R2 | \time 2/4 R4 \time 2/2 |
+  g,8 g, <f, g,> g, g,16 f, g,8 <f, g,> g, |  % 11 (his bar 9)
+  g,8 g,16 <f, g,> r8 g,8 |  % 12 (his bar 10, first half)
+  g,8 g, <f, g,> g, g,16 f, g,8 <f, g,> g, |  % 13
+  g,8 g,16 <f, g,> r8 g,8 | <f, g,>4 <f, g,>8 g,8 |  % 14 (his bar 10)
+  g,8 g, <f, g,> g, g,16 f, g,8 <f, g,> g, |  % 15
+  g,8 g,16 <f, g,> r8 g,8 <f, g,>4 <f, g,>4 |  % 16 (his bar 16)
+}
+long-snare-B = {
+  R1 |
+  R2 | \time 2/4 R4 \time 2/2 |
+  r4 e,4 r4 e,8 e,8 |  % 11
+  r8 e,16 d,16 e,8 e,8 |  % 12 (his bar 10's second half, with the ghost)
+  r4 e,4 r4 e,8 e,8 |  % 13
+  r8. e,16 r8 e,8 | r8 e,16 d,16 e,8 e,8 |  % 14
+  r4 e,4 r4 e,8 e,8 |  % 15
+  r8. e,16 r8 e,8 r8 e,16 d,16 e,4 |  % 16 (his bar 16: ends on a quarter)
+}
+% C: his floor-tom eighths, bass drum on 1 and 3 (his bars 17-24)
+long-kick-C = { \repeat unfold 8 { <f, g,>8 g, g, g, <f, g,> g, g, g, | } }
+
 % ---- C: Spencer's bars 17-24 (long notes) -------------------------------------
 spencer-tpt-one-C = \concert { ees''1 ~ | ees''1 | cis''1 ~ | cis''1 | ees''1 ~ | ees''1 | c''1 ~ | c''1 | }
 spencer-tpt-two-C = \concert { cis'1 ~ | cis'1 | d'1 ~ | d'1 | cis'1 ~ | cis'1 | ees'1 ~ | ees'1 | }
@@ -609,12 +652,20 @@ through-tbn = \cut \aPasses #'tbn \spencer-tbn-A  % one line for all its passes 
 form-tbn = \formOf \through-tbn \cut \spencer-tbn-B-played \cut \spencer-tbn-C
 through-tuba = \cut \aPasses #'tuba \spencer-tuba-A
 form-tuba = \formOf \through-tuba \cut \spencer-tuba-B \cut \spencer-tuba-C
-through-cym = \cut \spencerDrums \aPasses #'cym \spencer-cym-A
+% the drums: A5 and B (kick, snare), C (kick) from the long-* lines above
+aPassesFive = #(define-music-function (key m five) (symbol? ly:music? ly:music?)
+  (make-sequential-music (append-map (lambda (n)
+      (list #{ \partMark #(format #f "a~a" n) #}
+            (ly:music-deep-copy (cond ((not (a-plays? key n)) tacetA)
+                                      ((= n spencer-a-count) five)
+                                      (else m)))))
+    (iota spencer-a-count 1))))
+through-cym = \cut \spencerDrums \aPassesFive #'cym \spencer-cym-A \long-cym-A-five
 form-cym = \formOf \through-cym \cut \spencerDrums \spencer-cym-B \cut \spencerDrums \spencer-cym-C
-through-snare = \cut \spencerDrums \aPasses #'snare \spencer-snare-A
-form-snare = \formOf \through-snare \cut \spencerDrums \spencer-snare-B \cut \spencerDrums \spencer-snare-C
-through-kick = \cut \spencerDrums \aPasses #'kick \spencer-kick-A
-form-kick = \formOf \through-kick \cut \spencerDrums \spencer-kick-B \cut \spencerDrums \spencer-kick-C
+through-snare = \cut \spencerDrums \aPassesFive #'snare \spencer-snare-A \long-snare-A-five
+form-snare = \formOf \through-snare \cut \spencerDrums \long-snare-B \cut \spencerDrums \spencer-snare-C
+through-kick = \cut \spencerDrums \aPassesFive #'kick \spencer-kick-A \long-kick-A-five
+form-kick = \formOf \through-kick \cut \spencerDrums \long-kick-B \cut \spencerDrums \long-kick-C
 
 spencerScore = <<
   \new StaffGroup <<

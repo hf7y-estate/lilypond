@@ -423,7 +423,7 @@ winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
 % c es e | f, quarter-note triplets, so one eighth each here), moved to A:
 % bes a g | a g f | g bes b | c; since Dec 24 (FORTE.md, then Zach) bes a g | a g fis | g a b16 c~ | c4. Each note is its player's (\wa \wb \wc).
 windsTail = {
-  <\wb bes'>8[ <\wa d' \wb a' \wc d''> <\wa e' \wb g' \wc e''>] |
+  <\wb bes'>8[ <\wa d'? \wb a' \wc d''> <\wa e' \wb g' \wc e''>] |  % d'?: cautionary natural, after the body's last bar has d-flat' and d' in other voices (Zach, Dec 24)
   <\wb a'>8[ <\wa e' \wb g' \wc e''> <\wa fis' \wb fis' \wc fis''>] |  % Ww 2 fis' (Zach, Dec 24; Forte 6 had a', Spencer f')
   <\wb g'>8[ <\wa fis' \wb a' \wc fis''> <\wa a' \wb b' \wc a''>16 <\wa gis'~ \wb c''~ \wc gis''~>] |  % bar 12: Ww 2 bes' -> a' on beat 2 (Forte 2), then b'16 c''~ (Zach, Dec 24)
   <\wa gis' \wb c'' \wc gis''>4. |

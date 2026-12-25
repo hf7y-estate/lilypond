@@ -80,6 +80,5 @@
 
 ## Later (Zach)
 
-- Harmonies: develop harmonies under the melodies, to fit the players' ranges and to be more expressive harmonically. Waiting for Spencer's pitch rewrite.
 - Percussion: more elaborate lines, developed with transitions. Not notated: shared as the recording.
 - Solos: the same for the trumpets and tuba (their A bars 10-13 under the cue before them); so far only the trombone and winds.

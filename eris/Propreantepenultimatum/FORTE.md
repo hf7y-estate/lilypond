@@ -188,3 +188,7 @@ Spencer's 6-9 identity for Ww2 is lost, as FORTE.md notes.
 - Segment time grid: B3 and A phrase boundaries as in the first pass; bar numbers 73-76 / 77-80 assumed from that segmentation (the changed note times match bar 75 and bar 79 beat 4).
 - HEAD also changed the winds' solo cue to Ww2's line only (clarinet, `wwSolo`) and its label; that is a part-page change, not in the MIDI, not audited.
 - Alternatives were ranked by the same weighted classes only; they are not claimed to sound better.
+
+## Harmony work
+
+Harmonies under the melodies (fitting the players' ranges, more expressive) go through these Forte passes; the separate HANDOFF item waiting on Spencer's rewrite was dropped (Zach, 2026-12-25: "we are already doing this with forte").

@@ -12,6 +12,7 @@
 | `Propreantepenultimatum_Spencer_Winds.ily` | What the winds and trumpet pages share: the cue scores, `ww-instruments`, `ww-ranges` and the range colouring, `\cueTromboneSolo` (A2 with the winds' solo). |
 | `Propreantepenultimatum_Spencer_Winds-part.ily`, `_Trumpets-part.ily` | The one-player page layouts (Fl/Cl/ASx; Tpt1/Tpt2). |
 | `propreantepenultimatum.xml` | Spencer's original. |
+| `propreantepenultimatum-2026-12-25.xml` | Spencer's newer MusicXML from Logic, Dec 25: 10 parts, 348 bars. |
 | `audio-clips.sh`, `audio-links.py` | The clips (times from the MIDI) and the short score with play buttons linking to the clips in Drive (positions and durations read off the score and clips). |
 | `archive/eris-propreantepenultimatum-2025/` (repo root) | The earlier arrangement and the C glissando sketch (issue #40). |
 

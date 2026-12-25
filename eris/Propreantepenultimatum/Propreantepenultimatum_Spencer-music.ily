@@ -153,10 +153,20 @@ shortScore = #(define-music-function (m) (ly:music?)
   (if (eq? #t (ly:parser-lookup 'shortDetails)) m #{ \removeWithTag #'detail $m #}))
 % trombone A5 an octave up, for the short score (the trombone part writes A5
 % out an octave up instead); written only, the MIDI plays the written octave
+% \spNew: a note of Spencer's Dec 25 (new or changed against the chart before it),
+% coloured while showSpencerNew is ##t (Zach, 2026-12-25: "use colors to show")
+showSpencerNew = ##t
+spencerBlue = #(rgb-color 0.05 0.35 0.85)
+spNew = #(define-music-function (m) (ly:music?)
+  (if showSpencerNew
+      (for-each (lambda (e) (ly:music-set-property! e 'tweaks
+                  (cons (cons 'color spencerBlue) (ly:music-property e 'tweaks))))
+                (extract-typed-music m 'note-event)))
+  m)
 tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clear of the 4x
 spencer-tbn-A = \concert {
   \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) | }
-  g8 r8 r4 a2( | b4) r8 cis'8 r4 a8 r8 |  % bar 13's last note a (concert E3, mid-staff; Zach, Dec 24: was E2, G2, Forte 1's A2, Spencer's C-sharp3)
+  g8 r8 r4 a2( | b8) \spNew c'8 cis'4 r4 a8 r8 |  % bar 12: Spencer's passing C (S6, Zach, 2026-12-25: concert F-sharp G G-sharp, was F-sharp r G-sharp); bar 13's last note a (concert E3, mid-staff; Zach, Dec 24: was E2, G2, Forte 1's A2, Spencer's C-sharp3)
 }
 spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)
@@ -465,16 +475,6 @@ winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
 % B-flat neighbour (his D Eb D); time 2 the pedal under the melody (Ww 2, as
 % winds-body); time 3 the pedal in octaves (Ww 1 a, Ww 2 a', the flute a'').
 % The parts and the MIDI read these; the short score and trumpet 2 keep winds-body.
-% \spNew: a note of Spencer's Dec 25 (new or changed against the chart before it),
-% coloured while showSpencerNew is ##t (Zach, 2026-12-25: "use colors to show")
-showSpencerNew = ##t
-spencerBlue = #(rgb-color 0.05 0.35 0.85)
-spNew = #(define-music-function (m) (ly:music?)
-  (if showSpencerNew
-      (for-each (lambda (e) (ly:music-set-property! e 'tweaks
-                  (cons (cons 'color spencerBlue) (ly:music-property e 'tweaks))))
-                (extract-typed-music m 'note-event)))
-  m)
 % (his downbeat D after each rep is left out: Zach, 2026-12-25)
 winds-time-one = {
   r8[ <\wa a> <\wa a>] | r8[ <\wa a> <\wa a>] | r8[ <\wa \spNew a> <\wa bes>16 <\wa a>] |

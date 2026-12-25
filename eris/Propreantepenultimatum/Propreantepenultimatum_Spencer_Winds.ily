@@ -190,17 +190,18 @@ cueTptTwoSolo = #(define-scheme-function (tr solo) (ly:pitch? ly:music?) #{
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
         << \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 2/2
              \tptSix { \tptTwoFour } \bar "||" }
-           { \override Staff.BarLine.allow-span-bar = ##f s1*3
+           { \override Staff.BarLine.allow-span-bar = ##f s1*6 \break s1*3  % two systems: times 1-2, then time 3 and the tail
              \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s1*4 } >>
       \new Staff \with { printKeyCancellation = ##f }
-        << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
+        << { \stopStaff s1*9 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
            { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
-             \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
+             \override Staff.Clef.stencil = ##f  % none at the cue's second system, where the staff is still stopped
+             \stopStaff s1*9 \startStaff \revert Staff.Clef.stencil \set Staff.forceClef = ##t
              <>^\markup \italic "solo" #solo } >>
     >> \layout { \cueLayout } } #})
 % the solos under it: trumpet 1's A tail; the tuba's, the lower player only (Zach, Dec 25)
 tptOneSolo = #(define-music-function (tr) (ly:pitch?) #{ \clef treble \transpose #tr c' \cut $(a-tail spencer-tpt-one-A) #})
-tubaSolo = { \clef bass \cut $(a-tail spencer-tuba-A-line) }
+tubaSolo = { \clef bass \cut \transpose c c' $(a-tail spencer-tuba-A-line) }  % the octaves' upper note (Zach, 2026-12-25)
 % the winds' A3 cue with trumpet 2's solo under its last four bars (its A
 % bars 10-13: Ww 1's line of the tail, 3/8), full size, in the page's key
 cueWindsSolo = #(define-scheme-function (tr) (ly:pitch?) #{

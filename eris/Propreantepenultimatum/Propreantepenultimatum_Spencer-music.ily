@@ -705,7 +705,7 @@ aPassesFive = #(define-music-function (key m five) (symbol? ly:music? ly:music?)
                                       ((= n spencer-a-count) five)
                                       (else m)))))
     (iota spencer-a-count 1))))
-through-tbn = \cut \aPassesFive #'tbn \spencer-tbn-A \spencer-tbn-A-five  % A2-A4 one line, A5 its own (Zach, 2026-12-25)
+through-tbn = \cut \aPassesFive #'tbn \spencer-tbn-A \transpose c c' \spencer-tbn-A-five  % A2-A4 one line, A5 its own an octave up, as the part (Zach, 2026-12-25: "A5 is A4 up an octave")
 form-tbn = \formOf \through-tbn \cut \spencer-tbn-B-played \cut \spencer-tbn-C
 through-tuba = \cut \aPasses #'tuba \spencer-tuba-A
 form-tuba = \formOf \through-tuba \cut \spencer-tuba-B \cut \spencer-tuba-C

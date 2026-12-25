@@ -152,6 +152,5 @@ passBracket = #(define-music-function (label m) (string? ly:music?)
      \override TextSpanner.outside-staff-priority = #100
      \spanAll $(ly:music-deep-copy m) #})
 markA = \mark \markup \box \bold "A"
-markB = \mark \markup \box \bold "B"
 markC = \mark \markup \box \bold "C"
 

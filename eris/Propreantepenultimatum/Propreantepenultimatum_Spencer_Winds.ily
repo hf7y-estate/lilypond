@@ -70,24 +70,10 @@ colourRange = #(define-music-function (p m) (scheme? ly:music?)
                                   (ly:music-property n 'tweaks))))))
               (extract-typed-music m 'note-event))
     m))
-wwStaff = #(define-music-function (p m) (integer? ly:music?)
-  (let ((inst (assv p ww-instruments)))
-    #{ \new Staff \with { instrumentName = #(cadr inst) \override Beam.stencil = #beam-rest-stub }
-         \colourRange #p \restsNearNotes \transpose #(caddr inst) c' { \clef treble #m } #}))
 % C for one player: the short score's folded C, that player's note of each chord
 wwC = #(define-music-function (p) (integer?)
   #{ \windsPlayer #p \cFold #(list spencer-tpt-two-C spencer-tpt-one-C) #})
-wwLayout = \layout { \partLayoutTied indent = 22\mm
-  \context { \Staff \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (minimum-distance . 8) (padding . 1)) }
-  \context { \Score \override SpacingSpanner.spacing-increment = #2 } }
-
 % A1 and A2 at cue size; a whole rest there (r1) is a bar rest (R1)
-% A: who plays before the winds, one pass each (a1 snare, a2 trombone), in 2/2 as written
-cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Snare" drumStyleTable = #percussion-style
-                                   \override StaffSymbol.line-count = #1 }
-      { \bpm \tempo 2 = 100 \mark \markup \box \bold "A1"
-        \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
-    \layout { \cueLayout } }
 % the trombone solo (Zach, Dec 24): the trombone's own A bars 10-13 (its A
 % loop's last four bars), played by one trombone under A1's last four bars
 tbnSolo = \dbl $(a-tail spencer-tbn-A)
@@ -136,10 +122,6 @@ wwPlayerStaff = #(define-music-function (p m) (integer? ly:music?)
 wwAMark = \markup \box \bold #(let ((ps (a-passes 'winds))) (format #f "A~a–~a" (car ps) (last ps)))
 
 % ---- cues for the trumpet parts ----------------------------------------------
-% A2 without the winds' solo
-cueTrombone = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone" }
-      { \clef bass \mark \markup \box \bold "A2" \counted \wholeRestsAsBarRests \cut \spencer-tbn-A \bar "||" }
-    \layout { \cueLayout } }
 % the chords' notes of the players PS (low to high, as \windsPlayer)
 windsPlayers = #(define-music-function (ps m) (list? ly:music?)
   (music-map
@@ -173,13 +155,6 @@ cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
         \time 3/8 \wwChordsPass \bar "||" }
     \layout { \cueLayout } } #})
 
-% A4: trumpet 2 alone (Ww 1's line), at cue size, in the key of the page (tr
-% as for \cueTromboneSolo): the cue for trumpet 1 and the tuba, who come in at A5
-cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
-  \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2" }
-      \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 3/8
-        \tptTwoFour \bar "||" }
-    \layout { \cueLayout } } #})
 % the same with a solo under it (Zach, Dec 25; trumpet 1's and the tuba's
 % pages): the A4 cue in 2/2 bars (one 3/8 bar over each, as in the short
 % score), and under its last four bars, full size, SOLO: the page's own A bars

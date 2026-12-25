@@ -6,11 +6,12 @@
 #   ./spencer.sh play [FROM]    build, render the MIDI to audio, play it in VLC
 #   ./spencer.sh watch [FROM]   rebuild and replay every time the .ly is saved (Ctrl-C stops)
 #   ./spencer.sh mp3            build, then write Propreantepenultimatum_Spencer.mp3
-#   ./spencer.sh parts          engrave the parts: Propreantepenultimatum_Spencer_Parts-<part>.ly -> .pdf
+#   ./spencer.sh part X [X..]   engrave only those parts (Ww Fl Cl ASx Tpt Tpt1 Tpt2 Tbn Tuba Perc, or score),
+#                               in parallel, into the book cache; prints each PDF path (about 3 s)
 #   ./spencer.sh bars           list the sections with their bars and start times
 #   ./spencer.sh book           short score + every part in one PDF (book_order): Propreantepenultimatum_Spencer_Book.pdf
-#                               (only the files changed since the last book, in parallel, stitched with pdfunite),
-#                               then the archive
+#                               (only the files changed since the last book, in parallel, stitched with pdfunite);
+#                               no audio, no Drive (that is archive)
 #   ./spencer.sh archive        refresh the Project Archive copy: short score, audio-links PDF, mp3, clips
 #                               (re-renders the audio only when the MIDI changed), then upload the
 #                               audio over the Drive files Spencer's links point to
@@ -139,14 +140,24 @@ case "${1:-play}" in
   build) build ;;
   full) SPENCER_BOOK= build ;;
   bars) [ -f "$midi" ] || build; seconds list ;;
-  parts)  # each part its own file: Propreantepenultimatum_Spencer_Parts-<part>.ly -> .pdf
-    log="$cache/parts.log"; : >"$log"
-    for p in "${parts[@]}"; do
-      if ! (cd "$here" && lilypond -I .. "$here/Propreantepenultimatum_Spencer_Parts-$p.ly") >>"$log" 2>&1 || grep -q 'error:' "$log"; then
-        grep -E -A3 'error' "$log" >&2 || tail -20 "$log" >&2; echo "spencer.sh: $p failed (log: $log)" >&2; exit 1
+  part)  # the named parts (or score) only, in parallel, into the book cache
+    shift; out="$cache/book"; mkdir -p "$out"; pids=(); names=()
+    for p in "$@"; do
+      if [ "$p" = score ]; then (cd "$here" && SPENCER_BOOK=- lilypond -I .. -o "$out/score" "$src") >"$out/score.log" 2>&1 &
+      else (cd "$here" && lilypond -I .. -o "$out/parts-$p" "$here/Propreantepenultimatum_Spencer_Parts-$p.ly") >"$out/$p.log" 2>&1 & fi
+      pids+=($!); names+=("$p")
+    done
+    fail=0
+    for i in "${!pids[@]}"; do
+      n=${names[$i]}; pdf="$out/parts-$n.pdf"; [ "$n" = score ] && pdf="$out/score.pdf"
+      if ! wait "${pids[$i]}" || grep -q 'error:' "$out/$n.log"; then
+        grep -E -A3 'error' "$out/$n.log" >&2 || tail -20 "$out/$n.log" >&2; echo "spencer.sh: $n failed" >&2; fail=1
+      else
+        grep -E 'warning: (barcheck|compress)' "$out/$n.log" | sed "s/^/$n: /" >&2 || true
+        echo "$pdf ($(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}') p)"
       fi
     done
-    ls "$here"/Propreantepenultimatum_Spencer_Parts-*.pdf | xargs -n1 basename ;;
+    exit $fail ;;
   book)
     # one LilyPond per file, all at once, and only for the files whose sources
     # changed since their last PDF; pdfunite stitches the score and the parts
@@ -180,8 +191,12 @@ case "${1:-play}" in
     pdfs=("$out/score.pdf"); for p in "${book_order[@]}"; do pdfs+=("$out/parts-$p.pdf"); done
     pdfunite "${pdfs[@]}" "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp"
     mv "$here/Propreantepenultimatum_Spencer_Book.pdf.tmp" "$here/Propreantepenultimatum_Spencer_Book.pdf"
-    echo "wrote Propreantepenultimatum_Spencer_Book.pdf (rebuilt: ${names[*]:-nothing})"
-    archive || echo "spencer.sh: archive failed (the book is written)" >&2 ;;
+    echo "wrote Propreantepenultimatum_Spencer_Book.pdf (rebuilt: ${names[*]:-nothing}; $(pdfinfo "$here/Propreantepenultimatum_Spencer_Book.pdf" | awk '/^Pages:/ {print $2}') pages)"
+    for p in score "${parts[@]}"; do  # every page of the book is one page; a squeezed one is not
+      f="$out/parts-$p.pdf"; [ "$p" = score ] && f="$out/score.pdf"
+      n=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}'); [ "$n" = 1 ] || echo "spencer.sh: $p is $n pages" >&2
+      [ "$p" != score ] && grep -q compressed "$out/$p.log" 2>/dev/null && echo "spencer.sh: $p compressed" >&2
+    done; true ;;
   archive) archive ;;
   mp3) build && render && lame --quiet -V2 "$wav" "$here/Propreantepenultimatum_Spencer.mp3" && echo "wrote Propreantepenultimatum_Spencer.mp3" ;;
   play) build && render && play "${2:-0}" ;;

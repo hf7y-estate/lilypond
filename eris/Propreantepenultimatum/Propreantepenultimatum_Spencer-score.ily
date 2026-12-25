@@ -156,6 +156,42 @@ bigRepeatOpen = \markup \with-color \watermarkGrey \center-column {
   \hspace #1 \general-align #Y #CENTER \filled-box #'(0 . 0.7) #'(0 . 14) #0
   \hspace #1.2 \general-align #Y #CENTER \override #'(baseline-skip . 3.2) \column { \draw-circle #0.8 #0 ##t \draw-circle #0.8 #0 ##t } } }
 repeatSignY = #-20  % the middle of A's second system, in staff spaces below its top staff
+% the first LEN of music M (a whole note = 1): sequences cut at LEN, a note
+% across it shortened (short score: A's copy of the phrase's first bars)
+#(define (take-music m len)
+   (let ((L (ly:music-length m)))
+     (cond
+       ((not (ly:moment<? len L)) (ly:music-deep-copy m))
+       ((music-is-of-type? m 'sequential-music)
+        (let loop ((els (ly:music-property m 'elements)) (acc '()) (left len))
+          (if (or (null? els) (not (ly:moment<? ZERO-MOMENT left)))
+              (make-sequential-music (reverse acc))
+              (let* ((e (car els)) (el (ly:music-length e)))
+                (if (ly:moment<? left el)
+                    (loop '() (cons (take-music e left) acc) ZERO-MOMENT)
+                    (loop (cdr els) (cons (ly:music-deep-copy e) acc) (ly:moment-sub left el)))))))
+       ((music-is-of-type? m 'simultaneous-music)
+        (make-simultaneous-music (map (lambda (e) (take-music e len)) (ly:music-property m 'elements))))
+       ((ly:music? (ly:music-property m 'element #f))
+        (let ((c (ly:music-deep-copy m)))
+          (ly:music-set-property! c 'element (take-music (ly:music-property m 'element) len)) c))
+       (else  ; a note, rest or chord: shorten it
+        (let ((c (ly:music-deep-copy m))
+              (f (ly:moment-div len L)))
+          (for-each (lambda (x)
+                      (let ((d (ly:music-property x 'duration #f)))
+                        (if (ly:duration? d)
+                            (ly:music-set-property! x 'duration
+                              (ly:make-duration (ly:duration-log d) (ly:duration-dot-count d)
+                                (* (ly:duration-scale d) (ly:moment-main f)))))))
+                    (cons c (extract-typed-music c '(note-event rest-event skip-event))))
+          c)))))
+takeMusic = #(define-music-function (len m) (ly:moment? ly:music?) (take-music m len))
+% an A line (tail first) and, after its 3x, its phrase's first three bars again
+% (source units: half a printed bar, so 3/2)
+aThenBack = #(define-music-function (m) (ly:music?)
+  #{ $m \takeMusic #(ly:make-moment 3/2) $(a-tail-of m) #})
+#(define (a-tail-of m) (make-sequential-music (map ly:music-deep-copy (drop-right (ly:music-property m 'elements) 1))))
 spencer-form-print-A = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
@@ -167,12 +203,19 @@ spencer-form-print-A = {
   \tweak break-align-symbols #'(left-edge) \tweak outside-staff-priority ##f \tweak layer #-5
   \tweak Y-offset #repeatSignY \textMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
     \translate #'(-2.5 . 0) \general-align #X #RIGHT \general-align #Y #CENTER \bigRepeatOpen
-  % two lines, tail first: the 4-bar phrase (bars 1-4), then the 3x repeat (5-13)
-  s1*4 \break
+  % two lines, tail first: the 4-bar phrase (bars 1-4), then the 3x repeat
+  % (5-13) and, as the way back into the phrase, its first three bars again.
+  % Brackets: bars 1-3 the first time only ("1."), the copy every time but the
+  % last ("1.–4."): so each pass reads phrase, 3x, and the last ends on the 3x
+  \set Score.repeatCommands = #'((volta "1."))
+  s1*3 \set Score.repeatCommands = #'((volta #f))
+  s1 \break
   % the 3x repeat's count at its start, over a start-repeat bar line (forced:
-  % LilyPond leaves it out at a line's start)
-  \bar ".|:" \numRepeats "3×"
+  % LilyPond leaves it out at a line's start); -||: the double bar ends system 1
+  \bar ".|:-||" \numRepeats "3×"
   s1*3
+  \set Score.repeatCommands = #'(end-repeat (volta "1.–4."))  % the 3x's end too: repeatCommands replaces it
+  s1*3 \set Score.repeatCommands = #'((volta #f)) \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
   \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \formMarkA }
@@ -195,19 +238,19 @@ spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #7
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new DrumStaff = "Snare" \with { instrumentName = \nameSnA
       drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
-    { \sectionWatermark "A" #indentAFirst \cut \spencerDrums \spencer-snare-A }
+    { \sectionWatermark "A" #indentAFirst \cut \spencerDrums \aThenBack \spencer-snare-A }
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
-    << \spencer-form-print-A { \clef bass \tbnDetailA \cut \spencer-tbn-A } >>
+    << \spencer-form-print-A { \clef bass \tbnDetailA \cut \aThenBack \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
   \new Staff = "Winds" \with { instrumentName = \nameWwA
                                \override Beam.stencil = #beam-rest-stub }
-    { \clef treble \tptSix \spencer-winds-tpt-print }
+    { \clef treble \tptSix { \spencer-winds-tpt-print \takeMusic #(ly:make-moment 9/8) \keepWithTag #'score \windsTail } }
   \new GrandStaff \with { instrumentName = \nameBraceA } <<
     \new Staff = "Trumpet 1" \with { instrumentName = \nameTptA \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
-      { \clef treble \cut \spencer-tpt-one-A }
+      { \clef treble \cut \aThenBack \spencer-tpt-one-A }
     \new Staff = "Tuba" \with { instrumentName = \nameTbaA
                                 }
-      { \clef bass \cut \transpose c c' \spencer-tuba-A-line }  % the octaves' upper note only
+      { \clef bass \cut \transpose c c' \aThenBack \spencer-tuba-A-line }  % the octaves' upper note only
   >>
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba

@@ -178,7 +178,7 @@ cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
 cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2" }
       \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 3/8
-        \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
+        \tptTwoFour \bar "||" }
     \layout { \cueLayout } } #})
 % the same with a solo under it (Zach, Dec 25; trumpet 1's and the tuba's
 % pages): the A4 cue in 2/2 bars (one 3/8 bar over each, as in the short
@@ -189,7 +189,7 @@ cueTptTwoSolo = #(define-scheme-function (tr solo) (ly:pitch? ly:music?) #{
       \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2"
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
         << \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 2/2
-             \tptSix { \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail } \bar "||" }
+             \tptSix { \tptTwoFour } \bar "||" }
            { \override Staff.BarLine.allow-span-bar = ##f s1*3
              \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s1*4 } >>
       \new Staff \with { printKeyCancellation = ##f }
@@ -217,7 +217,7 @@ cueWindsSolo = #(define-scheme-function (tr) (ly:pitch?) #{
              \override Staff.Clef.stencil = ##f  % none at the cue's second system, where the staff is still stopped
              \time 3/8 \stopStaff s4.*9 \startStaff \revert Staff.Clef.stencil \set Staff.forceClef = ##t
              \clef treble <>^\markup \italic "solo"
-             \restsNearNotes \transpose #tr c' { \keepWithTag #'part \windsPlayer 1 \windsTail } } >>
+             \restsNearNotes \transpose #tr c' { \tptTwoTailFour } } >>  % the solo: its A4 tail (S4)
     >> \layout { \cueLayout } } #})
 
 % ---- cue for the trombone and tuba parts ---------------------------------------

@@ -16,7 +16,7 @@ tptAMark = \markup \box \bold #(if (= (length tpt-passes) 1)
                                    (format #f "A~a" (car tpt-passes))
                                    (format #f "A~a–~a" (car tpt-passes) (last tpt-passes)))
 % trumpet 2's A pass (Ww 1's line), in 3/8: a4 as written; a5 tptTwoFive
-tptTwoAPass = { \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail }
+tptTwoAPass = { \tptTwoFour }
 % A4's end: \counted's start-repeat bar for A5 (.|:) would leave the line
 % end bare; .|:-|| puts the || there and the repeat sign after the break
 endWithDouble = #(define-music-function (m) (ly:music?)

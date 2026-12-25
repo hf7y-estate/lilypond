@@ -465,11 +465,11 @@ winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
 % B-flat neighbour (his D Eb D); time 2 the pedal under the melody (Ww 2, as
 % winds-body); time 3 the pedal in octaves (Ww 1 a, Ww 2 a', the flute a'').
 % The parts and the MIDI read these; the short score and trumpet 2 keep winds-body.
-% \sp: a note of Spencer's Dec 25 (new or changed against the chart before it),
+% \spNew: a note of Spencer's Dec 25 (new or changed against the chart before it),
 % coloured while showSpencerNew is ##t (Zach, 2026-12-25: "use colors to show")
 showSpencerNew = ##t
 spencerBlue = #(rgb-color 0.05 0.35 0.85)
-sp = #(define-music-function (m) (ly:music?)
+spNew = #(define-music-function (m) (ly:music?)
   (if showSpencerNew
       (for-each (lambda (e) (ly:music-set-property! e 'tweaks
                   (cons (cons 'color spencerBlue) (ly:music-property e 'tweaks))))
@@ -477,15 +477,15 @@ sp = #(define-music-function (m) (ly:music?)
   m)
 % (his downbeat D after each rep is left out: Zach, 2026-12-25)
 winds-time-one = {
-  r8[ <\wa a> <\wa a>] | r8[ <\wa a> <\wa a>] | r8[ <\wa \sp a> <\wa bes>16 <\wa a>] |
+  r8[ <\wa a> <\wa a>] | r8[ <\wa a> <\wa a>] | r8[ <\wa \spNew a> <\wa bes>16 <\wa a>] |
 }
 winds-time-two = {
   r8[ <\wa a \wb c'> <\wa a \wb c'>] | r8[ <\wa a \wb e'> <\wa a \wb f'>] |
-  r8[ <\wa \sp a \wb fis'> <\wa bes \wb d'>16 <\wa a \wb c'>] |
+  r8[ <\wa \spNew a \wb fis'> <\wa bes \wb d'>16 <\wa a \wb c'>] |
 }
 winds-time-three = {
-  r8[ <\wa a \wb \sp a' \wc \sp a''> <\wa a \wb \sp a' \wc \sp a''>] | r8[ <\wa a \wb \sp a' \wc \sp a''> <\wa a \wb \sp a' \wc \sp a''>] |
-  r8[ <\wa \sp a \wb \sp a' \wc \sp a''> <\wa bes \wb \sp bes' \wc \sp bes''>16 <\wa a \wb \sp a' \wc \sp a''>] |
+  r8[ <\wa a \wb \spNew a' \wc \spNew a''> <\wa a \wb \spNew a' \wc \spNew a''>] | r8[ <\wa a \wb \spNew a' \wc \spNew a''> <\wa a \wb \spNew a' \wc \spNew a''>] |
+  r8[ <\wa \spNew a \wb \spNew a' \wc \spNew a''> <\wa bes \wb \spNew bes' \wc \spNew bes''>16 <\wa a \wb \spNew a' \wc \spNew a''>] |
 }
 #(define (winds-time k) (list-ref (list winds-time-one winds-time-two winds-time-three) (- k 1)))
 % bars 10-13 (Zach, Dec 24; concert, as winds-body): his line r8 d e | r8 e fis |
@@ -496,8 +496,8 @@ winds-time-three = {
 windsTail = {
   <\wb bes'>8[ <\wa d'? \wb a' \wc d''> <\wa e' \wb g' \wc e''>] |  % d'?: cautionary natural, after the body's last bar has d-flat' and d' in other voices (Zach, Dec 24)
   <\wb a'>8[ <\wa e' \wb g' \wc e''> <\wa fis' \wb fis' \wc fis''>] |  % Ww 2 fis' (Zach, Dec 24; Forte 6 had a', Spencer f')
-  <\wb g'>8[ <\wa \sp f' \wb a' \wc \sp bes''> <\wa \sp a' \wb b' \wc \sp c'''>16 <\wa \sp a'~ \wb c''~ \wc \sp c'''~>] |  % Ww 1 and the flute: Spencer's chords F+B-flat, A+C (S2, his last bar a third up; Zach, 2026-12-25), held into bar 13  % bar 12: Ww 2 bes' -> a' on beat 2 (Forte 2), then b'16 c''~ (Zach, Dec 24)
-  <\wa \sp a' \wb c'' \wc \sp c'''>4. |
+  <\wb g'>8[ <\wa \spNew f' \wb a' \wc \spNew bes''> <\wa \spNew a' \wb b' \wc \spNew c'''>16 <\wa \spNew a'~ \wb c''~ \wc \spNew c'''~>] |  % Ww 1 and the flute: Spencer's chords F+B-flat, A+C (S2, his last bar a third up; Zach, 2026-12-25), held into bar 13  % bar 12: Ww 2 bes' -> a' on beat 2 (Forte 2), then b'16 c''~ (Zach, Dec 24)
+  <\wa \spNew a' \wb c'' \wc \spNew c'''>4. |
 }
 % In every pass the winds play (a3-a5), the times of the 3x repeat each player
 % plays: low to high, Ww 1 alone, then + Ww 2, then + Ww 3. (The short score numbers the note heads of the first chord
@@ -667,8 +667,20 @@ formWinds = #(define-music-function (p) (integer?)
 % own tail (the flute's, an octave down)
 tptTwoTailFive = \windsPlayer 1 \windsTail  % Zach's line, as Ww 1 (was the flute's tail an octave down)
 tptTwoFive = { \repeat volta 3 { \transpose c c' \windsPlayer 1 \winds-body } \tptTwoTailFive }
+% trumpet 2's A4 (Spencer, Dec 25: S4; Zach, 2026-12-25: "trumpet 2 'takes the
+% builds top' is a good design"; the tail "take spencer pitched from trumpet 2
+% last 3 measures"): the three times written out, the build's top -- time 1 the
+% pedal (Ww 1's line), time 2 Ww 2's melody, time 3 Ww 2's octave pedal -- then
+% Spencer's trumpet 2 tail r8 c' d' | r8 d' f' | r8 f' a'~, held into bar 13
+tptTwoTailFour = { r8[ \spNew c' \spNew d'] | r8[ \spNew d' \spNew f'] | r8[ f' \spNew a'~] | a'4. | }
+tptTwoFour = {
+  \windsPlayer 1 \winds-time-one \windsPlayer 2 \winds-time-two \windsPlayer 2 \winds-time-three
+  \tptTwoTailFour
+}
 tptTwoPass = #(define-music-function (pass) (integer?)
-  (if (= pass spencer-a-count) #{ \tptTwoFive #} #{ \windsPass 1 #pass #}))
+  (cond ((= pass spencer-a-count) #{ \tptTwoFive #})
+        ((= pass 4) #{ \tptTwoFour #})
+        (else #{ \windsPass 1 #pass #})))
 through-tptTwo = \sixPasses #'tptTwo #(lambda (n) #{ \tptTwoPass #n #})
 B-tptTwo = { \cut \spencer-tpt-two-B-played }
 C-tptTwo = { \cut \spencer-tpt-two-C }

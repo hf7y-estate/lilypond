@@ -18,7 +18,7 @@ tptOneStaff = \with { instrumentName = "Tpt 1"
   \cueWinds #(ly:make-pitch -1 6 -1/2)
   \score { \new Staff \with { instrumentName = "Tpt 2" }
       \colourRange #'tpt2 \transpose bes c' { \clef treble \time 3/8 \mark \markup \box \bold "A4"
-        \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
+        \tptTwoFour \bar "||" }
     \layout { \partLayoutTied } }
   \score { <<
       \new Staff \with \tptOneStaff

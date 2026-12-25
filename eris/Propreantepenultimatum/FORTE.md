@@ -17,14 +17,14 @@ Set-class analysis of the chart (sounding pitch, from the MIDI at f6f2f58/7da7c1
 
 | # | Where | Concert before → after | Source edit | Audit |
 |---|---|---|---|---|
-| Z1 | Winds, bar 75 (B, Spencer's bar 14 first half) | g'4. a'8 r4 bes'4 → g'4. <f' g' a'>8 r4 <f' gis' bes'>4 | `spencer-tpt-two-B-two` bar 14: `c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8` | pending |
-| Z2 | Trombone, bar 79 (B, Spencer's bar 16 first half) | aes4 → gis4 (respelled, same pitch) | `spencer-tbn-B-two-low`: `des8` → `cis8` | pending |
-| Z3 | Trombone, A bar 13 (solo bar 4), every A pass | A2 → G2 (row 1's note again) | `spencer-tbn-A`: `d8` → `c8` | pending |
+| Z1 | Winds, bar 75 (B, Spencer's bar 14 first half) | g'4. a'8 r4 bes'4 → g'4. <f' g' a'>8 r4 <f' gis' bes'>4 | `spencer-tpt-two-B-two` bar 14: `c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8` | fits, mild: verticals 4-20 → 5-27, 4-22 → 5-34 (supersets); chord 2 = 3-7, C chord 1's set; F-collection fit of bar 75 100% → 95.5% |
+| Z2 | Trombone, bar 79 (B, Spencer's bar 16 first half) | aes4 → gis4 (respelled, same pitch) | `spencer-tbn-B-two-low`: `des8` → `cis8` | no pitch change; G♯ suits (resolves up to A, matches Z1's gis) |
+| Z3 | Trombone, A bar 13 (solo bar 4), every A pass | A2 → G2 (row 1's note again) | `spencer-tbn-A`: `d8` → `c8` | neutral on verticals (A3/A4 bar 13 3-3 → 3-4); undoes the trombone's shared 5-24 phrase (now 5-9) |
 
 Notes:
 - 3: the winds pages print the trumpets' C (`cFold` of `spencer-tpt-two-C`, `spencer-tpt-one-C`), so trumpet 1 changed with Ww 3: they are one line.
 - 6: Zach's `<fis a fis'>` taken in the chord's own register (Ww 1 fis', Ww 2 a', Ww 3 fis''). Ww 2's tail is now B♭ A G | A G A | G A B | C, so its 6-9 set (Spencer's trumpet 1 bars 5-8) is gone, as the analysis said for its own version of 6.
-- 3 and 6 differ from the proposals, so their set classes below are the proposals', not the result's. Not re-analysed.
+- 3 and 6 differ from the proposals; their actual results are in the audit below (3: C chord 2 {A E} → 3-4 {A E Ab}, so C is 3-7 plus 3-4; 6: Ww 2's phrase 6-9 → 5-2, the winds' only ic1 clash gone).
 
 ## Analysis report (agent, sonnet; 238k tokens)
 
@@ -112,3 +112,78 @@ Considered and rejected (so you do not retry them)
 - "Rationalizing" here means moving toward the classes already prevailing (3-7/3-4/3-3, the shared 5-24, T/I exactness); A5's tutti verticals are inherently cluster-heavy (Bb against A, B natural against Bb), and some of that is Spencer's. Items 5 and 6 undo Zach's explicit choices.
 - Segmentation of B (Spencer's 2-bar blocks, including the 2/4 bar 69 in B1) is mine; B2/B3's sets for the winds are mostly the held A pedal, so their per-part set classes are trivial.
 - Sonorities include sustained notes, so a single held tone colours several attacks.
+
+
+## Audit of Zach's ideas (agent, sonnet/medium)
+
+# Forte audit 2: Z1, Z2, Z3 (and earlier changes 3, 6), concert pitch
+
+Read-only; nothing in the repo edited. Nothing auditioned. Method as before: `lilypond -I ..` render of 64a4f54 and 41a4d97 (git archive under `rev/`), MIDI parsed for sounding pitch, duration-weighted verticals (sonorities of 3+ pcs, held notes included), segments A body/A phrase/B1-B4/C. Scripts: `audit2.py`, `helpers2.py`, `run_a2..a7.py` in this folder. For changes 3 and 6 the "before" is the f6f2f58 render (already in `rev/`, before the six changes).
+
+Whole-piece MIDI diff 64a4f54 -> 41a4d97 (every pitched part, note by note): only Ww1 @295.5 A4->F4, @297 Bb4->F4; Ww2 @295.5 A4->G4, @297 Bb4->Ab4; Tbn A2->G2 at 102/154/206/258 (A2-A5 bar 13). Nothing else changed: Ww3, Tpt1, Tpt2, tuba untouched; the trombone bar-79 note is the same MIDI pitch (Z2). Ww3 is the flute, an octave up in B (A5/Bb5), as stated. Q positions: B3 = 286-302, bar 75 = 294-298 (chord 1 at 295.5, chord 2 at 297).
+
+## Z1 Winds bar 75 (B3), chords F G A then F G# Bb
+
+Per part (B3 set): Ww1 7-27 {A Bb C Db D F G} -> 7-27 (F was already in it); Ww2 7-27 -> 8-14 {+Ab}; Ww3 unchanged 7-27 (still A Bb line, top voice). Tpt1, Tpt2 7-27 unchanged. So the winds' shared B3 7-27 is now broken only by Ww2, which gets 8-14 (a superset).
+
+Verticals (bar 75 changes; others identical; Tbn D3 held, tuba Bb1 then C2, Tpt2 F4, Tpt1 A4/Bb4):
+
+| t (q) | dur | before | after |
+|---|---|---|---|
+| 294.0 | 1.5 | {A D G} 3-9 | same |
+| 295.5 | 1.5 | {A Bb D F} 4-20 | {A Bb D F G} 5-27 (contains 4-20) |
+| 297.0 | 1.0 | {Bb C D F} 4-22 | {Bb C D F Ab} 5-34 (contains 4-22) |
+
+Chord-only trichords (Ww1-3): {F G A} 3-6; {F Ab Bb} 3-7. The second is the exact set of C chord 1 ({Bb F Ab}, T0), and 3-7 is the spine class (A bar 1, B3, C).
+
+Section aggregates: B3 10-1 -> 10-1 (Ab was already there via the tuba); whole B 11-1 -> 11-1. Section class time: B3 4-20 3.5q -> 2.0q (the B3 dominant class), 4-22 1.0q gone, new 5-27 1.5q, 5-34 1.0q; 3-7 2.0, 5-29 2.0, 3-9 1.5, 3-3, 3-11 unchanged. Bar 75 alone aggregate 6-32 {A Bb C D F G} -> 7-23 {+Ab}.
+
+Collection fit (voice-time weighted): bar 75 F-collection 100% -> 95.5%, A-minor 79.5% -> 84.1% (A, Bb to F, G, Ab); B3 88.5 -> 87.5 F; whole B 82.1 -> 81.8 F. Negligible at section level.
+
+Direction: slightly toward (3-7 chord = C chord 1; new classes are strict supersets of the old ones; Ab is already in C's core 8-22 and in B3 via the tuba; the G#->A resolution in bar 76 is Ww2 Ab4 -> A4, clean) and slightly away (loses the F-collection purity of bar 75; 5-27 and 5-34 are not classes found elsewhere; B3's shared 7-27 now has Ww2 as the odd 8-14; new tritone Ab4/D3 and Ab4 vs Tpt1 Bb4/Ww3 Bb5 are only M2). No new ic1 inside the winds' chord (G and Ab are never simultaneous). Verdict: fits; mild, no objection. Spelling note: `<f' gis' bes'>` has an augmented 2nd/diminished 3rd inside the chord (F-G#-Bb); `aes` would read as a plain Bb9-type stack and matches Spencer's own aes in bars 73-74, but G# leads to the A of bar 76. Notational choice only; pitches same.
+
+Alternatives (one note each, relative to HEAD):
+| alt | change | chord 1 / chord 2 vertical | notes |
+|---|---|---|---|
+| Z1-a | Ww2 chord 1 G -> Ab (`<f' aes' a'>`) | {F Ab A} 3-3 (the winds' own chord class; the same set as A body bar 2 after change 5) / unchanged; vertical 5-27 -> 5-Z38 {A Bb D F Ab} 1.5q | keeps the G#; Ab becomes a common tone Ab-Ab in Ww2 then A; F-fit bar 75 93.2%; costs the 5-27 (a Z class replaces it) |
+| Z1-b | Ww2 chord 2 Ab -> G (`<f' g' bes'>`) | 5-27 / {Bb C D F G} 5-35 (pentatonic), chord {F G Bb} 3-7 | F-collection 100% again, B3 back to all-7-27, but drops the chromatic G# that is Zach's evident point; use only if he wants the cleanest fit |
+
+## Z2 Trombone bar 79: Ab -> G#
+
+Verified in the MIDI: pitch identical (Ab2 in both renders; trombone notes identical in every pass). So no set class, vertical, aggregate or fit changes at all (B4 classes and aggregate 9-11 identical before/after). The source `cis8` under `\concert` transposes to gis (LilyPond fourth-down: cis -> gis), and naturalize only touches double accidentals, so the page prints G#. I did not open the rendered PDF to see the printed accidental (unverified).
+Context: bar 79 trombone is C3 Bb2 Ab2 -> A2 Bb2 A2; against it Tpt1 A4 and Ww3 A5 sound at the Ab2 (vertical {Ab C D A}). G# fits: it is a minor 2nd below A (not an augmented unison, as Ab-A would be), it resolves upward to the A of bar 80, and it matches the gis of Z1's chord 2 (also resolving to A). It costs the stepwise flat descent C-Bb-Ab (Bb->G# is a diminished 3rd). Fine either way; G# is the tidier reading here.
+
+## Z3 Trombone A bar 13 last note: A2 -> G2
+
+Trombone phrase set (A2-A5; same as the solo's notes): 5-24 {A D E F# Ab} -> 5-9 {D E F# G Ab}. The set that equalled Ww1/Ww3/Tpt2's 5-24 (the first-pass reason for A2) is gone; 5-9 has no relation to it (not Z, not T/I). Leap Ab3 -> G2 is a minor 9th (was a major 7th).
+
+Verticals at bar 13 beat 3 (2.0q on the 3/8-era grid; bar 13 last note):
+| pass | before | after |
+|---|---|---|
+| A2 (trombone solo only) | {A} | {G} |
+| A3 / A4 (winds, +Tpt2 in A4) | {A C Ab} 3-3, 2.0q | {C G Ab} 3-4, 2.0q |
+| A5 (full) | {A C G Ab} 4-4, 1.0q | identical set: Tpt1 A4 and tuba G1/G2 already supply A and G |
+
+Aggregates unchanged (A3 phrase 9-6, A5 11-1). A3 whole: 3-3 5.0q -> 3.0q, 3-4 +2.0q (3-4 and 3-3 are both prevailing classes; a swap). A5: no change in any class. Collection fit unchanged (A3 phrase 61.2/61.2, A5 phrase 68.1/62.8 F/Am; A3 whole and A5 whole unchanged). G2 sounds the same pc as the tuba's G2 in A5 (unison with it).
+Direction: neutral on verticals (A5 untouched, A3/A4 3-3 <-> 3-4); away on the part level (loses the shared 5-24 identity the previous proposal bought; replaces it with 5-9). It is toward the F-collection only in the sense that G replaces A (both are in it).
+
+Alternatives (one note, keep final G2; relative to HEAD):
+| alt | change | trombone phrase | A5 bar-13 effect | A3/A4 effect |
+|---|---|---|---|---|
+| Z3-a | Ab3 -> A3 (4th note) | 5-23 {A D E F# G} (diatonic, A-major/D-major fragment) | {A B G Ab} 4-2 splits into {A B G} 3-6 (0.33q) + 4-2 (0.67q), F fit 68.1 -> 69.1 | {A B} 2-2 0.33q, {A B Ab} 3-2 0.67q |
+| Z3-b | Ab3 -> G3 | 4-11 {D E F# G} | {A B G Ab} 4-2 -> {A B G} 3-6 (0.33q) | {A B G} 3-6, {B G Ab} 3-3 |
+Both remove the trombone's Ab against the winds' Ab (the trombone Ab3 is in the 5-24 core, though). Neither restores 5-24; only reverting to A2 does that.
+
+## Earlier changes, actual results (f6f2f58 -> 64a4f54)
+
+Change 3 (C chord 2, Ww3 + Tpt1 A4 -> G#4, bars 85-88, 16q): vertical {A E} 2-5 -> {A E Ab} 3-4 (16q; the proposal's G would have given 3-7). C classes now 3-7 48q (chords 1, 3, 4) + 3-4 16q; C aggregate 8-22 {A Bb C D E F G Ab} -> 7-11 {A Bb C E F G Ab}; note the loss of D comes from change 4 (D3 -> C3), not 3. Chord 4 is now {Bb C G} 3-7 as proposed. 3-4 is a prevailing A/B class but C is no longer one class; the A-Ab semitone cluster of chord 2 is new in C (A3 pedal under Ab4). The "8-22 common core" is no longer exactly C's content.
+
+Change 6 (Ww2 A bar 11 third eighth, chord F#4 A4 F#5): Ww2 phrase 6-9 {A Bb B C F G} -> 5-2 {A Bb B C G} (line Bb A G A G A G A B C). A3/A4 vertical {E F F#} 3-1 -> {A E F#} 3-7 (1.33q; the spine class, better than the proposed 2-2/3-8); A5: {Bb E F F#} 4-5 (0.83q) and {A Bb E F F#} 5-6 (0.5q) -> both {A Bb E F#} 4-Z15 (1.33q total; 4-Z15 recurs in A5 body and B4). The only ic1 (Ww2 F vs F# in Ww1/Ww3) is gone. Combined with change 2 and Forte 1 the A5 phrase after 64a4f54: 4-4 3.0, 3-4 2.7, 4-13 1.3, 4-11 1.3, 3-5 1.3, 4-Z15 1.3, 3-6 1.0, 3-3 0.7; aggregate 11-1 -> 9-6 {A Bb B C D E F# G Ab} (Db and F gone, a side effect of changes 1, 2, 6 together).
+Spencer's 6-9 identity for Ww2 is lost, as FORTE.md notes.
+
+## Could not verify / caveats
+- Nothing auditioned. Printed accidental on the part pages not inspected (Z2).
+- Vertical classes include held notes of all players, so Z1's 5-27/5-34 are partly the held trombone D3 and tuba Bb1/C2; the winds' chord alone is 3-6 and 3-7.
+- Segment time grid: B3 and A phrase boundaries as in the first pass; bar numbers 73-76 / 77-80 assumed from that segmentation (the changed note times match bar 75 and bar 79 beat 4).
+- HEAD also changed the winds' solo cue to Ww2's line only (clarinet, `wwSolo`) and its label; that is a part-page change, not in the MIDI, not audited.
+- Alternatives were ranked by the same weighted classes only; they are not claimed to sound better.

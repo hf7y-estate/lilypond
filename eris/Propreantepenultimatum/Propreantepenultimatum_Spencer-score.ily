@@ -308,12 +308,12 @@ spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
   \new Staff \concert { \clef treble \time 2/2 \sectionWatermark "C" #indentC
     \set Score.currentBarNumber = #81  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
-    \repeat volta 2 { <d' d''>1~ q1 }
+    \repeat volta 2 { <d' cis''>1~ q1 }  % Forte 3
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <es' c''>1~ q1 } \formMarkEnd #'C #18 }
   \new Staff \concert { \clef bass \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }
     \repeat volta 2 { <d, a>1~ q1 }
     \repeat volta 2 { <es, bes>1~ q1 }
-    \repeat volta 2 { <f, g>1~ q1 } }
+    \repeat volta 2 { <f, f>1~ q1 } }  % Forte 4
 >>

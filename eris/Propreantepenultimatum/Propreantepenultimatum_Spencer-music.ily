@@ -156,7 +156,7 @@ shortScore = #(define-music-function (m) (ly:music?)
 tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clear of the 4x
 spencer-tbn-A = \concert {
   \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) | }
-  g8 r8 r4 a2( | b4) r8 cis'8 r4 fis8 r8 |
+  g8 r8 r4 a2( | b4) r8 cis'8 r4 d8 r8 |  % bar 13's last note d (concert A2; was fis, C-sharp3): Forte 1, Dec 24
 }
 spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)
@@ -268,9 +268,9 @@ spencer-kick-B = {
 }
 
 % ---- C: Spencer's bars 17-24 (long notes) -------------------------------------
-spencer-tpt-one-C = \concert { ees''1 ~ | ees''1 | d''1 ~ | d''1 | ees''1 ~ | ees''1 | c''1 ~ | c''1 | }
+spencer-tpt-one-C = \concert { ees''1 ~ | ees''1 | cis''1 ~ | cis''1 | ees''1 ~ | ees''1 | c''1 ~ | c''1 | }
 spencer-tpt-two-C = \concert { cis'1 ~ | cis'1 | d'1 ~ | d'1 | cis'1 ~ | cis'1 | ees'1 ~ | ees'1 | }
-spencer-tbn-C = \concert { bes1 ~ | bes1 | a1 ~ | a1 | bes1 ~ | bes1 | g1 ~ | g1 | }
+spencer-tbn-C = \concert { bes1 ~ | bes1 | a1 ~ | a1 | bes1 ~ | bes1 | f1 ~ | f1 | }  % chord 4 f (concert C3; was g, D3): Forte 4, Dec 24
 spencer-tuba-C = \concert { ees,1 ~ | ees,1 | d,1 ~ | d,1 | ees,1 ~ | ees,1 | f,1 ~ | f,1 | }
 spencer-cym-C = { R1 | r2 r4 r8 bes,8 | R1 | r2 r4 bes,8 bes,8 | R1 | r2 r4 r8 bes,8 | R1 | r2 bes,4 bes,4 | }
 spencer-snare-C = { \repeat unfold 4 { r4 e,4 r4 e,4 | r4 e,4 r4 e,8 e,8 | } }
@@ -414,18 +414,18 @@ wc = #(define-music-function (m) (ly:music?) #{ \wwOnly 3 $m #})
 % r8 g g | r8 gis a | r8 a b16 cis (an octave down, g').
 % (\wwOnly, above: a note one player plays alone; unused since bar 2 is r8 e f.)
 winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
-  r8[ <a c' g'> <a c' g'>] | r8[ <a e' gis'> <a f' a'>] |
+  r8[ <a c' g'> <a c' g'>] | r8[ <a e' gis'> <a f' gis'>] |  % Ww 3's a' -> gis': Forte 5, Dec 24
   r8[ <des' fis' a'> <bes d' b'>16 <a c' cis''>] |
 }
 % bars 10-13 (Zach, Dec 24; concert, as winds-body): his line r8 d e | r8 e fis |
 % r8 fis a16 gis~ | gis4. in octaves, Ww 1 low (d'), the flute high (d''); Ww 2
 % Spencer's descending line, his trumpet 1 in bars 7-8 (es d c | d c bes |
 % c es e | f, quarter-note triplets, so one eighth each here), moved to A:
-% bes a g | a g f | g bes b | c. Each note is its player's (\wa \wb \wc).
+% bes a g | a g f | g bes b | c; since Dec 24 (FORTE.md) bes a g | a g a | g a b | c. Each note is its player's (\wa \wb \wc).
 windsTail = {
   <\wb bes'>8[ <\wa d' \wb a' \wc d''> <\wa e' \wb g' \wc e''>] |
-  <\wb a'>8[ <\wa e' \wb g' \wc e''> <\wa fis' \wb f' \wc fis''>] |
-  <\wb g'>8[ <\wa fis' \wb bes' \wc fis''> <\wa a' \wb b'~ \wc a''>16 <\wa gis'~ \wb b' \wc gis''~>] |
+  <\wb a'>8[ <\wa e' \wb g' \wc e''> <\wa fis' \wb a' \wc fis''>] |  % Ww 2 f' -> a': Forte 6, Dec 24
+  <\wb g'>8[ <\wa fis' \wb a' \wc fis''> <\wa a' \wb b'~ \wc a''>16 <\wa gis'~ \wb b' \wc gis''~>] |  % bar 12: Ww 2 bes' -> a' on beat 2 (Forte 2, Dec 24)
   <\wa gis' \wb c'' \wc gis''>4. |
 }
 % In every pass the winds play (a3-a5), the times of the 3x repeat each player
@@ -585,7 +585,7 @@ throughWinds = #(define-music-function (p) (integer?)
 B-winds = { \cut \spencer-winds-B-played }  % the chords (Winds part)
 bWinds = #(define-music-function (p) (integer?) #{ \windsPlayer #p \B-winds #})  % one player (MIDI)
 % C: the trumpets' held notes as chords (trumpet 2 below, trumpet 1 above), as the wind parts print it
-C-winds = \cut \concert { <cis' ees''>1~ | q1 | <d' d''>1~ | q1 | <cis' ees''>1~ | q1 | <ees' c''>1~ | q1 | }
+C-winds = \cut \concert { <cis' ees''>1~ | q1 | <d' cis''>1~ | q1 | <cis' ees''>1~ | q1 | <ees' c''>1~ | q1 | }
 % the octave a player takes B in, in its part, the MIDI and the long score (the
 % Winds page and the short score keep the written octave): the flute an octave up.
 % For \transpose c: c' is an octave up, c no change.

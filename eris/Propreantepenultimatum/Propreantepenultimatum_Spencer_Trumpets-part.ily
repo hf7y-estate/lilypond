@@ -28,15 +28,14 @@ tptA = #(if (= tptPlayer 1)
    #{ \time 3/8 \mark \markup \box \bold "A4" \tptTwoAPass
       \break \mark \markup \box \bold "A5" \endWithDouble \counted \keepWithTag #'part \tptTwoFive #})
 % trumpet 1's cue of trumpet 2's a4, after the winds' (A3)
-cueTptTwo = \cueTptTwoA #tpt-bes
+cueTptTwo = \cueTptTwoSolo #tpt-bes  % with trumpet 1's solo under it
 tptB = #(if (= tptPlayer 1) #{ \cut \spencer-tpt-one-B-played #} #{ \B-tptTwo #})
 tptC = #(if (= tptPlayer 1) #{ \cFold #(list spencer-tpt-one-C) #} #{ \cFold #(list spencer-tpt-two-C) #})
 \book { \paper { \partPaper
     system-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1))
     score-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1)) }
   \header { instrument = #(format #f "Trumpet ~a in B♭" tptPlayer) }
-  \cueWinds #tpt-bes
-  $(if (= tptPlayer 1) cueTptTwo *unspecified*)
+  $(if (= tptPlayer 1) cueTptTwo #{ \cueWinds #tpt-bes #})  % trumpet 1: only trumpet 2's A4, with its solo (Zach, Dec 25)
   \score { \tptPlayerStaff { #(if (= tptPlayer 1) #{ \sixToCut \mark \tptAMark #} #{ #}) \tptA \bar "||" }
     \layout { \partLayoutTied } }
   \score { \tptPlayerStaff { #(if (= tptPlayer 1) #{ #} #{ \sixToCut #}) \mark \markup \box \bold "B" \tptB \bar "||" }

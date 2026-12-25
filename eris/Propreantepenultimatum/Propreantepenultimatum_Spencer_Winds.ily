@@ -181,6 +181,24 @@ cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
       \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 3/8
         \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
     \layout { \cueLayout } } #})
+% the same, for trumpet 1's page (Zach, Dec 25): the A4 cue in 2/2 bars (one
+% 3/8 bar over each, as in the short score), and under its last four bars, full
+% size, trumpet 1's solo: its own A bars 10-13, its lead-in to A5
+cueTptTwoSolo = #(define-scheme-function (tr) (ly:pitch?) #{
+  \score { \new StaffGroup \with { \omit SystemStartBracket } <<
+      \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2"
+          \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
+        << \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 2/2
+             \tptSix { \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail } \bar "||" }
+           { \override Staff.BarLine.allow-span-bar = ##f s1*3
+             \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s1*4 } >>
+      \new Staff \with { printKeyCancellation = ##f }
+        << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
+           { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
+             \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
+             \clef treble <>^\markup \italic "solo"
+             \transpose #tr c' \cut $(a-tail spencer-tpt-one-A) } >>
+    >> \layout { \cueLayout } } #})
 
 % ---- cue for the trombone and tuba parts ---------------------------------------
 % B's first bars, which they rest (trumpet 1's first three bars), at cue size,

@@ -204,7 +204,9 @@ octaves = #(define-music-function (m) (ly:music?)
         x)) m))
 spencer-tuba-A-line = \concert {  % one line (the octaves' lower note); spencer-tuba-A doubles it
   \repeat volta 3 { ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 | }
-  ees,16 d,8. r4 ees,16 d,8. r8. d,16 | c,4 r8 c,8 c,8 des,16 c, c,8 des,16 c,16 |
+  ees,16 d,8. r4 ees,16 d,8. r8. d,16 | \spNew cis,4 r8 \spNew bes,,8 c,8 des,16 c, \spNew ees,8 \spNew ees,16 \spNew d,16 |
+  % Spencer Dec 25 (S8, Zach 2026-12-25 "Take his pitches"; durations the chart's): tail bar 12 concert G-sharp1 ... F1
+  % (was G G), bar 13's second half B-flat B-flat A (was G A-flat G); rep bar 3's G was already his
 }
 spencer-tuba-A = \octaves \spencer-tuba-A-line
 

@@ -13,6 +13,14 @@ Set-class analysis of the chart (sounding pitch, from the MIDI at f6f2f58/7da7c1
 | 5 | Ww 3, A body bar 2, 3rd eighth | A4 → G♯4 (Ww 3 now gis gis) | `winds-body`: `<a f' a'>` → `<a f' gis'>` | "okay as gis" |
 | 6 | Ww 2, A bar 11, 3rd eighth | chord F♯4 F4 F♯5 → F♯4 A4 F♯5 (proposed Ww 2 E4) | `windsTail`: `\wb f'` → `\wb a'` | "change the chord to <fis a fis'>" |
 
+## Zach's ideas, audited by the same Forte pass (Dec 24)
+
+| # | Where | Concert before → after | Source edit | Audit |
+|---|---|---|---|---|
+| Z1 | Winds, bar 75 (B, Spencer's bar 14 first half) | g'4. a'8 r4 bes'4 → g'4. <f' g' a'>8 r4 <f' gis' bes'>4 | `spencer-tpt-two-B-two` bar 14: `c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8` | pending |
+| Z2 | Trombone, bar 79 (B, Spencer's bar 16 first half) | aes4 → gis4 (respelled, same pitch) | `spencer-tbn-B-two-low`: `des8` → `cis8` | pending |
+| Z3 | Trombone, A bar 13 (solo bar 4), every A pass | A2 → G2 (row 1's note again) | `spencer-tbn-A`: `d8` → `c8` | pending |
+
 Notes:
 - 3: the winds pages print the trumpets' C (`cFold` of `spencer-tpt-two-C`, `spencer-tpt-one-C`), so trumpet 1 changed with Ww 3: they are one line.
 - 6: Zach's `<fis a fis'>` taken in the chord's own register (Ww 1 fis', Ww 2 a', Ww 3 fis''). Ww 2's tail is now B♭ A G | A G A | G A B | C, so its 6-9 set (Spencer's trumpet 1 bars 5-8) is gone, as the analysis said for its own version of 6.

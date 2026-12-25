@@ -89,7 +89,7 @@ spencer-tpt-two-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
 }
 spencer-tpt-two-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8. d''16 r8 ees''8 | d''8 d'' d'' d'' |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4)
+  c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8 | d''8 d'' d'' d'' |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4); bar 75 Zach, Dec 24: concert g'4. <f' g' a'>8 r4 <f' gis' bes'>4 (was g'4. a'8 r4 bes'4)
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
@@ -156,7 +156,7 @@ shortScore = #(define-music-function (m) (ly:music?)
 tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clear of the 4x
 spencer-tbn-A = \concert {
   \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) | }
-  g8 r8 r4 a2( | b4) r8 cis'8 r4 d8 r8 |  % bar 13's last note d (concert A2; was fis, C-sharp3): Forte 1, Dec 24
+  g8 r8 r4 a2( | b4) r8 cis'8 r4 c8 r8 |  % bar 13's last note c (concert G2; Forte 1 made it A2, Zach then G2; was fis, C-sharp3), Dec 24
 }
 spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)
@@ -166,7 +166,7 @@ spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
 }
 spencer-tbn-B-two-low = \concert {  % source bars 15-16
   c'8 c' c' c' | bes4 a8 g8 |  % 15 (first bar: four quarters, as bar 11)
-  f8. ees16 r8 des8 | d8 ees16 d d'8 ees'16 d'16 |  % 16 (Zach, Dec 24, concert: c4. bes8 r4 aes4 | a4 bes8 a a'4 bes8 a; was f4. es8 r4 f4 | c4 d8 c c4 d8 c in D)
+  f8. ees16 r8 cis8 | d8 ees16 d d'8 ees'16 d'16 |  % 16 (Zach, Dec 24, concert: c4. bes8 r4 gis4 (bar 79: was aes4) | a4 bes8 a a'4 bes8 a; was f4. es8 r4 f4 | c4 d8 c c4 d8 c in D)
 }
 spencer-tbn-B-two = {  % B's systems 3-4 (source bars 13-16)
   R1 |  % 13 (high block)

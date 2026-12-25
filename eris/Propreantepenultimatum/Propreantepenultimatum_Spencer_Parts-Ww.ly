@@ -13,7 +13,7 @@
     system-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1))
     score-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1)) }
   \header { instrument = "Winds" }
-  \cueTromboneSolo c' \keepWithTag #'part \windsTail
+  \cueTromboneSolo c' \wwSolo
   \score { \new Staff \with { \override Beam.stencil = #beam-rest-stub }
       \restsNearNotes { \clef treble \cutToSix \mark \wwAMark \counted \wwChordsA }
     \layout { \partLayoutTied } }

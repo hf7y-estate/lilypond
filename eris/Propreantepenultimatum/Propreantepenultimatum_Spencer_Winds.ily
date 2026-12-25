@@ -107,11 +107,12 @@ cueSnareSolo = \score { \new StaffGroup \with { \omit SystemStartBracket } <<
              \clef bass <>^\markup \italic "solo" \tbnSolo } >>
     >> \layout { \cueLayout } }
 % A2, with the winds' solo under the trombone's last four bars: the winds'
-% own A bars 10-13 (windsTail, their A loop's last four bars), the page's line
-% of it (solo: one player of the page plays it), at full size, in 3/8 over the
+% own A bars 10-13 (windsTail, their A loop's last four bars), Ww 2's line only
+% (the clarinet solo, Zach, Dec 24: wwSolo), on every wind page, at full size, in 3/8 over the
 % 2/2 bars as in the short score, in the key of the page (tr: the
 % instrument's written pitch for concert c', as in \transpose).
 % Bar lines run through both staves where the solo plays (not before it starts).
+wwSolo = \windsPlayer 2 \keepWithTag #'part \windsTail  % the clarinet's (Ww 2) line of the tail
 cueTromboneSolo = #(define-scheme-function (tr solo) (ly:pitch? ly:music?) #{
   \score { \new StaffGroup \with { \omit SystemStartBracket } <<
       \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone"
@@ -123,7 +124,7 @@ cueTromboneSolo = #(define-scheme-function (tr solo) (ly:pitch? ly:music?) #{
         << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
            { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
              \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
-             \clef treble <>^\markup \italic "solo"
+             \clef treble <>^\markup \italic "Clarinet solo"
              \restsNearNotes \transpose #tr c' { \tptSix #solo } } >>
     >> \layout { \cueLayout } } #})
 % ---- one player, written pitch (the Flute, Clarinet and Alto Sax parts) -----

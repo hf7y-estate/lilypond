@@ -421,11 +421,11 @@ winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
 % r8 fis a16 gis~ | gis4. in octaves, Ww 1 low (d'), the flute high (d''); Ww 2
 % Spencer's descending line, his trumpet 1 in bars 7-8 (es d c | d c bes |
 % c es e | f, quarter-note triplets, so one eighth each here), moved to A:
-% bes a g | a g f | g bes b | c; since Dec 24 (FORTE.md) bes a g | a g a | g a b | c. Each note is its player's (\wa \wb \wc).
+% bes a g | a g f | g bes b | c; since Dec 24 (FORTE.md, then Zach) bes a g | a g fis | g a b16 c~ | c4. Each note is its player's (\wa \wb \wc).
 windsTail = {
   <\wb bes'>8[ <\wa d' \wb a' \wc d''> <\wa e' \wb g' \wc e''>] |
-  <\wb a'>8[ <\wa e' \wb g' \wc e''> <\wa fis' \wb a' \wc fis''>] |  % Ww 2 f' -> a': Forte 6, Dec 24
-  <\wb g'>8[ <\wa fis' \wb a' \wc fis''> <\wa a' \wb b'~ \wc a''>16 <\wa gis'~ \wb b' \wc gis''~>] |  % bar 12: Ww 2 bes' -> a' on beat 2 (Forte 2, Dec 24)
+  <\wb a'>8[ <\wa e' \wb g' \wc e''> <\wa fis' \wb fis' \wc fis''>] |  % Ww 2 fis' (Zach, Dec 24; Forte 6 had a', Spencer f')
+  <\wb g'>8[ <\wa fis' \wb a' \wc fis''> <\wa a' \wb b' \wc a''>16 <\wa gis'~ \wb c''~ \wc gis''~>] |  % bar 12: Ww 2 bes' -> a' on beat 2 (Forte 2), then b'16 c''~ (Zach, Dec 24)
   <\wa gis' \wb c'' \wc gis''>4. |
 }
 % In every pass the winds play (a3-a5), the times of the 3x repeat each player

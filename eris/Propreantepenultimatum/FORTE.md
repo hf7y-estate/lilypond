@@ -19,7 +19,8 @@ Set-class analysis of the chart (sounding pitch, from the MIDI at f6f2f58/7da7c1
 |---|---|---|---|---|
 | Z1 | Winds, bar 75 (B, Spencer's bar 14 first half) | g'4. a'8 r4 bes'4 → g'4. <f' g' a'>8 r4 <f' gis' bes'>4 | `spencer-tpt-two-B-two` bar 14: `c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8` | fits, mild: verticals 4-20 → 5-27, 4-22 → 5-34 (supersets); chord 2 = 3-7, C chord 1's set; F-collection fit of bar 75 100% → 95.5% |
 | Z2 | Trombone, bar 79 (B, Spencer's bar 16 first half) | aes4 → gis4 (respelled, same pitch) | `spencer-tbn-B-two-low`: `des8` → `cis8` | no pitch change; G♯ suits (resolves up to A, matches Z1's gis) |
-| Z3 | Trombone, A bar 13 (solo bar 4), every A pass | A2 → G2, then E2 (Zach, Dec 24: "e or dis") | `spencer-tbn-A`: `d8` → `c8` → `a,8` | neutral on verticals (A3/A4 bar 13 3-3 → 3-4); undoes the trombone's shared 5-24 phrase (now 5-9) |
+| Z3 | Trombone, A bar 13 (solo bar 4), every A pass | A2 → G2, then E2, then E3 mid-staff (Zach, Dec 24) | `spencer-tbn-A`: `d8` → `c8` → `a,8` → `a8` | neutral on verticals (A3/A4 bar 13 3-3 → 3-4); undoes the trombone's shared 5-24 phrase (now 5-9) |
+| Z4 | Ww 2 tail (the clarinet solo), bars 10-13 | bes a g \| a g a \| g a b \| c → bes a g \| a g fis \| g a b16 c~ \| c4. (supersedes 6's a') | `windsTail` Ww 2: bar 11 `\wb fis'`, bar 12 `\wb b'16 \wb c''~` | not audited |
 
 Notes:
 - 3: the winds pages print the trumpets' C (`cFold` of `spencer-tpt-two-C`, `spencer-tpt-one-C`), so trumpet 1 changed with Ww 3: they are one line.

@@ -1,0 +1,19 @@
+# Spencer's Dec 25 material
+
+Source: Spencer's reply of 2026-12-25 08:15 ("I'll do my best to convert this to a legible format but I think this is better."), attachment `propreantepenultimatum.xml`, saved here as `propreantepenultimatum-2026-12-25.xml` (Logic Pro, 348 bars of 4/4 at quarter = 200, 10 parts). His `preantepenultimatum.mp3` (16.6 MB) was too big for the Gmail download tool and is not here.
+
+His starting point is the Dec 22 MIDI we sent him (15-bar A passes, one flat, form A A B A B C A); the diff below is against that MIDI, note by note (onset, pitch; ties joined). Bars are his. His D is the chart's concert A (Dec 24 move down a fourth). His A rep is 4 bars (bars 1-4); the chart's is bars 1-3, with bar 4 moved to the end of the pass (Dec 24).
+
+| # | Where (his bars, first A) | Change | Ruling |
+|---|---|---|---|
+| S1 | Winds A3-A5 (31-60, 61-75) | Chords become a build across the 3x: rep 1 both on a D4 pedal; rep 2 Winds 1 the melody (F A Bb, Bb G F: the old lower voice) over Winds 2's D4; rep 3 an octave pedal D4/D5; a D downbeat added in each rep's 4th bar | |
+| S2 | Winds and trumpet 2, last bar of each pass (45, 60, 75) | Up a third: Bb+Eb, D+F (was G+Eb, Bb+E) | |
+| S3 | Trumpet 1 | Enters at A4 (was A5) with the winds' new build and tail; A5's long notes held longer (Eb5 3 beats, C5 2) | |
+| S4 | Trumpet 2 | A D downbeat in each rep's 4th bar; bar 2 of each rep in a duple rhythm (onsets at beat 2 1/4 and 3 1/2, against the 3/8 grid) | |
+| S5 | Trombone | Split in two: Trombone 1 cuts its half notes to quarters throughout; Trombone 2 ("Studio Trombone 1", new) keeps the old held line in A2 and A5, tacet A3-A4 | |
+| S6 | Trombone, last bar of each pass | B C C# (a chromatic passing C added; was B C#) | |
+| S7 | Trombone 1, A5 (61-72) | New line: D4 D4 eighths, then a chromatic climb D3 / Eb3 / E3 F3 (rep 2 D / E / E F#) | |
+| S8 | Tuba, A5 | Shorter notes; rep bar 3 C (was C#); rep bar 4's second half Eb Eb D (was C D C); last bar C# then Bb1 | |
+| S9 | B (151-165) | Winds bar 161 D5+F5 (was D5) and trumpet 2 D5 (was F5); trombone rhythms in 155-156, 161-163; the tuba line sits 1 1/2 beats late with some pitch changes (likely a misalignment) | |
+| S10 | Later A's | Tuba 3 bars early at 328-342 (likely a misalignment); the other changes repeat in each A | |
+| S11 | Drums | Unchanged | |

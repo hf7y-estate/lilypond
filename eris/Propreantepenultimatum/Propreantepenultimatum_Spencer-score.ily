@@ -229,7 +229,7 @@ spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:
 % winds' d'' with its bes' (the winds there play neither trumpet's note)
 spencer-tpt-two-B-print-two = \concert {
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
-  c''8. bes'16 r8 bes'8 | <bes' d''>8 q q q |  % 14
+  c''8. <bes' c''>16 r8 <bes' cis''>8 | <bes' d''>8 q q q |  % 14 (bar 75: the winds' middle notes, G and G-sharp, Dec 24)
   R1 |  % 15
   R1 |  % 16
 }

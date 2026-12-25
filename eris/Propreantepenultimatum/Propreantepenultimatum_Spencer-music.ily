@@ -89,7 +89,7 @@ spencer-tpt-two-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
 }
 spencer-tpt-two-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8 | d''8 d'' d'' d'' |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4); bar 75 Zach, Dec 24: concert g'4. <f' g' a'>8 r4 <f' gis' bes'>4 (was g'4. a'8 r4 bes'4)
+  c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8 | <bes' d'' f''>8 q q q |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4); bar 75 Zach, Dec 24: concert g'4. <f' g' a'>8 r4 <f' gis' bes'>4 (was g'4. a'8 r4 bes'4)  % bar 76: the short score's chord (concert F A C, Ww 1-3; was A for all three, the trumpets' F and C beside it), Dec 24
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }

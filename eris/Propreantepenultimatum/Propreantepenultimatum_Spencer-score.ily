@@ -3,14 +3,11 @@
 % outlines, names, indents). Included by Propreantepenultimatum_Spencer.ly after the music.
 % ---- the printed score -------------------------------------------------------
 % A1-A5 share their music, so the page prints them once, with a cue box for who
-% plays each time (the trombone shows its A2-A4 line; the A5 figure is for the
-% parts), then B. (The MIDI score
+% plays each time, then B. (The MIDI score
 % below plays the passes written out, each with its own players.)
 % Repeat count after muertos/Style.ily's numRepeats, but at the repeat's start.
 numRepeats = #(define-scheme-function (arg) (markup?)
   #{ \textMark \markup { #arg } #})
-sixBarsPrint = { \repeat unfold 3 { s1 \once \override Staff.BarLine.stencil = ##f
-                                      \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % The rehearsal box sits in the indent, as part of the top staff's name.
 % Section letters as watermarks: big grey letters drawn under the staff
 % lines and notes, at the upper left of the section in the margin, taking no space. It must
@@ -173,11 +170,11 @@ spencer-form-print-A = {
   % the 3x repeat's count at its start, over a start-repeat bar line (forced:
   % LilyPond leaves it out at a line's start)
   \bar ".|:" \numRepeats "3×"
-  % two lines: bars 1-2, then 3-4 (the end of the 3x repeat) and the tail
-  s1*2 \break s1*2
-  % bar numbers as in the written-out form: bars 1-4 three times
-  \set Score.currentBarNumber = #13
-  s1*3 \bar "||"
+  % two lines: the 3x repeat (bars 1-3), then the 4-bar phrase (10-13)
+  s1*3 \break
+  % bar numbers as in the written-out form: bars 1-3 three times
+  \set Score.currentBarNumber = #10
+  s1*4 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
   \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \formMarkA }
@@ -188,34 +185,31 @@ spencer-form-print-B-one = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
   \sectionWatermark "B" #indentB
-  \set Score.currentBarNumber = #76  % B's first bar in the form (after A's 75)
+  \set Score.currentBarNumber = #66  % B's first bar in the form (after A's 65)
   % B: high and low trade blocks, one system each; the first three end in a 2/4 bar (Spencer's half bars); the last ends on A bar 4's tuba figure
-  s1*3 s2 \break s1*3 s2
+  s1*3 s2 \break s1*3
 }
-spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #84 s1*3 s2 \break s1*4 \formMarkEnd #'B #18 }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #73 s1*4 \break s1*4 \formMarkEnd #'B #18 }
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
 % with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).
-% The 6/8 winds' half-way bar lines are hidden, and the staff above it stops its
-% bar lines there, so none crosses the winds staff.
 % A and B print as two scores, so A's short second line can be ragged.
-midBarsTop = { \repeat unfold 3 { s1 \once \override Staff.BarLine.allow-span-bar = ##f s1 } }
 % no bracket at the system start: only trumpets 1 and tubas are braced
 spencerPrintA = \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar } <<
   \new DrumStaff = "Snare" \with { instrumentName = \nameSnA
       drumStyleTable = #percussion-style \override StaffSymbol.line-count = #1 }
     { \sectionWatermark "A" #indentAFirst \cut \spencerDrums \spencer-snare-A }
   \new Staff = "Trombone" \with { instrumentName = \nameTbnA }
-    << \spencer-form-print-A \midBarsTop { \clef bass \cut \spencer-tbn-A } >>
+    << \spencer-form-print-A { \clef bass \tbnDetailA \cut \spencer-tbn-A } >>
   % winds and trumpet 2 on one staff, one voice
   \new Staff = "Winds" \with { instrumentName = \nameWwA
                                \override Beam.stencil = #beam-rest-stub }
-    << \sixBarsPrint { \clef treble \tptSix \spencer-winds-tpt-print } >>
+    { \clef treble \tptSix \spencer-winds-tpt-print }
   \new GrandStaff \with { instrumentName = \nameBraceA } <<
     \new Staff = "Trumpet 1" \with { instrumentName = \nameTptA \override VerticalAxisGroup.staff-staff-spacing = #bracedPairSpacing }
       { \clef treble \cut \spencer-tpt-one-A }
     \new Staff = "Tuba" \with { instrumentName = \nameTbaA
                                 }
-      { \clef bass \cut \spencer-tuba-A }
+      { \clef bass \cut \transpose c c' \spencer-tuba-A-line }  % the octaves' upper note only
   >>
 >>
 % B: trumpets and winds on one staff (their two lines combined), over trombone and tuba
@@ -231,11 +225,19 @@ spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:
         { \clef bass \cut $tuba }
     >>
   >> #})
+% the High staff's lower voice: trumpet 2's own notes, and in bar 87 (2/4) the
+% winds' d'' with its bes' (the winds there play neither trumpet's note)
+spencer-tpt-two-B-print-two = \concert {
+  d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
+  c''8. <bes' c''>16 r8 <bes' cis''>8 | <bes' d''>8 q q q |  % 14 (bar 75: the winds' middle notes, G and G-sharp, Dec 24)
+  R1 |  % 15
+  R1 |  % 16
+}
 spencerPrintB = \spencerPrintBStaves \spencer-form-print-B-one
-  \spencer-tpt-one-B-one \spencer-tpt-two-B-one \spencer-tbn-B-one \spencer-tuba-B-print-one
+  \spencer-tpt-one-B-one \spencer-tpt-two-B-high-one \spencer-tbn-B-one \spencer-tuba-B-print-one
 % the continuation starts mid-B: no meter, and the double bar at the end
 spencerPrintBTwo = \spencerPrintBStaves { \once \omit Staff.TimeSignature \spencer-form-print-B-two }
-  \spencer-tpt-one-B-two \spencer-tpt-two-B-two { \once \omit Staff.TimeSignature \spencer-tbn-B-two }
+  \spencer-tpt-one-B-two \spencer-tpt-two-B-print-two { \once \omit Staff.TimeSignature \spencer-tbn-B-two }
   { \once \omit Staff.TimeSignature \spencer-tuba-B-print-two \bar "|." }
 
 % white outlines only in the first bar of each system, where the grey letters
@@ -303,15 +305,15 @@ spencerPrintLayout = \layout { indent = 0 short-indent = 0
 % (trumpets above, trombone and tuba below); named All
 spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
-  \new Staff { \clef treble \time 2/2 \sectionWatermark "C" #indentC
-    \set Score.currentBarNumber = #92  % C's first bar in the form
+  \new Staff \concert { \clef treble \time 2/2 \sectionWatermark "C" #indentC
+    \set Score.currentBarNumber = #81  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
-    \repeat volta 2 { <d' d''>1~ q1 }
+    \repeat volta 2 { <d' cis''>1~ q1 }  % Forte 3
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <es' c''>1~ q1 } \formMarkEnd #'C #18 }
-  \new Staff { \clef bass \time 2/2
+  \new Staff \concert { \clef bass \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }
     \repeat volta 2 { <d, a>1~ q1 }
     \repeat volta 2 { <es, bes>1~ q1 }
-    \repeat volta 2 { <f, g>1~ q1 } }
+    \repeat volta 2 { <f, f>1~ q1 } }  % Forte 4
 >>

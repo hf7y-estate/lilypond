@@ -3,21 +3,37 @@
 \include "Propreantepenultimatum_Spencer_Parts.ily"
 \include "Propreantepenultimatum_Spencer_Winds.ily"  % the cue scores
 
-% trombone A: passes 2-5; its first three passes one line, its last (a5) another
+% trombone A: passes 2-4 printed once under their box (no repeat signs or
+% count: the box "A2–4" says it, Zach, Dec 24), at the written octave; then
+% pass 5 on a new system, written out an octave up (Zach, Dec 24; the MIDI
+% plays A5 at the written octave). Each pass is one line, its 3x written out.
 #(define tbn-passes (a-passes 'tbn))
-#(define tbn-early (filter (lambda (n) (< n spencer-a-count)) tbn-passes))
+#(define tbn-low (drop-right tbn-passes 1))
+% C-sharp spelled D-flat (Zach, Dec 24): in A2-4 and A5 the body's C-sharp falls back
+% to the A the first two times (D-flat), and rises to the tail's D the third (C-sharp)
+cisToDes = #(define-music-function (m) (ly:music?)
+  (for-each (lambda (n)
+              (let ((p (ly:music-property n 'pitch)))
+                (if (and (= (ly:pitch-notename p) 0) (= (ly:pitch-alteration p) 1/2))
+                    (ly:music-set-property! n 'pitch (ly:make-pitch (ly:pitch-octave p) 1 -1/2)))))
+            (extract-typed-music m 'note-event))
+  m)
+tbnPassLow = #(define-music-function () ()
+  (let ((b (ly:music-property (a-body spencer-tbn-A) 'element)))
+    #{ \dbl { \cisToDes $(ly:music-deep-copy b) \cisToDes $(ly:music-deep-copy b) $(ly:music-deep-copy b) }
+       \dbl $(a-tail spencer-tbn-A) #}))
 tbnA = {
-  \time 2/2 \bpm \tempo 2 = 100 \markA
-  \counted \repeat volta #(length tbn-passes) {
-    \passBracket #(times-label tbn-passes tbn-early) \dbl $(a-body spencer-tbn-A)
-    \passBracket #(times-label tbn-passes (list spencer-a-count)) \dbl $(a-body spencer-tbn-A-five)
-    \dbl $(a-tail spencer-tbn-A) }
+  \time 2/2 \mark \markup \box \bold #(format #f "A~a–~a" (car tbn-low) (last tbn-low))
+  \tbnPassLow \bar "||" \break
+  \mark \markup \box \bold #(format #f "A~a" (last tbn-passes))
+  \transpose c c' \tbnPassLow  % the same spelling (Zach, Dec 24)
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
+  \cueSnareSolo  % A1: the snare, and under its last four bars the trombone's solo
   \score { \new Staff { \clef bass \tbnA \bar "||" } \layout { \partLayoutTied } }
-  \cueTptOneB
-  \score { \new Staff { \clef bass \time 2/2 \mark \markup \box \bold "B2"
-      \dbl $(make-sequential-music (cdddr (source-bars spencer-tbn-B-played))) \bar "||" }
+  \cueTptOneB  % trumpet 1's first B bars, with the B box (as the tuba's)
+  \score { \new Staff { \clef bass \time 2/2
+      \dbl $(seam-breaks (cdddr (source-bars spencer-tbn-B-played))) \bar "||" }
     \layout { \partLayoutTied } }
   \score { \new Staff { \clef bass \time 2/2 \markC \cFold #(list spencer-tbn-C) \bar "|." }
     \layout { \partLayoutTied } }

@@ -4,6 +4,7 @@
 % plays, C in the short score's repeats). Each part is its own
 % Propreantepenultimatum_Spencer_Parts-<part>.ly, which includes this.
 \include "Propreantepenultimatum_Spencer-music.ily"
+\include "../../repeat-bars.ily"  % a "||" or "|." where a repeat ends prints ":|."
 
 \header { title = \markup \fontsize #-3 "Propreantepenultimatum" composer = "Rapa Tato" }
 
@@ -116,6 +117,28 @@ sixToCut = #(define-music-function () ()
           (append-map flatten-seq (map (lambda (i) (ly:music-deep-copy (ly:music-property m 'element)))
                                        (iota (ly:music-property m 'repeat-count)))))
          (else (list m))))
+% line breaks at phrase seams: BARS (from source-bars) as one line of music
+% that may break only after a bar holding a 2/4 time (where Spencer's phrases
+% end): \noBreak at every other bar line; LilyPond picks which seams to use
+% (Zach, Dec 24; first on the trombone's B)
+#(define (has-two-four? m)
+   (let ((found #f))
+     (for-some-music
+       (lambda (x)
+         (if (and (music-is-of-type? x 'time-signature-music)
+                  (equal? (cons (ly:music-property x 'numerator) (ly:music-property x 'denominator)) '(2 . 4)))
+             (begin (set! found #t) #t) #f))
+       m)
+     found))
+#(define (phrase-end? m)  ; holds a \phraseEnd (-music.ily)
+   (let ((found #f))
+     (for-some-music (lambda (x) (if (memq 'phrase-end (ly:music-property x 'tags)) (begin (set! found #t) #t) #f)) m)
+     found))
+#(define (seam-breaks bars)
+   (make-sequential-music
+     (append-map (lambda (b) (if (or (has-two-four? b) (phrase-end? b)) (list b) (list b #{ \noBreak #}))) bars)))
+% a repeat written out as plain music (each time its own copy), so one bracket can span it all
+writtenOut = #(define-music-function (m) (ly:music?) (make-sequential-music (flatten-seq m)))
 % B's first bars (Spencer's 9-10: a 2/2 bar, then a 2/2 and a 2/4: the trumpets' high block): the low
 passBracket = #(define-music-function (label m) (string? ly:music?)
   #{ \override TextSpanner.direction = #UP

@@ -9,22 +9,26 @@
 tptPlayerStaff = #(define-music-function (m) (ly:music?)
   #{ \new Staff \with { \override Beam.stencil = #beam-rest-stub }
        \colourRange #tpt-key \restsNearNotes \transpose #tpt-bes c' { \clef treble #m } #})
-% A: trumpet 2 is Ww 1's line, in 6/8, on its passes (a4-a5); trumpet 1 its own
+% A: trumpet 2 is Ww 1's line, in 3/8, on its passes (a4-a5); trumpet 1 its own
 % line, in 2/2, on its pass (a5)
 #(define tpt-passes (a-passes (if (= tptPlayer 1) 'tptOne 'tptTwo)))
 tptAMark = \markup \box \bold #(if (= (length tpt-passes) 1)
                                    (format #f "A~a" (car tpt-passes))
                                    (format #f "A~a–~a" (car tpt-passes) (last tpt-passes)))
-% trumpet 2's A pass (Ww 1's line), in 6/8: a4 as written; a5 tptTwoFive
+% trumpet 2's A pass (Ww 1's line), in 3/8: a4 as written; a5 tptTwoFive
 tptTwoAPass = { \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail }
+% A4's end: \counted's start-repeat bar for A5 (.|:) would leave the line
+% end bare; .|:-|| puts the || there and the repeat sign after the break
+endWithDouble = #(define-music-function (m) (ly:music?)
+  (let ((bars (extract-typed-music m 'bar-event)))
+    (if (pair? bars) (ly:music-set-property! (car bars) 'bar-type ".|:-||"))
+    m))
 tptA = #(if (= tptPlayer 1)
    #{ \time 2/2 \counted \repeat volta #(length tpt-passes) { \cut \spencer-tpt-one-A } #}
-   #{ \time 6/8 \mark \markup \box \bold "A4" \tptTwoAPass \bar "||"
-      \break \mark \markup \box \bold "A5" \counted \keepWithTag #'part \tptTwoFive #})
+   #{ \time 3/8 \mark \markup \box \bold "A4" \tptTwoAPass
+      \break \mark \markup \box \bold "A5" \endWithDouble \counted \keepWithTag #'part \tptTwoFive #})
 % trumpet 1's cue of trumpet 2's a4, after the winds' (A3)
-cueTptTwo = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = "Trumpet 2" }
-      \restsNearNotes \transpose #tpt-bes c' { \clef treble \mark \markup \box \bold "A4" \time 6/8 \tptTwoAPass \bar "||" }
-    \layout { \cueLayout } }
+cueTptTwo = \cueTptTwoA #tpt-bes
 tptB = #(if (= tptPlayer 1) #{ \cut \spencer-tpt-one-B-played #} #{ \B-tptTwo #})
 tptC = #(if (= tptPlayer 1) #{ \cFold #(list spencer-tpt-one-C) #} #{ \cFold #(list spencer-tpt-two-C) #})
 \book { \paper { \partPaper

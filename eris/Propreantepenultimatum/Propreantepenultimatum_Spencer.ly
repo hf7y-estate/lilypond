@@ -48,7 +48,8 @@ shortDetails = ##f
 \book {
   \bookOutputSuffix "full"
   \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A B C" composer = "Rapa Tato" }
-  \paper { #(set-paper-size "letter") bookTitleMarkup = \markup \column {
+  \paper { #(set-paper-size "letter") page-count = ##f  % not the short score's one page
+    bookTitleMarkup = \markup \column {
     \fill-line { \huge \larger \larger \bold \fromproperty #'header:title }
     \fill-line { \large \bold \fromproperty #'header:subtitle }
     \fill-line { \null \fromproperty #'header:composer } } }

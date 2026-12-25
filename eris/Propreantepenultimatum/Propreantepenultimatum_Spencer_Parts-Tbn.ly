@@ -18,15 +18,16 @@ cisToDes = #(define-music-function (m) (ly:music?)
                     (ly:music-set-property! n 'pitch (ly:make-pitch (ly:pitch-octave p) 1 -1/2)))))
             (extract-typed-music m 'note-event))
   m)
-tbnPassLow = #(define-music-function () ()
-  (let ((b (ly:music-property (a-body spencer-tbn-A) 'element)))
+tbnPassOf = #(define-music-function (line) (ly:music?)
+  (let ((b (ly:music-property (a-body line) 'element)))
     #{ \dbl { \cisToDes $(ly:music-deep-copy b) \cisToDes $(ly:music-deep-copy b) $(ly:music-deep-copy b) }
-       \dbl $(a-tail spencer-tbn-A) #}))
+       \dbl $(a-tail line) #}))
+tbnPassLow = #(define-music-function () () #{ \tbnPassOf \spencer-tbn-A #})
 tbnA = {
   \time 2/2 \mark \markup \box \bold #(format #f "A~a–~a" (car tbn-low) (last tbn-low))
   \tbnPassLow \bar "||" \break
   \mark \markup \box \bold #(format #f "A~a" (last tbn-passes))
-  \transpose c c' \tbnPassLow  % the same spelling (Zach, Dec 24)
+  \transpose c c' \tbnPassOf \spencer-tbn-A-five  % its own body (Zach, 2026-12-25), the same spelling
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
   \cueSnareSolo  % A1: the snare, and under its last four bars the trombone's solo

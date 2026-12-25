@@ -54,6 +54,16 @@ concert = #(define-music-function (m) (ly:music?)
 
 % trumpet 1 A (A5 only; score): d2 r2 | es2 r2 | c4 r4 r4 d4 | d4 es8 d d4 es8 d |,
 % three times, then the tail
+% \spNew: a note of Spencer's Dec 25 (new or changed against the chart before it),
+% coloured while showSpencerNew is ##t (Zach, 2026-12-25: "use colors to show")
+showSpencerNew = ##t
+spencerBlue = #(rgb-color 0.05 0.35 0.85)
+spNew = #(define-music-function (m) (ly:music?)
+  (if showSpencerNew
+      (for-each (lambda (e) (ly:music-set-property! e 'tweaks
+                  (cons (cons 'color spencerBlue) (ly:music-property e 'tweaks))))
+                (extract-typed-music m 'note-event)))
+  m)
 spencer-tpt-one-A = \concert {
   \repeat volta 3 { d''4 r4 ees''4 r4 | cis''8 r8 r8 d''8 | }
   d''8 r8 r4 dis''2( | e''4) r4 d''8 ees''16 d'' d''8 ees''16 d''16 |  % score 10-13: d4 r4 r2 | dis1( | e2) r2 | then bar 4
@@ -73,7 +83,7 @@ spencer-tpt-one-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
 }
 spencer-tpt-one-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8. d''16 r8 ees''8 | f''8 f'' f'' f'' |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4)
+  c''8. d''16 r8 ees''8 | \spNew d''8 \spNew d'' \spNew d'' \spNew d'' |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4); bar 76 concert A4 (was C5: Spencer, Dec 25, S9; the C is the winds')
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
@@ -153,17 +163,15 @@ shortScore = #(define-music-function (m) (ly:music?)
   (if (eq? #t (ly:parser-lookup 'shortDetails)) m #{ \removeWithTag #'detail $m #}))
 % trombone A5 an octave up, for the short score (the trombone part writes A5
 % out an octave up instead); written only, the MIDI plays the written octave
-% \spNew: a note of Spencer's Dec 25 (new or changed against the chart before it),
-% coloured while showSpencerNew is ##t (Zach, 2026-12-25: "use colors to show")
-showSpencerNew = ##t
-spencerBlue = #(rgb-color 0.05 0.35 0.85)
-spNew = #(define-music-function (m) (ly:music?)
-  (if showSpencerNew
-      (for-each (lambda (e) (ly:music-set-property! e 'tweaks
-                  (cons (cons 'color spencerBlue) (ly:music-property e 'tweaks))))
-                (extract-typed-music m 'note-event)))
-  m)
+
 tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clear of the 4x
+% A5's line (Zach, 2026-12-25, after Spencer's S7: "For A5 try a2 r2 | a2 r2 |
+% ais2.( b4)"): the body concert A A | A-sharp-B (here at the written octave, the
+% trombone part prints A5 an octave up), the tail as A2-4's
+spencer-tbn-A-five = \concert {
+  \repeat volta 3 { \spNew d4 r4 \spNew d4 r4 | \spNew dis4.( \spNew e8) | }
+  g8 r8 r4 a2( | b8) \spNew c'8 cis'4 r4 a8 r8 |
+}
 spencer-tbn-A = \concert {
   \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) | }
   g8 r8 r4 a2( | b8) \spNew c'8 cis'4 r4 a8 r8 |  % bar 12: Spencer's passing C (S6, Zach, 2026-12-25: concert F-sharp G G-sharp, was F-sharp r G-sharp); bar 13's last note a (concert E3, mid-staff; Zach, Dec 24: was E2, G2, Forte 1's A2, Spencer's C-sharp3)
@@ -689,10 +697,6 @@ C-tptTwo = { \cut \spencer-tpt-two-C }
 form-tptTwo = \formOf \through-tptTwo \B-tptTwo \C-tptTwo
 through-tptOne = \cut \aPasses #'tptOne \spencer-tpt-one-A
 form-tptOne = \formOf \through-tptOne \cut \spencer-tpt-one-B-played \cut \spencer-tpt-one-C
-through-tbn = \cut \aPasses #'tbn \spencer-tbn-A  % one line for all its passes (A2-A5)
-form-tbn = \formOf \through-tbn \cut \spencer-tbn-B-played \cut \spencer-tbn-C
-through-tuba = \cut \aPasses #'tuba \spencer-tuba-A
-form-tuba = \formOf \through-tuba \cut \spencer-tuba-B \cut \spencer-tuba-C
 % the drums: A5 and B (kick, snare), C (kick) from the long-* lines above
 aPassesFive = #(define-music-function (key m five) (symbol? ly:music? ly:music?)
   (make-sequential-music (append-map (lambda (n)
@@ -701,6 +705,10 @@ aPassesFive = #(define-music-function (key m five) (symbol? ly:music? ly:music?)
                                       ((= n spencer-a-count) five)
                                       (else m)))))
     (iota spencer-a-count 1))))
+through-tbn = \cut \aPassesFive #'tbn \spencer-tbn-A \spencer-tbn-A-five  % A2-A4 one line, A5 its own (Zach, 2026-12-25)
+form-tbn = \formOf \through-tbn \cut \spencer-tbn-B-played \cut \spencer-tbn-C
+through-tuba = \cut \aPasses #'tuba \spencer-tuba-A
+form-tuba = \formOf \through-tuba \cut \spencer-tuba-B \cut \spencer-tuba-C
 through-cym = \cut \spencerDrums \aPassesFive #'cym \spencer-cym-A \long-cym-A-five
 form-cym = \formOf \through-cym \cut \spencerDrums \spencer-cym-B \cut \spencerDrums \spencer-cym-C
 through-snare = \cut \spencerDrums \aPassesFive #'snare \spencer-snare-A \long-snare-A-five

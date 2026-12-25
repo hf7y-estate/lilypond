@@ -156,7 +156,7 @@ shortScore = #(define-music-function (m) (ly:music?)
 tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clear of the 4x
 spencer-tbn-A = \concert {
   \repeat volta 3 { d4 r4 e4 r4 | f4.( fis8) | }
-  g8 r8 r4 a2( | b4) r8 cis'8 r4 a,8 r8 |  % bar 13's last note a, (concert E2; Zach, Dec 24: was G2, Forte 1's A2, Spencer's C-sharp3)
+  g8 r8 r4 a2( | b4) r8 cis'8 r4 a8 r8 |  % bar 13's last note a (concert E3, mid-staff; Zach, Dec 24: was E2, G2, Forte 1's A2, Spencer's C-sharp3)
 }
 spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)

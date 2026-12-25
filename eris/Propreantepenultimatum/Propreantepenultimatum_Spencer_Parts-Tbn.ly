@@ -9,13 +9,24 @@
 % plays A5 at the written octave). Each pass is one line, its 3x written out.
 #(define tbn-passes (a-passes 'tbn))
 #(define tbn-low (drop-right tbn-passes 1))
-tbnPass = #(define-music-function () ()
-  #{ \dbl \writtenOut $(a-body spencer-tbn-A) \dbl $(a-tail spencer-tbn-A) #})
+% C-sharp spelled D-flat (Zach, Dec 24): in A2-4 and A5 the body's C-sharp falls back
+% to the A the first two times (D-flat), and rises to the tail's D the third (C-sharp)
+cisToDes = #(define-music-function (m) (ly:music?)
+  (for-each (lambda (n)
+              (let ((p (ly:music-property n 'pitch)))
+                (if (and (= (ly:pitch-notename p) 0) (= (ly:pitch-alteration p) 1/2))
+                    (ly:music-set-property! n 'pitch (ly:make-pitch (ly:pitch-octave p) 1 -1/2)))))
+            (extract-typed-music m 'note-event))
+  m)
+tbnPassLow = #(define-music-function () ()
+  (let ((b (ly:music-property (a-body spencer-tbn-A) 'element)))
+    #{ \dbl { \cisToDes $(ly:music-deep-copy b) \cisToDes $(ly:music-deep-copy b) $(ly:music-deep-copy b) }
+       \dbl $(a-tail spencer-tbn-A) #}))
 tbnA = {
   \time 2/2 \mark \markup \box \bold #(format #f "A~a–~a" (car tbn-low) (last tbn-low))
-  \tbnPass \bar "||" \break
+  \tbnPassLow \bar "||" \break
   \mark \markup \box \bold #(format #f "A~a" (last tbn-passes))
-  \transpose c c' \tbnPass
+  \transpose c c' \tbnPassLow  % the same spelling (Zach, Dec 24)
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
   \cueSnareSolo  % A1: the snare, and under its last four bars the trombone's solo

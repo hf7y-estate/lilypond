@@ -6,13 +6,12 @@
 
 % ---- the cues before the winds: A1 snare, A2 trombone (with the winds' solo) ----
 wwStaffA = #(define-music-function (p) (integer?)
-  (let ((body (windsPlayer p winds-body))
-        (tail (windsPlayer p #{ \keepWithTag #'part \windsTail #})))
+  (let ((tail (windsPlayer p #{ \keepWithTag #'part \windsTail #})))
     #{ \time 3/8
        \repeat volta #(length (a-passes 'winds)) {
        $(make-sequential-music
           (map (lambda (k)
-                 (let ((m (if (memv k (assoc-get p winds-entries)) (ly:music-deep-copy body) #{ R4.*3 #})))
+                 (let ((m (if (memv k (assoc-get p winds-entries)) (windsPlayer p (winds-time k)) #{ R4.*3 #})))
                    (if (= k 2) #{ $m \break #} m)))  ; two systems: times 1-2, then 3 and the tail
                '(1 2 3)))
        $tail } #}))
@@ -162,7 +161,7 @@ wwChordsPass = {
     $(make-sequential-music
        (map (lambda (k)
               (let ((ps (filter (lambda (p) (memv k (assoc-get p winds-entries))) '(1 2 3))))
-                (if (= k 2) #{ \windsPlayers #ps \winds-body \break #} #{ \windsPlayers #ps \winds-body #})))
+                (if (= k 2) #{ \windsPlayers #ps $(winds-time k) \break #} #{ \windsPlayers #ps $(winds-time k) #})))
             '(1 2 3)))
     \keepWithTag #'part \windsTail }
 wwChordsA = { \time 3/8 \repeat volta #(length (a-passes 'winds)) \wwChordsPass }

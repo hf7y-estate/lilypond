@@ -6,8 +6,8 @@ His starting point is the Dec 22 MIDI we sent him (15-bar A passes, one flat, fo
 
 | # | Where (his bars, first A) | Change | Ruling |
 |---|---|---|---|
-| S1 | Winds A3-A5 (31-60, 61-75) | Chords become a build across the 3x: rep 1 both on a D4 pedal; rep 2 Winds 1 the melody (F A Bb, Bb G F: the old lower voice) over Winds 2's D4; rep 3 an octave pedal D4/D5; a D downbeat added in each rep's 4th bar | |
-| S2 | Winds and trumpet 2, last bar of each pass (45, 60, 75) | Up a third: Bb+Eb, D+F (was G+Eb, Bb+E) | |
+| S1 | Winds A3-A5 (31-60, 61-75) | Chords become a build across the 3x: rep 1 both on a D4 pedal; rep 2 Winds 1 the melody (F A Bb, Bb G F: the old lower voice) over Winds 2's D4; rep 3 an octave pedal D4/D5; a D downbeat added in each rep's 4th bar | Taken in the parts and MIDI, his notes blue (`\sp`, `showSpencerNew`); the short score keeps the chords (Zach, 2026-12-25: "this should be spelled out in the winds part and written as chords in the short sheet"; "agree with spencer instead of my flute part"). Downbeats dropped ("drop them"); his off-grid onsets and his F (the chart's F-sharp) not taken |
+| S2 | Winds and trumpet 2, last bar of each pass (45, 60, 75) | Up a third: Bb+Eb, D+F (was G+Eb, Bb+E) | Winds: Ww 1 and the flute take F+Bb, A+C (concert) in tail bar 12 under the clarinet line, held as A and C''' into bar 13 (Zach, 2026-12-25, option 3); trumpet 2's tail and the short score follow. Trumpet 2's own S2: open |
 | S3 | Trumpet 1 | Enters at A4 (was A5) with the winds' new build and tail; A5's long notes held longer (Eb5 3 beats, C5 2) | |
 | S4 | Trumpet 2 | A D downbeat in each rep's 4th bar; bar 2 of each rep in a duple rhythm (onsets at beat 2 1/4 and 3 1/2, against the 3/8 grid) | |
 | S5 | Trombone | Split in two: Trombone 1 cuts its half notes to quarters throughout; Trombone 2 ("Studio Trombone 1", new) keeps the old held line in A2 and A5, tacet A3-A4 | |

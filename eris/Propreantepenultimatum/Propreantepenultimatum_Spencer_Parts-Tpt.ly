@@ -18,12 +18,12 @@ tptOneStaff = \with { instrumentName = "Tpt 1"
   \cueWinds #(ly:make-pitch -1 6 -1/2)
   \score { \new Staff \with { instrumentName = "Tpt 2" }
       \colourRange #'tpt2 \transpose bes c' { \clef treble \time 3/8 \mark \markup \box \bold "A4"
-        \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
+        \soloMark "solo" \keepWithTag #'part \windsPlayer 1 \windsTail \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \bar "||" }
     \layout { \partLayoutTied } }
   \score { <<
       \new Staff \with \tptOneStaff
         \colourRange #'tpt1 \transpose bes c' { \clef treble \sixToCut \mark \markup \box \bold "A5"
-          \counted \cut \spencer-tpt-one-A \bar "||" }
+          \soloMark "solo" \counted \cut \spencer-tpt-one-A \bar "||" }
       \new Staff \with { instrumentName = "Tpt 2" }
         \colourRange #'tpt2 \transpose bes c' { \clef treble \time 2/2 \tptSix \keepWithTag #'score \tptTwoFive }
     >> \layout { \partLayoutTied } }

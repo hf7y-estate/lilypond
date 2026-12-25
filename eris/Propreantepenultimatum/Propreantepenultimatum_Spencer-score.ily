@@ -167,14 +167,12 @@ spencer-form-print-A = {
   \tweak break-align-symbols #'(left-edge) \tweak outside-staff-priority ##f \tweak layer #-5
   \tweak Y-offset #repeatSignY \textMark \markup \with-dimensions #'(0 . 0) #'(0 . 0)
     \translate #'(-2.5 . 0) \general-align #X #RIGHT \general-align #Y #CENTER \bigRepeatOpen
+  % two lines, tail first: the 4-bar phrase (bars 1-4), then the 3x repeat (5-13)
+  s1*4 \break
   % the 3x repeat's count at its start, over a start-repeat bar line (forced:
   % LilyPond leaves it out at a line's start)
   \bar ".|:" \numRepeats "3×"
-  % two lines: the 3x repeat (bars 1-3), then the 4-bar phrase (10-13)
-  s1*3 \break
-  % bar numbers as in the written-out form: bars 1-3 three times
-  \set Score.currentBarNumber = #10
-  s1*4 \bar "||"
+  s1*3
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
   \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \formMarkA }

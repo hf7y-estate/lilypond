@@ -70,9 +70,9 @@ partPaper = \paper { #(set-paper-size "letter") ragged-bottom = ##t ragged-last-
 % A's passes as repeats (spencer-a-plays): the outer repeat is the passes the
 % part plays; where a line plays only some of them, a bracket over it names
 % those times, as on trumpet 1.
-% an A line: its 3x repeat, and the tail after it
-#(define (a-body m) (ly:music-deep-copy (car (ly:music-property m 'elements))))
-#(define (a-tail m) (make-sequential-music (map ly:music-deep-copy (cdr (ly:music-property m 'elements)))))
+% an A line (tail first, \tailFirst): its tail, and the 3x repeat after it
+#(define (a-body m) (ly:music-deep-copy (last (ly:music-property m 'elements))))
+#(define (a-tail m) (make-sequential-music (map ly:music-deep-copy (drop-right (ly:music-property m 'elements) 1))))
 % "1, 2, 3." : the times of SOME within the passes ALL
 #(define (times-label all some)
    (string-append

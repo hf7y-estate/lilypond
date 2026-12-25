@@ -300,6 +300,28 @@ cut = #(define-music-function (m) (ly:music?)
 
 % FORM OF AN A (Zach, Dec 24): 3x bars 1-3, then a 4-bar phrase, bars 10-13 (the
 % old tail, then the old bar 4, moved out of the repeat). 13 bars a pass.
+% TAIL FIRST (Zach, Dec 24, later): every pass plays the 4-bar phrase first,
+% then the 3x: bars 1-4 the phrase, 5-13 the 3x. So a section's first phrase is
+% its lead-in (one player: the solo), and A's last pass ends on the 3x, without
+% the phrase. The sources are written body-first; \tailFirst turns them round
+% (below, once, for every A line; the winds' body and tail are turned where
+% they are put together).
+#(define (tail-first m)
+   (let* ((m (ly:music-deep-copy m)) (els (ly:music-property m 'elements)))
+     (if (and (pair? els) (music-is-of-type? (car els) 'volta-repeated-music))
+         (ly:music-set-property! m 'elements (append (cdr els) (list (car els))))
+         (ly:warning "tailFirst: no 3x repeat first"))
+     m))
+tailFirst = #(define-music-function (m) (ly:music?) (tail-first m))
+spencer-tpt-one-A = \tailFirst \spencer-tpt-one-A
+spencer-tbn-A = \tailFirst \spencer-tbn-A
+spencer-tuba-A-line = \tailFirst \spencer-tuba-A-line
+spencer-tuba-A = \octaves \spencer-tuba-A-line
+spencer-cym-A = \tailFirst \spencer-cym-A
+spencer-snare-A = \tailFirst \spencer-snare-A
+spencer-kick-A = \tailFirst \spencer-kick-A
+% the lead-in solo's label (parts only)
+soloMark = #(define-music-function (txt) (string?) #{ \tag #'part <>-\tweak outside-staff-horizontal-padding #1 ^\markup \italic #txt #})  % padded: stacks over a repeat count at the same place
 % A3: the winds' lines are in 3/8, one 3/8 bar to a 2/2 bar (was 6/8 over two).
 % The lines themselves: winds-body and windsTail, below.
 % ---- who plays which pass of A ------------------------------------------------
@@ -459,13 +481,14 @@ windsPass = #(define-music-function (player pass) (integer? integer?)
   (let ((body (windsPlayer player winds-body))
         (tail (windsPlayer player windsTail)))
     (make-sequential-music
-          (append
+          (cons
+            ;; tail first; in the winds' first pass only Ww 2 plays it (the clarinet solo)
+            (if (and (= pass (car (a-passes 'winds))) (not (= player 2))) #{ r4. r4. r4. r4. #} tail)
             (map (lambda (k)
                    (if (memv k (assoc-get player winds-entries))
                        (ly:music-deep-copy body)
                        #{ r4. r4. r4. #}))
-                 '(1 2 3))
-            (list tail)))))
+                 '(1 2 3))))))
 % the winds' first chord on the page: each note head is its player's number in
 % a circle, low = 1 (the same numbering as \windsPlayer)
 #(define (circled-head n)
@@ -507,7 +530,7 @@ spencer-tuba-B-print-two = \concert {  % B's systems 3-4
   d,8. ees,16 r8 f,8 c,8 d,16 c, c,8 d,16 c,16 |  % bar 91: c4 d8 c c4 d8 c, as A bar 4
 }
 % winds and trumpet 2 on one staff, as chords (short score), stems up: trumpet 2 doubles the bottom note
-spencer-winds-tpt-print = { \stemUp \repeat volta 3 { \numberFirstChord \winds-body } \keepWithTag #'score \windsTail }
+spencer-winds-tpt-print = { \stemUp \keepWithTag #'score \windsTail \repeat volta 3 { \numberFirstChord \winds-body } }
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 3/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
 % (6/8 had half-way bar lines to hide; 3/8 has none: these only keep the time)
@@ -521,7 +544,7 @@ sixBarsTptOneA = \sixBarsFor #'tptTwo
 sixBarsForm = #(define-music-function (a) (ly:music?)
   (make-sequential-music (map (lambda (sec) (case sec ((A) (ly:music-deep-copy a)) ((B) #{ s1*14 s2 #}) ((C) #{ s1*16 #})))
                               spencerForm)))
-tacetA = { \repeat volta 3 { R1 R2 } R1*2 }  % an A, folded: 3x bars 1-3, then 10-13
+tacetA = { R1*2 \repeat volta 3 { R1 R2 } }  % an A, folded, tail first: bars 1-4, then the 3x
 spencer-words = \lyricmode {
   \override LyricText.extra-spacing-width = #'(-0.5 . 0.5)
   "(matum)"1 \skip 4. pro8 -- pre8 -- an16 -- te16 -- pen8 -- ul16 -- ti16
@@ -596,7 +619,7 @@ formWinds = #(define-music-function (p) (integer?)
 % trumpet 2 plays a4 in Ww 1's octave; a5 its body an octave higher and its
 % own tail (the flute's, an octave down)
 tptTwoTailFive = \windsPlayer 1 \windsTail  % Zach's line, as Ww 1 (was the flute's tail an octave down)
-tptTwoFive = { \repeat volta 3 { \transpose c c' \windsPlayer 1 \winds-body } \tptTwoTailFive }
+tptTwoFive = { \tptTwoTailFive \repeat volta 3 { \transpose c c' \windsPlayer 1 \winds-body } }
 tptTwoPass = #(define-music-function (pass) (integer?)
   (if (= pass spencer-a-count) #{ \tptTwoFive #} #{ \windsPass 1 #pass #}))
 through-tptTwo = \sixPasses #'tptTwo #(lambda (n) #{ \tptTwoPass #n #})

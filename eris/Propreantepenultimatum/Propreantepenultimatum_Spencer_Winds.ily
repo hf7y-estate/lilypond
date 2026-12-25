@@ -4,18 +4,21 @@
 % and Alto Sax in E-flat parts (one player each, written pitch).
 % Included after Propreantepenultimatum_Spencer_Parts.ily.
 
-% ---- the cues before the winds: A1 snare, A2 trombone (with the winds' solo) ----
+% ---- the cues before the winds: A1 snare, A2 trombone ----
+% A for player p, tail first: the tail (the first time Ww 2's clarinet solo,
+% the others tacet), then the three times
 wwStaffA = #(define-music-function (p) (integer?)
   (let ((body (windsPlayer p winds-body))
         (tail (windsPlayer p #{ \keepWithTag #'part \windsTail #})))
     #{ \time 3/8
        \repeat volta #(length (a-passes 'winds)) {
+       \soloMark #(if (= p 2) "1st time solo" "1st time tacet")
+       $tail
        $(make-sequential-music
           (map (lambda (k)
                  (let ((m (if (memv k (assoc-get p winds-entries)) (ly:music-deep-copy body) #{ R4.*3 #})))
-                   (if (= k 2) #{ $m \break #} m)))  ; two systems: times 1-2, then 3 and the tail
-               '(1 2 3)))
-       $tail } #}))
+                   (if (= k 1) #{ $m \break #} m)))  ; two systems: the tail and time 1, then 2-3
+               '(1 2 3))) } #}))
 % in 2/2, a rest a whole note long fills its bar: print it as a bar rest (R1)
 wholeRestsAsBarRests = #(define-music-function (m) (ly:music?)
   (music-map
@@ -89,44 +92,6 @@ cueSnare = \score { \new DrumStaff \with { \magnifyStaff #(magstep -3) \override
       { \bpm \tempo 2 = 100 \mark \markup \box \bold "A1"
         \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
     \layout { \cueLayout } }
-% the trombone solo (Zach, Dec 24): the trombone's own A bars 10-13 (its A
-% loop's last four bars), played by one trombone under A1's last four bars
-tbnSolo = \dbl $(a-tail spencer-tbn-A)
-% A1 as cueSnare, with the trombone solo under its last four bars at full
-% size, as \cueTromboneSolo does for the winds (the trombone part)
-cueSnareSolo = \score { \new StaffGroup \with { \omit SystemStartBracket } <<
-      \new DrumStaff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Snare" drumStyleTable = #percussion-style
-          \override StaffSymbol.line-count = #1
-          \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
-        << { \bpm \tempo 2 = 100 \mark \markup \box \bold "A1" \counted \cut \spencerDrums \spencer-snare-A \bar "||" }
-           { \override Staff.BarLine.allow-span-bar = ##f s1*3 \revert Staff.BarLine.allow-span-bar s1*4 } >>
-      \new Staff
-        << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
-           { \once \omit Staff.Clef \once \omit Staff.TimeSignature
-             \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
-             \clef bass <>^\markup \italic "solo" \tbnSolo } >>
-    >> \layout { \cueLayout } }
-% A2, with the winds' solo under the trombone's last four bars: the winds'
-% own A bars 10-13 (windsTail, their A loop's last four bars), Ww 2's line only
-% (the clarinet solo, Zach, Dec 24: wwSolo), on every wind page, at full size, in 3/8 over the
-% 2/2 bars as in the short score, in the key of the page (tr: the
-% instrument's written pitch for concert c', as in \transpose).
-% Bar lines run through both staves where the solo plays (not before it starts).
-wwSolo = \windsPlayer 2 \keepWithTag #'part \windsTail  % the clarinet's (Ww 2) line of the tail
-cueTromboneSolo = #(define-scheme-function (tr solo) (ly:pitch? ly:music?) #{
-  \score { \new StaffGroup \with { \omit SystemStartBracket } <<
-      \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone"
-          \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
-        << { \clef bass \mark \markup \box \bold "A2" \counted \wholeRestsAsBarRests \cut \spencer-tbn-A \bar "||" }
-           { \override Staff.BarLine.allow-span-bar = ##f s1*3
-             \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s1*4 } >>
-      \new Staff \with { \override Beam.stencil = #beam-rest-stub printKeyCancellation = ##f }
-        << { \stopStaff s1*3 \once \override Staff.BarLine.stencil = ##f \startStaff s1*4 }
-           { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
-             \stopStaff s1*3 \startStaff \set Staff.forceClef = ##t
-             \clef treble <>^\markup \italic "Clarinet solo"
-             \restsNearNotes \transpose #tr c' { \tptSix #solo } } >>
-    >> \layout { \cueLayout } } #})
 % ---- one player, written pitch (the Flute, Clarinet and Alto Sax parts) -----
 % one staff for player p: transposed for its instrument, rests near its notes,
 % notes coloured by range
@@ -137,7 +102,7 @@ wwPlayerStaff = #(define-music-function (p m) (integer? ly:music?)
 wwAMark = \markup \box \bold #(let ((ps (a-passes 'winds))) (format #f "A~a–~a" (car ps) (last ps)))
 
 % ---- cues for the trumpet parts ----------------------------------------------
-% A2 without the winds' solo
+% A2
 cueTrombone = \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trombone" }
       { \clef bass \mark \markup \box \bold "A2" \counted \wholeRestsAsBarRests \cut \spencer-tbn-A \bar "||" }
     \layout { \cueLayout } }
@@ -159,15 +124,15 @@ windsPlayers = #(define-music-function (ps m) (list? ly:music?)
 % A3-5 as chords on one staff: each of the three times with the players who
 % play it (winds-entries), under the repeat for the winds' passes
 wwChordsPass = {
+    \keepWithTag #'part \windsTail
     $(make-sequential-music
        (map (lambda (k)
               (let ((ps (filter (lambda (p) (memv k (assoc-get p winds-entries))) '(1 2 3))))
-                (if (= k 2) #{ \windsPlayers #ps \winds-body \break #} #{ \windsPlayers #ps \winds-body #})))
-            '(1 2 3)))
-    \keepWithTag #'part \windsTail }
-wwChordsA = { \time 3/8 \repeat volta #(length (a-passes 'winds)) \wwChordsPass }
+                (if (= k 1) #{ \windsPlayers #ps \winds-body \break #} #{ \windsPlayers #ps \winds-body #})))
+            '(1 2 3))) }
+wwChordsA = { \time 3/8 \repeat volta #(length (a-passes 'winds)) { \soloMark "1st time: Ww 2 (clarinet) solo" \wwChordsPass } }
 % A3: the winds' first pass (the times written out, no repeat), at cue size, in
-% the key of the page (tr as for \cueTromboneSolo)
+% the key of the page (tr as for \transpose)
 cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Winds" }
       \restsNearNotes \transpose #tr c' { \clef treble \cutToSix \mark \markup \box \bold "A3"
@@ -175,11 +140,11 @@ cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
     \layout { \cueLayout } } #})
 
 % A4: trumpet 2 alone (Ww 1's line), at cue size, in the key of the page (tr
-% as for \cueTromboneSolo): the cue for trumpet 1 and the tuba, who come in at A5
+% as for \transpose): the cue for trumpet 1 and the tuba, who come in at A5
 cueTptTwoA = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Trumpet 2" }
       \restsNearNotes \transpose #tr c' { \clef treble \mark \markup \box \bold "A4" \time 3/8
-        \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \keepWithTag #'part \windsPlayer 1 \windsTail \bar "||" }
+        \keepWithTag #'part \windsPlayer 1 \windsTail \counted \repeat volta 3 { \windsPlayer 1 \winds-body } \bar "||" }
     \layout { \cueLayout } } #})
 
 % ---- cue for the trombone and tuba parts ---------------------------------------

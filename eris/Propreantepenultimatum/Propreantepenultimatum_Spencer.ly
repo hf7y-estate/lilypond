@@ -11,6 +11,8 @@ shortDetails = ##f
 
 % one page: tighter spacing between systems and between the A and B scores
 \paper {
+  #(set-paper-size "letter")  % as the parts (Zach, Dec 24)
+  page-count = 1  % letter is 18 mm shorter than A4: squeeze to one page
   system-system-spacing = #'((basic-distance . 14) (minimum-distance . 11) (padding . 3) (stretchability . 4))
   score-system-spacing = #'((basic-distance . 12) (minimum-distance . 10) (padding . 3) (stretchability . 4))
   markup-system-spacing = #'((basic-distance . 1) (minimum-distance . 0) (padding . 3))
@@ -46,7 +48,7 @@ shortDetails = ##f
 \book {
   \bookOutputSuffix "full"
   \header { title = \markup \fontsize #-3 "Propreantepenultimatum" subtitle = "full score: A B C" composer = "Rapa Tato" }
-  \paper { bookTitleMarkup = \markup \column {
+  \paper { #(set-paper-size "letter") bookTitleMarkup = \markup \column {
     \fill-line { \huge \larger \larger \bold \fromproperty #'header:title }
     \fill-line { \large \bold \fromproperty #'header:subtitle }
     \fill-line { \null \fromproperty #'header:composer } } }

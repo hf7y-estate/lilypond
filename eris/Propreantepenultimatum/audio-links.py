@@ -25,9 +25,10 @@ url = {
     "B": D % "1KchrPr7Uh9dRp5uEpQGSgHMOmTzZIqfh",
     "C": D % "1MT-fdoNDSXJS11WaogijS3mvpJ7X3SoV",
 }
-H = 841.89
 blue = Color(0.12, 0.38, 0.78)
 src, dst, clips, full = sys.argv[1:5]
+_box = PdfReader(src).pages[0].mediabox  # the page's size (letter since Dec 24; was A4)
+W, H = float(_box.width), float(_box.height)
 
 def words():  # (text, xMin, yMin, xMax, yMax), y from the top; the white outlines repeat words, keep the first
     out = subprocess.run(["pdftotext", "-bbox", "-f", "1", "-l", "1", src, "-"], capture_output=True, text=True, check=True).stdout
@@ -75,7 +76,7 @@ def badge(c, x, y, label):
     return (x - r - 1, y - r - 1, x - r + w + 1, y + r + 1)
 
 w = PdfWriter(clone_from=src); page = w.pages[0]
-buf = io.BytesIO(); c = canvas.Canvas(buf, pagesize=(595.28, H))
+buf = io.BytesIO(); c = canvas.Canvas(buf, pagesize=(W, H))
 rects = []
 for clip, x, top, label, extra in badges:
     rects.append((clip, badge(c, x, H - top, label)))

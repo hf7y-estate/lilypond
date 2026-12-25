@@ -74,6 +74,8 @@
 - The short score's B doesn't show the low-block notes yet (trumpets, winds, trombone bars 13-14).
 - Spencer has only the score from before PR #91.
 - The Drive copies of the clips and mp3 (the links' targets, shared with Spencer) are uploaded by `spencer.sh archive` (so every `book`) with rclone, remote `dangerpine:`, in place: the ids stay. Clip timings were never checked by ear.
+- Paper: everything letter (Dec 24; the short score and long score were A4). The short score is held to one page with `page-count = 1` (LilyPond warns "too few pages" and compresses); `audio-links.py` reads the page size off the PDF.
+- Tail-first trial (branch `spencer-a-tail-first`: each pass phrase first, the solo as the first phrase): Zach, Dec 24: doesn't work; not merged.
 - Short score page 1 is compressed. A's first system is indented an extra inch (`indentAExtra`); the big opening repeat sign (with its 5×) sits in it, left of the staves; `repeatOpenRoom` keeps the names clear of it.
 
 ## Later (Zach)

@@ -85,7 +85,7 @@ spencer-tpt-one-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
 }
 spencer-tpt-one-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8. d''16 r8 ees''8 | \spNew d''8 \spNew d'' \spNew d'' \spNew d'' |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4); bar 76 concert A4 (was C5: Spencer, Dec 25, S9; the C is the winds')
+  c''8. d''16 r8 ees''8 | \spNew d''8 \spNew d'' \spNew d'' \spNew d'' \phraseEnd |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4); bar 76 concert A4 (was C5: Spencer, Dec 25, S9; the C is the winds')
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
@@ -101,7 +101,7 @@ spencer-tpt-two-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
 }
 spencer-tpt-two-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13 (89-91 in the rhythm of 81-83)
-  c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8 | <bes' d'' f''>8 q q q |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4); bar 75 Zach, Dec 24: concert g'4. <f' g' a'>8 r4 <f' gis' bes'>4 (was g'4. a'8 r4 bes'4)  % bar 76: the short score's chord (concert F A C, Ww 1-3; was A for all three, the trumpets' F and C beside it), Dec 24
+  c''8. <bes' c'' d''>16 r8 <bes' cis'' ees''>8 | <bes' d'' f''>8 q q q \phraseEnd |  % 14 (Dec 24: Spencer's whole bar, no longer cut to a 2/4); bar 75 Zach, Dec 24: concert g'4. <f' g' a'>8 r4 <f' gis' bes'>4 (was g'4. a'8 r4 bes'4)  % bar 76: the short score's chord (concert F A C, Ww 1-3; was A for all three, the trumpets' F and C beside it), Dec 24
   R1 |  % 15 (low block)
   R1 |  % 16 (low block)
 }
@@ -111,7 +111,7 @@ spencer-tpt-two-B-two = \concert {  % B's systems 3-4 (source bars 13-16)
 % The trumpets and the winds play them; the short score's B still prints the
 % high blocks only (spencer-tpt-*-B-one/-two).
 % the first low block in the winds' rhythm (score: d1~ d2 r2 | d1( | fis4) r4), at Zach's word
-spencer-B-fill-one = \concert { d'2~ d'4 r4 | d'2 | }  % (its 2/4 bar, fis, dropped Dec 24)
+spencer-B-fill-one = \concert { d'2~ d'4 r4 | d'2 \phraseEnd | }  % (its 2/4 bar, fis, dropped Dec 24)
 spencer-tpt-one-B-fill-one = \spencer-B-fill-one
 spencer-tpt-one-B-fill-two = \concert { ees''2~ ees''2~ | ees''4 r8 d''8 d''8 ees''16 d'' d''8 ees''16 d''16 | }
 spencer-tpt-two-B-fill-one = \spencer-B-fill-one
@@ -141,7 +141,7 @@ spencer-tpt-two-B-high-one = \concert {
 }
 spencer-tpt-two-B-high-two = \concert {
   d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
-  c''8. bes'16 r8 bes'8 | bes'8 bes' bes' bes' |  % 14 (c4. bes8 r4 bes4 | bes4 bes4 bes4 bes4)
+  c''8. bes'16 r8 bes'8 | bes'8 bes' bes' bes' \phraseEnd |  % 14 (c4. bes8 r4 bes4 | bes4 bes4 bes4 bes4)
   R1 |  % 15
   R1 |  % 16
 }
@@ -267,9 +267,9 @@ spencer-snare-B = {
   R1 |  % 9 (B's first four bars: drums tacet)
   R2 | \time 2/4 R4 \time 2/2 |  % 10 (a 2/2 and a 2/4 bar)
   r4 e,4 r4 e,8 e,8 |  % 11
-  r8. e,16 r8 e,8 |  % 12
+  r8. e,16 r8 e,8 \phraseEnd |  % 12
   r4 e,4 r4 e,8 e,8 |  % 13
-  r8. e,16 r8 e,8 | r8 e,16 d,16 e,8 e,8 |  % 14 (Spencer's whole bar)
+  r8. e,16 r8 e,8 | r8 e,16 d,16 e,8 e,8 \phraseEnd |  % 14 (Spencer's whole bar)
   r4 e,4 r4 e,8 e,8 |  % 15
   r8. e,16 r8 e,8 e,8 e,16 e, e,8 e,16 e,16 |  % 16 (bar 91: sn4 sn8 sn sn4 sn8 sn8)
 }
@@ -288,9 +288,9 @@ spencer-kick-B = {
   R1 |  % B's first four bars: drums tacet
   R2 | \time 2/4 R4 \time 2/2 |  % a 2/2 and a 2/4 bar
   f,8 f, f, f, f,4 f,4 |
-  f,8. f,16 r8 f,8 |  % 12
+  f,8. f,16 r8 f,8 \phraseEnd |  % 12
   f,8 f, f, f, f,4 f,4 |
-  f,8. f,16 r8 f,8 | f,4 f,4 |  % 14 (with the tuba)
+  f,8. f,16 r8 f,8 | f,4 f,4 \phraseEnd |  % 14 (with the tuba)
   f,8 f, f, f, f,4 f,4 |
   f,8. f,16 r8 f,8 f,8 f,16 f, f,8 f,16 f,16 |  % bar 91: 4 8 8 4 8 8
 }

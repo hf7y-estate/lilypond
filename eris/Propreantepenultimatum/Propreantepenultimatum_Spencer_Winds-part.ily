@@ -9,7 +9,7 @@
   \cueTromboneSolo #(caddr ww-inst) \wwSolo
   \score { \wwPlayerStaff #wwPlayer { \cutToSix \mark \wwAMark \counted \wwStaffA #wwPlayer }
     \layout { \partLayoutTied } }
-  \score { \wwPlayerStaff #wwPlayer { \sixToCut \mark \markup \box \bold "B" \transpose c #(ww-octave-B wwPlayer) \bWinds #wwPlayer \bar "||" }
+  \score { \wwPlayerStaff #wwPlayer { \sixToCut \mark \markup \box \bold "B" \transpose c #(ww-octave-B wwPlayer) \windsPlayer #wwPlayer \cut $(seam-breaks (source-bars spencer-winds-B-played)) \bar "||" }
     \layout { \partLayoutTied } }
   \score { \wwPlayerStaff #wwPlayer { \time 2/2 \mark \markup \box \bold "C" \wwC #wwPlayer \bar "|." }
     \layout { \partLayoutTied } }

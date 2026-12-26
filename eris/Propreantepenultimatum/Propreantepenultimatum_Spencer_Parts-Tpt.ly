@@ -29,9 +29,9 @@ tptOneStaff = \with { instrumentName = "Tpt 1"
     >> \layout { \partLayoutTied } }
   \score { <<
       \new Staff \with \tptOneStaff
-        \colourRange #'tpt1 \transpose bes c' { \clef treble \mark \markup \box \bold "B" \cut \spencer-tpt-one-B-played \bar "||" }
+        \colourRange #'tpt1 \transpose bes c' { \clef treble \mark \markup \box \bold "B" \cut $(seam-breaks (source-bars spencer-tpt-one-B-played)) \bar "||" }
       \new Staff \with { instrumentName = "Tpt 2" }
-        \colourRange #'tpt2 \transpose bes c' { \clef treble \B-tptTwo }
+        \colourRange #'tpt2 \transpose bes c' { \clef treble \cut $(seam-breaks (source-bars spencer-tpt-two-B-played)) }
     >> \layout { \partLayoutTied } }
   \score { <<
       \new Staff \with \tptOneStaff

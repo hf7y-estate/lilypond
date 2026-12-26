@@ -29,7 +29,7 @@ tptA = #(if (= tptPlayer 1)
       \break \mark \markup \box \bold "A5" \endWithDouble \counted \keepWithTag #'part \tptTwoFive #})
 % trumpet 1's cue of trumpet 2's a4, after the winds' (A3)
 cueTptTwo = \cueTptTwoSolo #tpt-bes \tptOneSolo #tpt-bes  % with trumpet 1's solo under it
-tptB = #(if (= tptPlayer 1) #{ \cut \spencer-tpt-one-B-played #} #{ \B-tptTwo #})
+tptB = #(if (= tptPlayer 1) #{ \cut $(seam-breaks (source-bars spencer-tpt-one-B-played)) #} #{ \cut $(seam-breaks (source-bars spencer-tpt-two-B-played)) #})
 tptC = #(if (= tptPlayer 1) #{ \cFold #(list spencer-tpt-one-C) #} #{ \cFold #(list spencer-tpt-two-C) #})
 \book { \paper { \partPaper
     system-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1))

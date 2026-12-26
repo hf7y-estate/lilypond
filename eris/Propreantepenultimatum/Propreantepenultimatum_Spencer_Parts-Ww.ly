@@ -17,7 +17,7 @@
   \score { \new Staff \with { \override Beam.stencil = #beam-rest-stub }
       \restsNearNotes { \clef treble \cutToSix \mark \wwAMark \counted \wwChordsA }
     \layout { \partLayoutTied } }
-  \score { \new Staff { \clef treble \sixToCut \mark \markup \box \bold "B" \B-winds \bar "||" }
+  \score { \new Staff { \clef treble \sixToCut \mark \markup \box \bold "B" \cut $(seam-breaks (source-bars spencer-winds-B-played)) \bar "||" }
     \layout { \partLayoutTied } }
   \score { \new Staff { \clef treble \time 2/2 \mark \markup \box \bold "C"
       \cFold #(list spencer-tpt-two-C spencer-tpt-one-C) \bar "|." }

@@ -35,9 +35,9 @@ percStaff = \with { drumStyleTable = #percussion-style \override StaffSymbol.lin
   \cueTptOneB
   \score { \new StaffGroup <<
       \new DrumStaff \with { \percStaff instrumentName = "S.D." }
-        { \time 2/2 \dbl \spencerDrums $(make-sequential-music (cdddr (source-bars spencer-snare-B))) \bar "||" }
+        { \time 2/2 \dbl \spencerDrums $(seam-breaks (cdddr (source-bars spencer-snare-B))) \bar "||" }
       \new DrumStaff \with { \percStaff instrumentName = "B.D." }
-        { \time 2/2 \dbl \spencerDrums $(make-sequential-music (cdddr (source-bars spencer-kick-B))) }
+        { \time 2/2 \dbl \spencerDrums $(seam-breaks (cdddr (source-bars spencer-kick-B))) }
     >> \layout { \partLayoutTied } }
   \score { \new StaffGroup <<
       \new DrumStaff \with { \percStaff instrumentName = "Cym" } { \markC \percC \spencer-cym-C \bar "|." }

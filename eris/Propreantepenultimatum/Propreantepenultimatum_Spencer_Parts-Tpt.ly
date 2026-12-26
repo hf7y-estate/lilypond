@@ -6,10 +6,10 @@
 % ---- Trumpets: one part for both, B-flat, written pitch ---------------------
 % (the valve-number version is parked in ../../trumpet-valves.ily)
 % Score order, trumpet 1 above trumpet 2. A: trumpet 2 alone in a4 (Ww 1's
-% line, 3/8, one line), then both in a5, trumpet 2 an octave up (its tail its own), one 3/8 bar
+% line, 3/8, two lines), then both in a5, trumpet 2 an octave up (its tail its own), one 3/8 bar
 % over each of trumpet 1's 2/2 bars. B, C: both.
 tptOneStaff = \with { instrumentName = "Tpt 1"
-  \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 12) (padding . 4)) }
+  \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 11) (padding . 3)) }
 \book { \paper { \partPaper
     system-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 2) (stretchability . 1))
     score-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 3) (stretchability . 1)) }
@@ -18,7 +18,7 @@ tptOneStaff = \with { instrumentName = "Tpt 1"
   \cueWinds #(ly:make-pitch -1 6 -1/2)
   \score { \new Staff \with { instrumentName = "Tpt 2" }
       \colourRange #'tpt2 \transpose bes c' { \clef treble \time 3/8 \mark \markup \box \bold "A4"
-        \tptTwoFour \bar "||" }
+        \tptTwoFourLines \bar "||" }
     \layout { \partLayoutTied } }
   \score { <<
       \new Staff \with \tptOneStaff

@@ -171,20 +171,26 @@ tbnDetailA = \detail <>^\markup \concat { \hspace #2 \italic "A5: 8va" }  % clea
 % ais2.( b4)", then every pass): the body concert A A | A-sharp-B, the tail
 % Spencer's; the part and MIDI play A5 an octave up, the short score one line
 spencer-tbn-A = \concert {
-  \repeat volta 3 { \spNew d4 r4 \spNew d4 r4 | \spNew dis4.( \spNew e8) r4 ees8 r8 | }  % bar 4: concert r2 bes,4 r4 (Zach, 2026-12-26)  % every pass takes A5's body (Zach, 2026-12-25: option 3; was d e | f fis); the part and MIDI play A5's body 8va, the short score one line
+  \repeat volta 3 { \spNew d4 r4 \spNew d4 r4 | \spNew dis4. \spNew e8 r4 ees8 r8 | }  % bar 4: concert r2 bes,4 r4 (Zach, 2026-12-26)  % every pass takes A5's body (Zach, 2026-12-25: option 3; was d e | f fis); the part and MIDI play A5's body 8va, the short score one line
   g8 r8 r4 a2( | b4) r8 \spNew c'8 |  % tail bars 13-15 (bar 4, concert r2 bes,4 r4, was bar 13: Zach, 2026-12-26; was a, concert E3). bar 15 (Zach, 2026-12-25, Forte: "replace f4) g gis2 with fis2 r4 g4", concert F-sharp2 r G; was F-sharp G G-sharp2): Spencer's passing C (S6, Zach, 2026-12-25: concert F-sharp G G-sharp, was F-sharp r G-sharp); bar 13's last note a (concert E3, mid-staff; Zach, Dec 24: was E2, G2, Forte 1's A2, Spencer's C-sharp3)
 }
 % A5: the body an octave up, the tail at A2-4's octave (Zach, 2026-12-25: the
-% 8va tail topped at concert G-sharp4, past the grade 2-3 ceiling)
-spencer-tbn-A-five = #(let ((els (ly:music-property spencer-tbn-A 'elements)))
+% 8va tail topped at concert G-sharp4, past the grade 2-3 ceiling). His slur A-sharp-B
+% is here only: an octave down B2 is in 7th position, A-sharp2 in 1st
+spencer-tbn-A-five = #(let* ((els (ly:music-property spencer-tbn-A 'elements))
+                             (body (ly:music-transpose (ly:music-deep-copy (car els)) (ly:make-pitch 1 0 0)))
+                             (notes (extract-typed-music body 'note-event)))
+  (for-each (lambda (n dir) (ly:music-set-property! n 'articulations
+                              (list (make-music 'SlurEvent 'span-direction dir))))
+            (list (third notes) (fourth notes)) (list START STOP))
   (make-sequential-music
-    (cons (ly:music-transpose (ly:music-deep-copy (car els)) (ly:make-pitch 1 0 0))
+    (cons body
           (map ly:music-deep-copy (cdr els)))))
 spencer-tbn-B-one = \concert {  % B's systems 1-2 (source bars 9-12)
   R1 |  % 9 (high block)
   R2 | \time 2/4 R4 \time 2/2 |  % 10 (high block; a 2/2 and a 2/4 bar)
   d8 d d d | ees4 ees8 ees8 |  % 11 (first bar: four quarters, the bass drum's rhythm)
-  f8. g16 r8 gis8 \phraseEnd |  % 12 (f4. g8 r4 gis4; its 2/4 bar, b2, dropped Dec 24)
+  f8. g16 r8 aes8 \phraseEnd |  % 12 (f4. g8 r4 aes4; its 2/4 bar, b2, dropped Dec 24)
 }
 spencer-tbn-B-two-low = \concert {  % source bars 15-16
   c'8 c' c' c' | bes4 a8 g8 |  % 15 (first bar: four quarters, as bar 11)
@@ -340,7 +346,7 @@ long-kick-C = { \repeat unfold 8 { <f, g,>8 g, g, g, <f, g,> g, g, g, | } }
 
 % ---- C: Spencer's bars 17-24 (long notes) -------------------------------------
 spencer-tpt-one-C = \concert { ees''1 ~ | ees''1 | cis''1 ~ | cis''1 | ees''1 ~ | ees''1 | c''1 ~ | c''1 | }
-spencer-tpt-two-C = \concert { cis'1 ~ | cis'1 | d'1 ~ | d'1 | cis'1 ~ | cis'1 | ees'1 ~ | ees'1 | }
+spencer-tpt-two-C = \concert { des'1 ~ | des'1 | d'1 ~ | d'1 | des'1 ~ | des'1 | ees'1 ~ | ees'1 | }
 spencer-tbn-C = \concert { bes1 ~ | bes1 | a1 ~ | a1 | bes1 ~ | bes1 | f1 ~ | f1 | }  % chord 4 f (concert C3; was g, D3): Forte 4, Dec 24
 spencer-tuba-C = \concert { ees,1 ~ | ees,1 | d,1 ~ | d,1 | ees,1 ~ | ees,1 | f,1 ~ | f,1 | }
 spencer-cym-C = { R1 | r2 r4 r8 bes,8 | R1 | r2 r4 bes,8 bes,8 | R1 | r2 r4 r8 bes,8 | R1 | r2 bes,4 bes,4 | }
@@ -493,7 +499,8 @@ winds-body = {  % (the old 4th 3/8 bar, r4., is out: bar 13 is the tail's)
 % spelled out (concert; his D = A): time 1 the pedal A (his D4) with his
 % B-flat neighbour (his D Eb D); time 2 the pedal under the melody (Ww 2, as
 % winds-body); time 3 the pedal in octaves (Ww 1 a, Ww 2 a', the flute a'').
-% The parts and the MIDI read these; the short score and trumpet 2 keep winds-body.
+% The parts, the MIDI and the short scores read these (the one-page score prints time 3,
+% everyone in, under its 3x); trumpet 2's A5 keeps winds-body's low line.
 % (his downbeat D after each rep is left out: Zach, 2026-12-25)
 winds-time-one = {
   r8[ <\wa a> <\wa a>] | r8[ <\wa a> <\wa a>] | r8[ <\wa \spNew a> <\wa bes>16 <\wa a>] | r4. |  % bar 4 a rest (Zach, 2026-12-26: bar 4 back in the loop)
@@ -513,7 +520,7 @@ winds-time-three = {  % Ww 1 takes Ww 2's time-2 line under the octave pedal (Za
 % c es e | f, quarter-note triplets, so one eighth each here), moved to A:
 % bes a g | a g f | g bes b | c; since Dec 24 (FORTE.md, then Zach) bes a g | a g fis | g a b16 c~ | c4. Each note is its player's (\wa \wb \wc).
 windsTail = {  % Ww 2's downbeats bes' a' g' (bars 10-12) are rests (Zach, 2026-12-26): the clarinet and trumpet 2 follow
-  r8[ <\wa d'? \wb a' \wc d''> <\wa e' \wb g' \wc e''>] |  % d'?: cautionary natural, after the body's last bar has d-flat' and d' in other voices (Zach, Dec 24)
+  r8[ <\wa d' \wb a' \wc d''> <\wa e' \wb g' \wc e''>] |
   r8[ <\wa e' \wb g' \wc e''> <\wa fis' \wb fis' \wc fis''>] |  % Ww 2 fis' (Zach, Dec 24; Forte 6 had a', Spencer f')
   r8[ <\wa \spNew f' \wb a' \wc \spNew bes''> <\wa \spNew a' \wb b' \wc \spNew c'''>] |  % bar 15: r8 a' b', its last sixteenth dropped (Zach, 2026-12-26; was a' b'16 c''16)  % Ww 1 and the flute: Spencer's chords F+B-flat, A+C (S2, his last bar a third up; Zach, 2026-12-25)  % bar 12: Ww 2 bes' -> a' on beat 2 (Forte 2), then b'16 c''~ (Zach, Dec 24)
 }  % (bar 4 back in the loop, Zach 2026-12-26: the tail's held bar 13 is out; it ends on bar 15's last chord)
@@ -594,8 +601,8 @@ spencer-tuba-B-print-two = \concert {  % B's systems 3-4
   d,4 r8 ees,8 d,4 cis,4 |
   d,8. ees,16 r8 f,8 c8 d16 c c8 d16 c16 |  % 8va as spencer-tuba-B; bar 91: c4 d8 c c4 d8 c, as A bar 4
 }
-% winds and trumpet 2 on one staff, as chords (short score), stems up: trumpet 2 doubles the bottom note
-spencer-winds-tpt-print = { \stemUp \repeat volta 3 { \numberFirstChord \winds-body } \keepWithTag #'score \windsTail }
+% winds and trumpet 2 on one staff, as chords (one-page short score), stems up: in A4's time 3 trumpet 2 doubles the middle note (its A5 line, from winds-body, is not on this page)
+spencer-winds-tpt-print = { \stemUp \repeat volta 3 { \numberFirstChord \winds-time-three } \keepWithTag #'score \windsTail }
 tptSix = #(define-music-function (m) (ly:music?)
   #{ \set Staff.timeSignatureFraction = 3/8 \scaleDurations 8/3 $m \unset Staff.timeSignatureFraction #})  % unset: the score's meter (2/2, 1/2) shows again
 % (6/8 had half-way bar lines to hide; 3/8 has none: these only keep the time)
@@ -673,7 +680,7 @@ throughWinds = #(define-music-function (p) (integer?)
 B-winds = { \cut \spencer-winds-B-played }  % the chords (Winds part)
 bWinds = #(define-music-function (p) (integer?) #{ \windsPlayer #p \B-winds #})  % one player (MIDI)
 % C: the trumpets' held notes as chords (trumpet 2 below, trumpet 1 above), as the wind parts print it
-C-winds = \cut \concert { <cis' ees''>1~ | q1 | <d' cis''>1~ | q1 | <cis' ees''>1~ | q1 | <ees' c''>1~ | q1 | }
+C-winds = \cut \concert { <des' ees''>1~ | q1 | <d' cis''>1~ | q1 | <des' ees''>1~ | q1 | <ees' c''>1~ | q1 | }
 % the octave a player takes B in, in its part, the MIDI and the long score (the
 % Winds page and the short score keep the written octave): the flute an octave up.
 % For \transpose c: c' is an octave up, c no change.

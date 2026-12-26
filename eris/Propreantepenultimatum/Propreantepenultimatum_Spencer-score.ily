@@ -225,20 +225,12 @@ spencerPrintBStaves = #(define-music-function (form tptOne tptTwo tbn tuba) (ly:
         { \clef bass \cut $tuba }
     >>
   >> #})
-% the High staff's lower voice: trumpet 2's own notes, and in bar 87 (2/4) the
-% winds' d'' with its bes' (the winds there play neither trumpet's note)
-spencer-tpt-two-B-print-two = \concert {
-  d'16 ees'8. f'16 fis'8. g'4 r8 bes'8 |  % 13
-  c''8. <bes' c''>16 r8 <bes' cis''>8 | <bes' d'' f''>8 q q q |  % bar 76: + the winds' C (trumpet 1 now A, S9)
-   % 14 (bar 75: the winds' middle notes, G and G-sharp, Dec 24)
-  R1 |  % 15
-  R1 |  % 16
-}
 spencerPrintB = \spencerPrintBStaves \spencer-form-print-B-one
   \spencer-tpt-one-B-one \spencer-tpt-two-B-high-one \spencer-tbn-B-one \spencer-tuba-B-print-one
 % the continuation starts mid-B: no meter, and the double bar at the end
 spencerPrintBTwo = \spencerPrintBStaves { \once \omit Staff.TimeSignature \spencer-form-print-B-two }
-  \spencer-tpt-one-B-two \spencer-tpt-two-B-print-two { \once \omit Staff.TimeSignature \spencer-tbn-B-two }
+  << \spencer-tpt-one-B-two { s1 s8. \partCombineSoloII s16 s4 s2 \partCombineAutomatic } >>  % bars 85-86: trumpet 1's note is in the winds' chord
+  \spencer-tpt-two-B-two { \once \omit Staff.TimeSignature \spencer-tbn-B-two }
   { \once \omit Staff.TimeSignature \spencer-tuba-B-print-two \bar "|." }
 
 % white outlines only in the first bar of each system, where the grey letters
@@ -308,9 +300,10 @@ spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
   \new Staff \concert { \clef treble \time 2/2 \sectionWatermark "C" #indentC
     \set Score.currentBarNumber = #91  % C's first bar in the form
-    \repeat volta 2 { <cis' es''>1~ q1 }
+    \bar ".|:"
+    \repeat volta 2 { <des' es''>1~ q1 }
     \repeat volta 2 { <d' cis''>1~ q1 }  % Forte 3
-    \repeat volta 2 { <cis' es''>1~ q1 }
+    \repeat volta 2 { <des' es''>1~ q1 }
     \repeat volta 2 { <es' c''>1~ q1 } \formMarkEnd #'C #18 }
   \new Staff \concert { \clef bass \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }

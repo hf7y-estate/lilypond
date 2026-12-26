@@ -50,11 +50,12 @@ spanAll = #(define-music-function (m) (ly:music?)
          (loop (cddr ns) (cons (ly:music-property (car ns) 'pitch) acc)))))
 cFold = #(define-music-function (lines) (list?)
   (make-sequential-music
+   (cons #{ \bar ".|:" #}  ; forced: LilyPond leaves a start repeat out at a score's start
     (apply map (lambda ps
                  (let ((ch (lambda () (make-event-chord (map (lambda (pt) (make-music 'NoteEvent 'pitch pt
                                                                   'duration (ly:make-duration 0))) ps)))))
                    #{ \repeat volta 2 { $(ch) ~ $(ch) } #}))
-           (map c-starts lines))))
+           (map c-starts lines)))))
 partLayoutTied = \layout {
   indent = 0
   \context { \Score
@@ -119,7 +120,7 @@ sixToCut = #(define-music-function () ()
          (else (list m))))
 % line breaks at phrase seams: BARS (from source-bars) as one line of music
 % that may break only after a bar holding a 2/4 time (where Spencer's phrases
-% end): \noBreak at every other bar line; LilyPond picks which seams to use
+% end), not at the bar line inside a source bar either; LilyPond picks which seams to use
 % (Zach, Dec 24; first on the trombone's B)
 #(define (has-two-four? m)
    (let ((found #f))
@@ -136,7 +137,8 @@ sixToCut = #(define-music-function () ()
      found))
 #(define (seam-breaks bars)
    (make-sequential-music
-     (append-map (lambda (b) (if (or (has-two-four? b) (phrase-end? b)) (list b) (list b #{ \noBreak #}))) bars)))
+     (cons #{ \autoLineBreaksOff #}
+       (append-map (lambda (b) (if (or (has-two-four? b) (phrase-end? b)) (list b #{ \allowBreak #}) (list b))) bars))))
 % a repeat written out as plain music (each time its own copy), so one bracket can span it all
 writtenOut = #(define-music-function (m) (ly:music?) (make-sequential-music (flatten-seq m)))
 % B's first bars (Spencer's 9-10: a 2/2 bar, then a 2/2 and a 2/4: the trumpets' high block): the low

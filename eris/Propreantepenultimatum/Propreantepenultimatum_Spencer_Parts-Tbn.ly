@@ -27,7 +27,7 @@ tbnA = {
   \time 2/2 \mark \markup \box \bold #(format #f "A~a–~a" (car tbn-low) (last tbn-low))
   \tbnPassLow \bar "||" \break
   \mark \markup \box \bold #(format #f "A~a" (last tbn-passes))
-  \transpose c c' \tbnPassOf \spencer-tbn-A-five  % its own body (Zach, 2026-12-25), the same spelling
+  \tbnPassOf \spencer-tbn-A-five  % the body 8va, the tail at A2-4's octave (Zach, 2026-12-25)
 }
 \book { \paper { \partPaper } \header { instrument = "Trombone" }
   \cueSnareSolo  % A1: the snare, and under its last four bars the trombone's solo

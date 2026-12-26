@@ -10,7 +10,7 @@ Feed them to Zach one at a time, multiple choice.
 | # | Item | Proof / state |
 |---|---|---|
 | 3 | **Send Spencer the files: DRAFTED, unsent.** Gmail draft on his thread (dangerpine, 2026-12-25): one clean 5-page PDF, score + Tbn, Ww, Tpt, Tuba parts, no links, `showSpencerNew = ##f`. File: `Project Archive/Brass Charts/penultimatum/to-spencer-2026-12-25/Propreantepenultimatum.pdf`. Zach sends. | draft in Gmail |
-| 15 | **Score audio links fail** (Zach: clicking the Drive mp3 links doesn't play). Rebuild them on maitre's play-on-demand mechanism (`~/.config/systemd/user/maitre-player.service`, `~/.local/bin/play-on-demand`, pd:// links); prototype in progress under the job tmp `links/`. Until then the archive's audio-links PDF is unreliable and Spencer gets no links. | Zach, 2026-12-25 |
+| 15 | **Score audio links fail** (Zach: clicking the Drive mp3 links doesn't play). Rebuild them on maitre's play-on-demand mechanism (`~/.config/systemd/user/maitre-player.service`, `~/.local/bin/play-on-demand`, pd:// links); maitre-style `spencer://` prototype built (job tmp `links/`, handler run by hand, not clicked; local only). Recommended instead: embed the mp3 clips in the PDF as file attachments. Until then the archive's audio-links PDF is unreliable and Spencer gets no links. | Zach, 2026-12-25 |
 
 ## Machine work (no ruling needed first)
 

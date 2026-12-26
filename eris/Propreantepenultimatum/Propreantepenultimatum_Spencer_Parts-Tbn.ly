@@ -3,24 +3,16 @@
 \include "Propreantepenultimatum_Spencer_Parts.ily"
 \include "Propreantepenultimatum_Spencer_Winds.ily"  % the cue scores
 
-% trombone A: passes 2-4 printed once under their box (no repeat signs or
-% count: the box "A2–4" says it, Zach, Dec 24), at the written octave; then
-% pass 5 on a new system, written out an octave up (Zach, Dec 24; the MIDI
-% plays A5 at the written octave). Each pass is one line, its 3x written out.
+% trombone A: passes 2-4 printed once under their box "A2–4", then A5 on a new
+% system (its body an octave up, tail at A2-4's octave). Each pass is one line:
+% the body under a 3x repeat, then the tail (Zach, 2026-12-25).
 #(define tbn-passes (a-passes 'tbn))
 #(define tbn-low (drop-right tbn-passes 1))
-% C-sharp spelled D-flat (Zach, Dec 24): in A2-4 and A5 the body's C-sharp falls back
-% to the A the first two times (D-flat), and rises to the tail's D the third (C-sharp)
-cisToDes = #(define-music-function (m) (ly:music?)
-  (for-each (lambda (n)
-              (let ((p (ly:music-property n 'pitch)))
-                (if (and (= (ly:pitch-notename p) 0) (= (ly:pitch-alteration p) 1/2))
-                    (ly:music-set-property! n 'pitch (ly:make-pitch (ly:pitch-octave p) 1 -1/2)))))
-            (extract-typed-music m 'note-event))
-  m)
+% one 3-bar body under a 3x repeat, then the tail once (Zach, 2026-12-25). The body
+% has no C-sharp now, so the old D-flat respelling of the first two copies is gone.
 tbnPassOf = #(define-music-function (line) (ly:music?)
   (let ((b (ly:music-property (a-body line) 'element)))
-    #{ \dbl { \cisToDes $(ly:music-deep-copy b) \cisToDes $(ly:music-deep-copy b) $(ly:music-deep-copy b) }
+    #{ \counted \repeat volta 3 { \dbl $b }
        \dbl $(a-tail line) #}))
 tbnPassLow = #(define-music-function () () #{ \tbnPassOf \spencer-tbn-A #})
 tbnA = {

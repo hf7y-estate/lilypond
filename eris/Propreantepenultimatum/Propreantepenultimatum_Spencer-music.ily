@@ -19,9 +19,11 @@
 % F-sharp -> closed hi-hat.
 \include "../Global.ly"
 % cautionary accidentals (Zach, Dec 24): an accidental from the bar before is
-% cancelled in parentheses, as are other octaves' (there is no key signature).
+% cancelled, as are other octaves' (there is no key signature); printed without
+% parentheses (Zach, 2026-12-25).
 % Set here, before any \layout is defined, so every score, part and cue has it.
-\layout { \context { \Score \accidentalStyle modern-cautionary } }
+\layout { \context { \Score \accidentalStyle modern-cautionary
+                      \override AccidentalCautionary.parenthesized = ##f } }
 
 % ---- concert key: Spencer's D moved down a fourth to A minor --------------------
 % Every pitched line below is written in Spencer's D (the comments name his

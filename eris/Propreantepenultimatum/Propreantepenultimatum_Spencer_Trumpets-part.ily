@@ -17,12 +17,6 @@ tptAMark = \markup \box \bold #(if (= (length tpt-passes) 1)
                                    (format #f "A~a–~a" (car tpt-passes) (last tpt-passes)))
 % trumpet 2's A pass (Ww 1's line), in 3/8: a4 as written; a5 tptTwoFive
 tptTwoAPass = { \tptTwoFour }
-% A4's end: \counted's start-repeat bar for A5 (.|:) would leave the line
-% end bare; .|:-|| puts the || there and the repeat sign after the break
-endWithDouble = #(define-music-function (m) (ly:music?)
-  (let ((bars (extract-typed-music m 'bar-event)))
-    (if (pair? bars) (ly:music-set-property! (car bars) 'bar-type ".|:-||"))
-    m))
 tptA = #(if (= tptPlayer 1)
    #{ \time 2/2 \counted \repeat volta #(length tpt-passes) { \cut \spencer-tpt-one-A } #}
    #{ \time 3/8 \mark \markup \box \bold "A4" \tptTwoAPass

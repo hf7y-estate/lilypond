@@ -7,7 +7,7 @@
     score-system-spacing = #'((basic-distance . 8) (minimum-distance . 6) (padding . 4) (stretchability . 1)) }
   \header { instrument = #(cadr ww-inst) }
   \cueTromboneSolo #(caddr ww-inst) \wwSolo
-  \score { \wwPlayerStaff #wwPlayer { \cutToSix \mark \wwAMark \counted \wwStaffA #wwPlayer }
+  \score { \wwPlayerStaff #wwPlayer { \cutToSix #(if (= wwPlayer 2) clarinetA #{ \mark \wwAMark \counted \wwStaffA #wwPlayer #}) }
     \layout { \partLayoutTied } }
   \score { \wwPlayerStaff #wwPlayer { \sixToCut \mark \markup \box \bold "B" \transpose c #(ww-octave-B wwPlayer) \windsPlayer #wwPlayer \cut $(seam-breaks (source-bars spencer-winds-B-played)) \bar "||" }
     \layout { \partLayoutTied } }

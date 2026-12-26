@@ -170,11 +170,11 @@ spencer-form-print-A = {
   % the 3x repeat's count at its start, over a start-repeat bar line (forced:
   % LilyPond leaves it out at a line's start)
   \bar ".|:" \numRepeats "3×"
-  % two lines: the 3x repeat (bars 1-3), then the 4-bar phrase (10-13)
-  s1*3 \break
-  % bar numbers as in the written-out form: bars 1-3 three times
-  \set Score.currentBarNumber = #10
-  s1*4 \bar "||"
+  % two lines: the 3x repeat (bars 1-4), then the tail (13-15)
+  s1*4 \break
+  % bar numbers as in the written-out form: bars 1-4 three times
+  \set Score.currentBarNumber = #13
+  s1*3 \bar "||"
   \tweak self-alignment-X #LEFT \tweak X-offset #6
   \tweak outside-staff-priority ##f \tweak Y-offset #repeatSignY
   \textEndMark \markup \line { \general-align #Y #CENTER \bigRepeat \hspace #5 \general-align #Y #CENTER \formMarkA }
@@ -185,11 +185,11 @@ spencer-form-print-B-one = {
   \set Score.rehearsalMarkFormatter = #format-mark-padded-box-letters
   \autoLineBreaksOff
   \sectionWatermark "B" #indentB
-  \set Score.currentBarNumber = #66  % B's first bar in the form (after A's 65)
+  \set Score.currentBarNumber = #76  % B's first bar in the form (after A's 75)
   % B: high and low trade blocks, one system each; the first three end in a 2/4 bar (Spencer's half bars); the last ends on A bar 4's tuba figure
   s1*3 s2 \break s1*3
 }
-spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #73 s1*4 \break s1*4 \formMarkEnd #'B #18 }
+spencer-form-print-B-two = { \autoLineBreaksOff \set Score.currentBarNumber = #83 s1*4 \break s1*4 \formMarkEnd #'B #18 }
 % Printed order is the order of entry: snare (a1), trombone (a2), winds (a3)
 % with trumpet 2 (a4), trumpet 1 and tuba with bass drum (a5).
 % A and B print as two scores, so A's short second line can be ragged.
@@ -307,7 +307,7 @@ spencerPrintLayout = \layout { indent = 0 short-indent = 0
 spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
   \new Staff \concert { \clef treble \time 2/2 \sectionWatermark "C" #indentC
-    \set Score.currentBarNumber = #81  % C's first bar in the form
+    \set Score.currentBarNumber = #91  % C's first bar in the form
     \repeat volta 2 { <cis' es''>1~ q1 }
     \repeat volta 2 { <d' cis''>1~ q1 }  % Forte 3
     \repeat volta 2 { <cis' es''>1~ q1 }

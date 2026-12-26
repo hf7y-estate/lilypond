@@ -11,7 +11,7 @@
 #   ./spencer.sh book           short score + every part in one PDF (book_order): Propreantepenultimatum_Spencer_Book.pdf
 #                               (only the files changed since the last book, in parallel, stitched with pdfunite),
 #                               then the archive
-#   ./spencer.sh archive        refresh the Project Archive copy: short score, audio-links PDF, mp3, clips
+#   ./spencer.sh archive        refresh the Project Archive copy: short score, audio-links and audio-embedded PDFs, mp3, clips
 #                               (re-renders the audio only when the MIDI changed), then upload the
 #                               audio over the Drive files Spencer's links point to
 #
@@ -116,7 +116,8 @@ archive() {  # the copy in Project Archive: re-render the audio only when the MI
   fi
   [ -x "$venv/bin/python" ] || { python3 -m venv "$venv" && "$venv/bin/pip" -q install pypdf reportlab; } || return 1
   "$venv/bin/python" "$here/audio-links.py" "$here/Propreantepenultimatum_Spencer.pdf" \
-    "$archive_dir/Propreantepenultimatum_Spencer_audio-links.pdf" "$archive_dir/clips" "$mp3" >/dev/null || return 1
+    "$archive_dir/Propreantepenultimatum_Spencer_audio-links.pdf" "$archive_dir/clips" "$mp3" \
+    "$archive_dir/Propreantepenultimatum_Spencer_audio-embedded.pdf" >/dev/null || return 1
   cp "$here/Propreantepenultimatum_Spencer.pdf" "$mp3" "$archive_dir/"
   echo "archive: $archive_dir"
   drive_sync || echo "spencer.sh: Drive upload failed (the archive is written)" >&2

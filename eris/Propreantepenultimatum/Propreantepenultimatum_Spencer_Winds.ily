@@ -21,9 +21,16 @@ endWithDouble = #(define-music-function (m) (ly:music?)
   (let ((bars (extract-typed-music m 'bar-event)))
     (if (pair? bars) (ly:music-set-property! (car bars) 'bar-type ".|:-||"))
     m))
+% the same where a repeat ends there too (the clarinet's A3-4): :|. at the line end
+endWithRepeat = #(define-music-function (m) (ly:music?)
+  (let ((bars (extract-typed-music m 'bar-event)))
+    (if (pair? bars) (ly:music-set-property! (car bars) 'bar-type ":|.|:"))
+    m))
+% trumpet 2's A4 in two systems, as the alto's: times 1-2, then 3 and the tail
+tptTwoFourLines = << \tptTwoFour { s4.*8 \break } >>
 % the clarinet's A (plays what trumpet 2 plays): A3-4 the same line twice, A5 the body 8va, 3x
-clarinetA = { \time 3/8 \mark \markup \box \bold "A3–4" \counted \repeat volta 2 { \tptTwoFour }
-  \break \mark \markup \box \bold "A5" \endWithDouble \counted \keepWithTag #'part \tptTwoFive }
+clarinetA = { \time 3/8 \mark \markup \box \bold "A3–4" \counted \repeat volta 2 { \tptTwoFourLines }
+  \break \mark \markup \box \bold "A5" \endWithRepeat \counted \keepWithTag #'part \tptTwoFive \bar "||" }
 % in 2/2, a rest a whole note long fills its bar: print it as a bar rest (R1)
 wholeRestsAsBarRests = #(define-music-function (m) (ly:music?)
   (music-map
@@ -146,8 +153,8 @@ windsPlayers = #(define-music-function (ps m) (list? ly:music?)
                       (begin (ly:music-set-property! x 'elements (append ns rest)) x)))))
           x))
     (ly:music-deep-copy #{ \chordRepeats $m #})))
-% A3-5 as chords on one staff: each of the three times with the players who
-% play it (winds-entries), under the repeat for the winds' passes
+% A3-4 as chords on one staff: each of the three times with the players who
+% play it (winds-entries), under the repeat for the two passes
 wwChordsPass = {
     $(make-sequential-music
        (map (lambda (k)
@@ -155,7 +162,19 @@ wwChordsPass = {
                 (if (= k 2) #{ \windsPlayers #ps $(winds-time k) \break #} #{ \windsPlayers #ps $(winds-time k) #})))
             '(1 2 3)))
     \keepWithTag #'part \windsTail }
-wwChordsA = { \time 3/8 \repeat volta #(length (a-passes 'winds)) \wwChordsPass }
+% A5: the clarinet plays trumpet 2's A5 line (clarinetPass) from time 1, not its
+% notes in winds-time-*: they are added to Ww 1's (and in time 3 the flute's)
+addClarinetFive = #(define-music-function (m) (ly:music?)
+  (for-each (lambda (ch n) (ly:music-set-property! ch 'elements (cons (ly:music-deep-copy n) (ly:music-property ch 'elements))))
+            (extract-typed-music m 'event-chord)
+            (list-head (extract-typed-music tptTwoFive 'note-event) (length (extract-typed-music m 'event-chord))))
+  m)
+wwChordsFive = {
+  \repeat volta 2 { \addClarinetFive \windsPlayers #'(1) \winds-time-two }
+  \addClarinetFive \windsPlayers #'(1 3) \winds-time-three
+  \keepWithTag #'part \windsTail }
+wwChordsA = { \time 3/8 \mark \markup \box \bold "A3–4" \counted \repeat volta 2 \wwChordsPass
+  \break \mark \markup \box \bold "A5" \endWithRepeat \counted \wwChordsFive \bar "||" }
 % A3: the winds' first pass (the times written out, no repeat), at cue size, in
 % the key of the page (tr as for \cueTromboneSolo)
 cueWinds = #(define-scheme-function (tr) (ly:pitch?) #{
@@ -186,21 +205,21 @@ cueTptTwoSolo = #(define-scheme-function (tr solo) (ly:pitch? ly:music?) #{
 % the solos under it: trumpet 1's A tail; the tuba's, the lower player only (Zach, Dec 25)
 tptOneSolo = #(define-music-function (tr) (ly:pitch?) #{ \clef treble \transpose #tr c' \cut $(a-tail spencer-tpt-one-A) #})
 tubaSolo = { \clef bass \cut \transpose c c' $(a-tail spencer-tuba-A-line) }  % the octaves' upper note (Zach, 2026-12-25)
-% the winds' A3 cue with trumpet 2's solo under its last four bars (its A
-% bars 10-13: Ww 1's line of the tail, 3/8), full size, in the page's key
+% the winds' A3 cue with trumpet 2's solo under its last three bars (its A
+% bars 13-15: Ww 2's line of the tail, 3/8), full size, in the page's key
 cueWindsSolo = #(define-scheme-function (tr) (ly:pitch?) #{
   \score { \new StaffGroup \with { \omit SystemStartBracket } <<
       \new Staff \with { \magnifyStaff #(magstep -3) \override InstrumentName.font-size = #2 instrumentName = \markup \cueName "Winds"
           \override VerticalAxisGroup.staff-staff-spacing = #'((basic-distance . 9) (padding . 2.5)) }
         << \restsNearNotes \transpose #tr c' { \clef treble \cutToSix \mark \markup \box \bold "A3"
              \time 3/8 \wwChordsPass \bar "||" }
-           { \override Staff.BarLine.allow-span-bar = ##f s4.*9
-             \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s4.*4 } >>
+           { \override Staff.BarLine.allow-span-bar = ##f s4.*12
+             \revert Staff.BarLine.allow-span-bar \once \override Staff.BarLine.allow-span-bar = ##f s4.*3 } >>
       \new Staff \with { \override Beam.stencil = #beam-rest-stub printKeyCancellation = ##f }
-        << { \stopStaff s4.*9 \once \override Staff.BarLine.stencil = ##f \startStaff s4.*4 }
+        << { \stopStaff s4.*12 \once \override Staff.BarLine.stencil = ##f \startStaff s4.*3 }
            { \once \omit Staff.Clef \once \omit Staff.KeySignature \once \omit Staff.TimeSignature
              \override Staff.Clef.stencil = ##f  % none at the cue's second system, where the staff is still stopped
-             \time 3/8 \stopStaff s4.*9 \startStaff \revert Staff.Clef.stencil \set Staff.forceClef = ##t
+             \time 3/8 \stopStaff s4.*12 \startStaff \revert Staff.Clef.stencil \set Staff.forceClef = ##t
              \clef treble <>^\markup \italic "solo"
              \restsNearNotes \transpose #tr c' { \tptTwoTailFour } } >>  % the solo: its A4 tail (S4)
     >> \layout { \cueLayout } } #})

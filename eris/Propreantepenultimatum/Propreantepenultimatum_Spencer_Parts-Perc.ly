@@ -14,7 +14,7 @@ percA = #(define-music-function (key m) (symbol? ly:music?)
 percC = #(define-music-function (m) (ly:music?)
   (let* ((bars (source-bars m))
          (second (lambda (i) (list-ref bars (+ 1 (* 2 (- i 1)))))))
-    #{ \time 2/2 \repeat volta 4 { \dbl \spencerDrums $(car bars) }
+    #{ \time 2/2 \bar ".|:" \repeat volta 4 { \dbl \spencerDrums $(car bars) }
        \alternative {
          \volta 1,3 { \once \override Score.VoltaBracket.text = \markup \number "1., 3." \dbl \spencerDrums $(second 1) }
          \volta 2 { \dbl \spencerDrums $(second 2) }
@@ -26,7 +26,7 @@ percStaff = \with { drumStyleTable = #percussion-style \override StaffSymbol.lin
   \header { instrument = "Percussion" }
   \score { \new StaffGroup <<
       \new DrumStaff \with { \percStaff instrumentName = "Cym" }
-        { \bpm \tempo 2 = 100 \markA \counted \percA #'cym \spencer-cym-A \bar "||" }
+        { \bpm \tempo 2 = 100 \markA \counted << \percA #'cym \spencer-cym-A { s1*8 \break } >> \bar "||" }
       \new DrumStaff \with { \percStaff instrumentName = "S.D." } { \percA #'snare \spencer-snare-A }
       \new DrumStaff \with { \percStaff instrumentName = "B.D." } { \percA #'kick \spencer-kick-A }
     >> \layout { \partLayoutTied } }

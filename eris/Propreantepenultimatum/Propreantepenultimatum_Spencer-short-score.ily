@@ -124,10 +124,10 @@ spencer-form-print-B = {
 % where the two voices share notes and rhythm, rests merged, two voices only where they part.
 spencerPrintB = \new PianoStaff <<
   \new Staff = "High" \with { instrumentName = \markup \left-column { "Trumpets" "Winds" } }
-    << \spencer-form-print-B \forteBhi { \clef treble \partCombine \cut \spencer-tpt-one-B-played
+    << \spencer-form-print-B \forteBhi { \clef treble \partCombine << \cut \spencer-tpt-one-B-played { s1*8 s2 s4. \partCombineSoloII s8 s2 s1 \partCombineAutomatic } >>  % bars 85-86: trumpet 1's note is in the winds' chord
          \cut \withFill \spencer-tpt-two-B-high-one \spencer-B-fill-one \spencer-tpt-two-B-two \spencer-tpt-two-B-fill-two } >>
   \new Staff = "Low" \with { instrumentName = \markup \left-column { "Trombone" "Tuba" } }
-    << \forteBlo { \clef bass \partCombine \cut \spencer-tbn-B-played \cut \spencer-tuba-B \bar "|." } >>  % as the parts play them: the trombone's held notes under the trumpets' second block, the tuba from bar 79
+    << \forteBlo { \clef bass \partCombine << \cut \spencer-tbn-B-played { s1*3 s2 \partCombineApart s1 \partCombineAutomatic s1*6 \partCombineApart s1 \partCombineAutomatic } >> \cut \spencer-tuba-B \bar "|." } >>  % as the parts play them: the trombone's held notes under the trumpets' second block, the tuba from bar 79
 >>
 spencerPrintLayout = \layout {
     \context { \Staff \consists #Forte_red_engraver }
@@ -150,9 +150,10 @@ spencerPrintC = \new PianoStaff \with { instrumentName = "All" }
 <<
   \new Staff \concert { \clef treble \time 2/2 \sectionMark "C"
     \set Score.currentBarNumber = #91  % C's first bar in the form
-    \repeat volta 2 { <cis' es''>1~ q1 }
+    \bar ".|:"
+    \repeat volta 2 { <des' es''>1~ q1 }
     \repeat volta 2 { <d' cis''>1~ q1 }  % Forte 3
-    \repeat volta 2 { <cis' es''>1~ q1 }
+    \repeat volta 2 { <des' es''>1~ q1 }
     \repeat volta 2 { <es' c''>1~ q1 } }
   \new Staff \concert { \clef bass \time 2/2
     \repeat volta 2 { <es, bes>1~ q1 }

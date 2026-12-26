@@ -13,7 +13,7 @@
 | `Propreantepenultimatum_Spencer_Winds-part.ily`, `_Trumpets-part.ily` | The one-player page layouts (Fl/Cl/ASx; Tpt1/Tpt2). |
 | `propreantepenultimatum.xml` | Spencer's original. |
 | `propreantepenultimatum-2026-12-25.xml` | Spencer's newer MusicXML from Logic, Dec 25: 10 parts, 348 bars. |
-| `audio-clips.sh`, `audio-links.py` | The clips (times from the MIDI) and the short score with play buttons linking to the clips in Drive (positions and durations read off the score and clips). |
+| `audio-clips.sh`, `audio-links.py` | The clips (times from the MIDI) and the short score with play buttons linking to the clips in Drive (positions and durations read off the score and clips); and the same page with the clips embedded (`_audio-embedded.pdf`): the round button opens the mp3 inside the PDF, the words beside it the Drive link. |
 | `archive/eris-propreantepenultimatum-2025/` (repo root) | The earlier arrangement and the C glissando sketch (issue #40). |
 
 ## Commands
@@ -28,7 +28,7 @@
 | `./spencer.sh watch [FROM]` | Rebuild and replay on every save. |
 | `./spencer.sh mp3` | The audio file. |
 | `./spencer.sh bars` | Each section's bars and start time. |
-| `./spencer.sh archive` | The copy in `Project Archive/Brass Charts/penultimatum`: short score, audio-links PDF, mp3, clips. Re-renders the audio only when the MIDI changed. |
+| `./spencer.sh archive` | The copy in `Project Archive/Brass Charts/penultimatum`: short score, audio-links PDF, audio-embedded PDF, mp3, clips. Re-renders the audio only when the MIDI changed. |
 
 ## Where things are
 

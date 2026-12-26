@@ -1,15 +1,19 @@
 # Stamp play buttons with links to the Drive audio clips onto the short score.
-# usage: python3 audio-links.py IN.pdf OUT.pdf CLIPS_DIR FULL.mp3
+# usage: python3 audio-links.py IN.pdf OUT.pdf CLIPS_DIR FULL.mp3 [EMBED.pdf]
+# EMBED.pdf: the same page with the mp3s inside it, so it plays with no network: each
+# round button is a FileAttachment annotation, and the clips are in the viewer's
+# attachments list. The words beside a button keep the Drive link, for viewers that
+# ignore attachments; the two must not overlap (Evince would open both).
 #   (needs pypdf and reportlab: spencer.sh archive uses ~/.cache/eris-render/venv)
 # The Drive file ids below are the clips from audio-clips.sh, uploaded to the Drive
 # folder "Propreantepenultimatum audio" (shared with Spencer, view only).
 # Badge positions are read off the short score itself (pdftotext -bbox): the pass
 # numbers 1-5 in A's names, the A watermark, and B's and C's first bar numbers
 # (66, 81; the B and C letters are not in the text layer). Durations from the clips.
-import sys, io, re, subprocess
+import sys, io, os, re, subprocess
 from pypdf import PdfReader, PdfWriter
 from pypdf.annotations import Link
-from pypdf.generic import ArrayObject, FloatObject, NumberObject, DictionaryObject, NameObject, TextStringObject
+from pypdf.generic import ArrayObject, FloatObject, NumberObject, DictionaryObject, NameObject, StreamObject, TextStringObject
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import Color
 
@@ -77,18 +81,66 @@ def badge(c, x, y, label):
 
 w = PdfWriter(clone_from=src); page = w.pages[0]
 buf = io.BytesIO(); c = canvas.Canvas(buf, pagesize=(W, H))
-rects = []
+rects = []; buttons = []
 for clip, x, top, label, extra in badges:
     rects.append((clip, badge(c, x, H - top, label)))
+    buttons.append((clip, (x - 5.2, H - top - 5.2, x + 5.2, H - top + 5.2)))
     if extra:
         x0, t0, x1, t1 = extra
         rects.append((clip, (x0, H - t1, x1, H - t0)))
 c.save(); buf.seek(0)
 page.merge_page(PdfReader(buf).pages[0])
+links = []
 for clip, r in rects:
     a = Link(rect=r, url=url[clip])
     a[NameObject("/Border")] = ArrayObject([NumberObject(0), NumberObject(0), NumberObject(0)])
-    w.add_annotation(page_number=0, annotation=a)
+    links.append((clip, w.add_annotation(page_number=0, annotation=a)))
 w.add_metadata({"/Title": "Propreantepenultimatum (with audio links)"})
 w.write(dst)
 print(len(rects), "links")
+
+if len(sys.argv) > 5:
+    def stream(data, **entries):
+        s = StreamObject(); s.set_data(data)
+        s.update({NameObject("/" + k): v for k, v in entries.items()})
+        return s
+    spec = {}  # clip -> its file, embedded once: its buttons and the attachments list share it
+    for clip in url:
+        path = full if clip == "full" else "%s/Propreantepenultimatum-%s.mp3" % (clips, clip)
+        data = open(path, "rb").read(); name = TextStringObject(os.path.basename(path))
+        f = w._add_object(stream(data, Type=NameObject("/EmbeddedFile"), Subtype=NameObject("/audio/mpeg"),
+                                 Params=DictionaryObject({NameObject("/Size"): NumberObject(len(data))})))
+        spec[clip] = w._add_object(DictionaryObject({
+            NameObject("/Type"): NameObject("/Filespec"), NameObject("/F"): name, NameObject("/UF"): name,
+            NameObject("/Desc"): TextStringObject("the whole piece" if clip == "full" else clip),
+            NameObject("/EF"): DictionaryObject({NameObject("/F"): f, NameObject("/UF"): f})}))
+    for clip, a in links:  # the Drive links start right of the button
+        x0, y0, x1, y1 = (float(v) for v in a["/Rect"])
+        for b, (_, by0, bx1, by1) in buttons:
+            if b == clip and by0 < y1 and by1 > y0:
+                x0 = max(x0, bx1)
+        if x1 > x0:
+            a[NameObject("/Rect")] = ArrayObject([FloatObject(v) for v in (x0, y0, x1, y1)])
+        else:  # the button alone (A1-A5): its names have a link of their own
+            page["/Annots"].remove(a.indirect_reference)
+    for clip, r in buttons:
+        box = ArrayObject([FloatObject(v) for v in r])
+        # an empty appearance: the button is already drawn, the viewer adds no paperclip
+        none = w._add_object(stream(b"", Type=NameObject("/XObject"), Subtype=NameObject("/Form"), BBox=box))
+        button = DictionaryObject({
+            NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/FileAttachment"),
+            NameObject("/Rect"): box, NameObject("/F"): NumberObject(4), NameObject("/FS"): spec[clip],
+            NameObject("/AP"): DictionaryObject({NameObject("/N"): none})})
+        # Evince opens an empty note with every attachment it plays; a 1 pt popup keeps the note small
+        button[NameObject("/Popup")] = w._add_object(DictionaryObject({
+            NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Popup"),
+            NameObject("/Rect"): ArrayObject([FloatObject(v) for v in (r[2], r[1] - 1, r[2] + 1, r[1])]),
+            NameObject("/Parent"): w._add_object(button)}))
+        page["/Annots"].extend([button.indirect_reference, button.raw_get("/Popup")])
+    names = ArrayObject()
+    for s in sorted(spec.values(), key=lambda s: s.get_object()["/UF"]):  # a name tree is sorted
+        names += [s.get_object()["/UF"], s]
+    w._root_object[NameObject("/Names")] = DictionaryObject({
+        NameObject("/EmbeddedFiles"): DictionaryObject({NameObject("/Names"): names})})
+    w.write(sys.argv[5])
+    print(len(spec), "clips embedded")

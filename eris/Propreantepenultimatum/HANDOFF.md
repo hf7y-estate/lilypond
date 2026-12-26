@@ -24,7 +24,7 @@ There are no tests: the page and warning checks are in `part` and `book`.
 | `Propreantepenultimatum_Spencer_Parts-<part>.ly` | One file per part, in book order: Ww (concert chords), Fl, Cl, ASx, Tpt (both trumpets), Tpt1, Tpt2, Tbn, Tuba, Perc. Edit one part, only that PDF rebuilds. |
 | `Propreantepenultimatum_Spencer_Winds.ily` | What the winds and trumpet pages share: the cue scores, `ww-instruments`, `ww-ranges` and the range colouring, `\cueTromboneSolo` (A2 with the winds' solo). |
 | `Propreantepenultimatum_Spencer_Winds-part.ily`, `_Trumpets-part.ily` | The one-player page layouts (Fl/Cl/ASx; Tpt1/Tpt2). |
-| `audio-clips.sh`, `audio-links.py` | The clips (times from the MIDI) and the short score with play buttons linking to the clips in Drive (positions and durations read off the score and clips). |
+| `audio-clips.sh`, `audio-links.py` | The clips (times from the MIDI) and the short score with play buttons linking to the clips in Drive (positions and durations read off the score and clips). **The Drive links don't play on click (Zach, Dec 25): OPEN 15, to move to maitre's play-on-demand links.** |
 | `archive/eris-propreantepenultimatum-2025/` (repo root) | The earlier arrangement and the C glissando sketch (issue #40). |
 
 ## Commands
@@ -54,7 +54,7 @@ There are no tests: the page and warning checks are in `part` and `book`.
 - **Key:** concert A minor (Dec 24; B-flat before that). The music is written in Spencer's D and moved down a fourth by `\concert` (`-music.ily`, top), comments name the pitches in D. C-flat, B-double-flat, E-sharp and the like are respelled on every score after its page's own transposition (`toplevel-music-functions`), so each page is spelled from its own pitches. Accidentals are `modern-cautionary` (top of `-music.ily`): last bar's accidentals are cancelled in parentheses. Drums are not moved. No `\key` anywhere; every accidental is written.
 - **Details:** `\detail` (`-music.ily`; LilyPond's `\tag #'detail`) marks what every part prints but the short score only with `shortDetails = ##t` (top of `Propreantepenultimatum_Spencer.ly`, now ##f); long score and MIDI never. So far: the trombone's "A5: 8va" (`tbnDetailA`), hidden.
 - **Trombone A (Zach, 2026-12-25):** every pass the body concert A r | A r | A♯.( B) ×3, then the tail; `spencer-tbn-A-five` is an alias, the whole pass an octave above A2–4 in the part (`tbnPassOf`), the MIDI and the long score (`aPassesFive`). The short score still shows only A2–4 (one body since Dec 25, A5 8va in the part and MIDI).
-- **Spencer's notes (Dec 25):** `\spNew` colours them blue while `showSpencerNew = ##t` (top of `-music.ily`); set ##f before sending. Not `\sp`: that is LilyPond's subito piano. Spencer's pitches sit a fourth above the chart's concert (his D = concert A).
+- **Spencer's notes (Dec 25):** `\spNew` colours them blue while `showSpencerNew = ##t` (top of `-music.ily`); now ##f (sent version, Dec 25); set ##t to see them again. Not `\sp`: that is LilyPond's subito piano. Spencer's pitches sit a fourth above the chart's concert (his D = concert A).
 - **Winds A3–5:** the three times of the 3× repeat written out (`winds-time-one/two/three`, `(winds-time k)`): Spencer's build, Ww 1 alone, + Ww 2, + Ww 3. The short score prints them as chords.
 - **Tubas in A:** split into octaves (`\octaves` on `spencer-tuba-A`: each note with its octave above), in the tuba part, the long score and the MIDI; the short score prints the upper note only (`spencer-tuba-A-line` an octave up). Lowest note G1.
 - **Tempo marks:** `showBPM = ##f` (no metronome marks), `showModulation = ##t` (the half + half = dotted quarter marks), in `_Parts.ily`.
@@ -79,6 +79,12 @@ There are no tests: the page and warning checks are in `part` and `book`.
 - No nested repeats: write the inner one out.
 - C prints with the short score's repeats.
 - A part that plays only some passes of a repeat gets a volta-style bracket over that line with the times it plays ("1, 2, 3.", "5."), as on trumpet 1.
+
+## State at hand-off (2026-12-25, evening)
+
+- All of Zach's Dec 25 rulings are built: trombone one body, A5 body 8va only, tail bar 12 F♯2 r G; trumpet 1 rests in A4, trumpet 2's A4 tail the flute's 8vb; tuba fast notes upper octave only, B end 8va, Forte G→A, F→G, B♭→A; Ww 2 F♯→G. Closed list in OPEN.md.
+- Spencer's package: a 5-page PDF (score + Tbn, Ww, Tpt, Tuba), `pdfunite ~/.cache/eris-render/book/{score,parts-Tbn,parts-Ww,parts-Tpt,parts-Tuba}.pdf`; drafted in Gmail, not sent.
+- Open: OPEN 3 (send), 12 (dexter #114), 15 (audio links on maitre's mechanism).
 
 ## Facts worth keeping
 
